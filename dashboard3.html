@@ -1536,8 +1536,7 @@
 
     // --- SECCIÓN 09: PRECIOS, VINAGRE Y SHERRY CASK ---
     function renderS09Charts() {
-      // Subgráfica 1: Precios medios de exportación
-      (() => {
+      {
         const W = 360, H = 250, pL = 38, pR = 14, pT = 18, pB = 28;
         const plotW = W - pL - pR, plotH = H - pT - pB;
         const pts = DATA.preciosExport.map((d, i) => ({ x: pL + (i / 8) * plotW, y: pT + plotH - ((d.p - 2.9) / 1.9) * plotH, ...d }));
@@ -1549,10 +1548,9 @@
         });
         svg1 += `</svg>`;
         document.getElementById('svg-s09-precios').innerHTML = svg1;
-      })();
+      }
 
-      // Subgráfica 2: DOP Vinagre de Jerez
-      (() => {
+      {
         const W = 360, H = 250, pL = 38, pR = 14, pT = 18, pB = 28;
         const plotW = W - pL - pR, plotH = H - pT - pB;
         const gw = plotW / DATA.vinagreEvol.length;
@@ -1569,10 +1567,9 @@
         });
         svg2 += `</svg>`;
         document.getElementById('svg-s09-vinagre').innerHTML = svg2;
-      })();
+      }
 
-      // Subgráfica 3: Sherry Cask
-      (() => {
+      {
         const W = 360, H = 250, pL = 38, pR = 14, pT = 18, pB = 28;
         const plotW = W - pL - pR, plotH = H - pT - pB;
         const pts3 = DATA.sherryCask.map((d, i) => ({ x: pL + (i / 5) * plotW, y: pT + plotH - (d.botas / 250) * plotH, ...d }));
@@ -1584,7 +1581,7 @@
         });
         svg3 += `</svg>`;
         document.getElementById('svg-s09-sherrycask').innerHTML = svg3;
-      })();
+      }
     }
 
     // =========================================================================
