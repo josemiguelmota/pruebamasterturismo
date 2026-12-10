@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MARCO DE JEREZ · DATOS — TIERRA ALBARIZA · Observatorio 116 Pagos y Memoria 2025</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍷</text></svg>">
 
   <!-- Google Fonts: Cinzel, Cormorant Garamond & Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -106,7 +107,6 @@
       background-size: 24px 24px;
     }
 
-    /* SVG chart interactive hover helpers */
     .svg-bar { transition: opacity 0.18s ease, transform 0.18s ease; cursor: pointer; }
     .svg-bar:hover { opacity: 0.84; }
     .svg-slice { transition: opacity 0.18s ease, transform 0.18s ease; cursor: pointer; transform-origin: center; }
@@ -134,12 +134,9 @@
   <!-- MOBILE SIDEBAR BACKDROP -->
   <div id="sidebar-backdrop" onclick="toggleMobileSidebar()" class="fixed inset-0 bg-[#1F1B18]/40 backdrop-blur-xs z-30 hidden lg:hidden"></div>
 
-  <!-- ======================================================================= -->
-  <!-- BARRA LATERAL IZQUIERDA (9 SECCIONES OFICIALES)                         -->
-  <!-- ======================================================================= -->
+  <!-- BARRA LATERAL IZQUIERDA (9 SECCIONES OFICIALES) -->
   <aside id="sidebar" class="fixed top-0 left-0 bottom-0 w-72 bg-[#FAF7F0] border-r border-[#DCD3BF] z-40 flex flex-col justify-between transform -translate-x-full lg:translate-x-0 transition-transform duration-300 overflow-y-auto">
     <div>
-      <!-- Cabecera Institucional -->
       <div class="px-5 py-4 flex items-center justify-between border-b border-[#DCD3BF]">
         <div class="flex items-center gap-3">
           <div class="w-9 h-9 rounded-[10px] bg-gradient-to-br from-[#8E1B28] to-[#B6862C] flex items-center justify-center text-[#FAF7F0] shrink-0 shadow-xs">
@@ -158,7 +155,6 @@
         </button>
       </div>
 
-      <!-- Menú de 9 Secciones -->
       <div class="py-3">
         <p class="px-5 mb-1.5 text-[10px] font-bold uppercase tracking-[0.16em] text-[#635B52]/80">Observatorio 116 Pagos · Memoria 2025</p>
         <nav class="space-y-0.5" aria-label="Navegación de secciones">
@@ -208,7 +204,6 @@
           </button>
         </nav>
 
-        <!-- Cartografía Oficial -->
         <div class="mt-4 pt-3 border-t border-[#DCD3BF]">
           <a href="https://tierraalbariza.es/mapa" target="_blank" rel="noopener noreferrer"
              class="mx-3 px-3.5 py-2 rounded-[10px] bg-[#EAE3D2]/80 hover:bg-[#8E1B28] text-[#1F1B18] hover:text-white border border-[#DCD3BF] flex items-center justify-between text-xs font-semibold transition-all">
@@ -222,7 +217,6 @@
       </div>
     </div>
 
-    <!-- Pie de Barra Lateral -->
     <div class="p-4 border-t border-[#DCD3BF] bg-[#EAE3D2]/45 text-[11px] text-[#635B52] space-y-1">
       <div class="flex items-center justify-between">
         <span class="font-display font-bold text-[#1F1B18] tracking-wide">UN ORIGEN ÚNICO</span>
@@ -232,15 +226,11 @@
     </div>
   </aside>
 
-  <!-- ======================================================================= -->
-  <!-- CONTENEDOR PRINCIPAL DERECHO                                            -->
-  <!-- ======================================================================= -->
+  <!-- CONTENEDOR PRINCIPAL DERECHO -->
   <div class="lg:pl-72 min-h-screen flex flex-col">
 
     <!-- CABECERA SUPERIOR DE CONTROLES TRANSVERSALES -->
     <header class="sticky top-0 z-20 bg-[#F3EFE4]/95 backdrop-blur-md border-b border-[#DCD3BF] px-4 sm:px-6 py-3 flex flex-col xl:flex-row xl:items-center justify-between gap-3">
-      
-      <!-- Izquierda: Botón móvil + Selector de Municipio -->
       <div class="flex flex-wrap items-center gap-2.5">
         <button onclick="toggleMobileSidebar()" class="lg:hidden p-2 rounded-[10px] bg-[#FCFBF7] border border-[#E2DAC8] text-[#1F1B18] hover:border-[#8E1B28]" aria-label="Abrir menú">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
@@ -268,16 +258,13 @@
         </div>
       </div>
 
-      <!-- Derecha: Toggle "+ Viña Vieja (>30a) + Vara y Pulgar" + Toggle "Vista Pública (Secreto <3 viñas)" -->
       <div class="flex flex-wrap items-center gap-2.5">
-        <!-- Toggle Viña Vieja + Vara y Pulgar -->
         <button id="btn-toggle-trad" onclick="toggleTradicionalFilter()" aria-pressed="false"
                 class="flex items-center gap-2 px-3 py-1.5 rounded-[10px] text-xs font-semibold border transition-all bg-[#FCFBF7] text-[#1F1B18] border-[#DCD3BF] hover:border-[#4A6B4E]">
           <span id="dot-trad" class="w-2.5 h-2.5 rounded-full bg-[#DCD3BF] transition-colors"></span>
           <span>+ Viña Vieja (&gt;30a) + Vara y Pulgar</span>
         </button>
 
-        <!-- Toggle Vista Pública (Secreto <3 viñas) -->
         <button id="btn-toggle-publico" onclick="toggleVistaPublica()" aria-pressed="false"
                 class="flex items-center gap-2 px-3 py-1.5 rounded-[10px] text-xs font-semibold border transition-all bg-[#FCFBF7] text-[#1F1B18] border-[#DCD3BF] hover:border-[#8E1B28]">
           <span id="dot-publico" class="w-2.5 h-2.5 rounded-full bg-[#DCD3BF] transition-colors"></span>
@@ -289,7 +276,6 @@
     <!-- CONTENIDO PRINCIPAL -->
     <main class="p-4 sm:p-6 space-y-6 flex-1">
 
-      <!-- BANNER DE FILTROS ACTIVOS / SECRETO ESTADÍSTICO -->
       <div id="privacy-banner" class="hidden rounded-[10px] bg-[#8E1B28]/10 border border-[#8E1B28]/40 px-4 py-3 flex items-start gap-3">
         <svg class="w-5 h-5 text-[#8E1B28] shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
         <div class="text-xs text-[#1F1B18]">
@@ -306,12 +292,8 @@
         <button onclick="toggleTradicionalFilter()" class="text-[11px] font-bold text-[#4A6B4E] hover:underline shrink-0">Desactivar</button>
       </div>
 
-      <!-- =================================================================== -->
-      <!-- 4 TARJETAS KPI SUPERIORES TRANSVERSALES                             -->
-      <!-- =================================================================== -->
+      <!-- 4 TARJETAS KPI SUPERIORES TRANSVERSALES -->
       <section aria-label="Indicadores Clave del Marco de Jerez" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-        
-        <!-- KPI 1: 6.866,7 ha Superficie Inscrita -->
         <div class="kpi-amontillado rounded-[10px] p-4 flex items-center gap-3.5 text-white">
           <div class="w-11 h-11 rounded-[10px] bg-[#FCFBF7] flex items-center justify-center shrink-0 shadow-xs">
             <svg class="w-5 h-5 text-[#A67322]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
@@ -323,7 +305,6 @@
           </div>
         </div>
 
-        <!-- KPI 2: 51,4% Poda Vara y Pulgar -->
         <div class="kpi-olive rounded-[10px] p-4 flex items-center gap-3.5 text-white">
           <div class="w-11 h-11 rounded-[10px] bg-[#FCFBF7] flex items-center justify-center shrink-0 shadow-xs">
             <svg class="w-5 h-5 text-[#4A6B4E]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
@@ -335,7 +316,6 @@
           </div>
         </div>
 
-        <!-- KPI 3: 34,51 M kg Vendimia 2025 / Baumé -->
         <div class="kpi-burgundy rounded-[10px] p-4 flex items-center gap-3.5 text-white">
           <div class="w-11 h-11 rounded-[10px] bg-[#FCFBF7] flex items-center justify-center shrink-0 shadow-xs">
             <svg class="w-5 h-5 text-[#8E1B28]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3"/></svg>
@@ -347,7 +327,6 @@
           </div>
         </div>
 
-        <!-- KPI 4: 23,87 M l Comercialización y Crianza -->
         <div class="kpi-atlantic rounded-[10px] p-4 flex items-center gap-3.5 text-white">
           <div class="w-11 h-11 rounded-[10px] bg-[#FCFBF7] flex items-center justify-center shrink-0 shadow-xs">
             <svg class="w-5 h-5 text-[#2C5E7A]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
@@ -360,9 +339,7 @@
         </div>
       </section>
 
-      <!-- =================================================================== -->
-      <!-- SECCIÓN 01: VISIÓN GENERAL EJECUTIVA (4 GRÁFICAS OBLIGATORIAS)      -->
-      <!-- =================================================================== -->
+      <!-- SECCIÓN 01: VISIÓN GENERAL EJECUTIVA -->
       <section id="section-s01" class="space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-[#DCD3BF] pb-3">
           <div>
@@ -372,10 +349,7 @@
           <button onclick="exportCSV('01_vinedo_municipios')" class="px-3 py-1.5 rounded-[8px] bg-[#8E1B28] hover:bg-[#741520] text-white text-xs font-semibold self-start transition-colors">Descargar Dataset Maestro CSV ↓</button>
         </div>
 
-        <!-- FILA 1: GRÁFICA 1 (Superficie por Municipio: Jerez Superior vs Zona) + GRÁFICA 2 (Donut Titularidad) -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-          
-          <!-- GRÁFICA 1: Superficie inscrita por municipio: Jerez Superior vs. Zona -->
           <div class="lg:col-span-7 editorial-card p-5 flex flex-col justify-between">
             <div class="flex items-start justify-between gap-2 mb-3">
               <div>
@@ -387,7 +361,6 @@
             <div id="svg-s01-municipios" class="w-full min-h-[290px]"></div>
           </div>
 
-          <!-- GRÁFICA 2: Estructura de propiedad del viñedo (6.867 ha por perfil de titularidad 2025) -->
           <div class="lg:col-span-5 editorial-card p-5 flex flex-col justify-between">
             <div class="flex items-start justify-between gap-2 mb-2">
               <div>
@@ -400,10 +373,7 @@
           </div>
         </div>
 
-        <!-- FILA 2: GRÁFICA 3 (Evolución histórica 2016-2025) + GRÁFICA 4 (Equilibrio del Marco: Crianza, Cosecha y Ventas) -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-          
-          <!-- GRÁFICA 3: Evolución histórica de la superficie inscrita (2016-2025) -->
           <div class="lg:col-span-6 editorial-card p-5 flex flex-col justify-between">
             <div class="flex items-start justify-between gap-2 mb-3">
               <div>
@@ -415,7 +385,6 @@
             <div id="svg-s01-evolucion" class="w-full min-h-[260px]"></div>
           </div>
 
-          <!-- GRÁFICA 4: Equilibrio del Marco: Crianza, Cosecha y Ventas (Botas 500 l, 2021/22-2025/26) -->
           <div class="lg:col-span-6 editorial-card p-5 flex flex-col justify-between">
             <div class="flex items-start justify-between gap-2 mb-3">
               <div>
@@ -429,9 +398,7 @@
         </div>
       </section>
 
-      <!-- =================================================================== -->
-      <!-- SECCIÓN 02: TERROIR Y RELIEVE 116 PAGOS                             -->
-      <!-- =================================================================== -->
+      <!-- SECCIÓN 02: TERROIR Y RELIEVE 116 PAGOS -->
       <section id="section-s02" class="hidden space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-[#DCD3BF] pb-3">
           <div>
@@ -442,14 +409,12 @@
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-          <!-- Top Pagos Históricos por Superficie -->
           <div class="lg:col-span-7 editorial-card p-5">
             <h2 class="font-display text-sm font-bold text-[#1F1B18] tracking-wide mb-0.5">Principales Pagos Históricos del Marco (Superficie en ha y Cota Media)</h2>
             <p class="text-[11px] text-[#635B52] mb-3">Macharnudo, Carrascal, Balbaína, Añina, Miraflores y Mahína lideran el patrimonio vitícola</p>
             <div id="svg-s02-pagos" class="w-full min-h-[300px]"></div>
           </div>
 
-          <!-- Distribución de Suelos y Orientación de Laderas -->
           <div class="lg:col-span-5 editorial-card p-5">
             <h2 class="font-display text-sm font-bold text-[#1F1B18] tracking-wide mb-0.5">Tipología de Suelos y Pendiente de Laderas</h2>
             <p class="text-[11px] text-[#635B52] mb-3">Predominio de Albariza (Lentejuelas, Tosca Cerrada y Barajuelas): 84,2% del viñedo</p>
@@ -458,9 +423,7 @@
         </div>
       </section>
 
-      <!-- =================================================================== -->
-      <!-- SECCIÓN 03: PODA, EDAD Y MECANIZACIÓN                               -->
-      <!-- =================================================================== -->
+      <!-- SECCIÓN 03: PODA, EDAD Y MECANIZACIÓN -->
       <section id="section-s03" class="hidden space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-[#DCD3BF] pb-3">
           <div>
@@ -471,14 +434,12 @@
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-          <!-- Sistemas de Poda por Municipio -->
           <div class="lg:col-span-6 editorial-card p-5">
             <h2 class="font-display text-sm font-bold text-[#1F1B18] tracking-wide mb-0.5">Sistema de Conducción: Vara y Pulgar (51,4%) vs. Cordón (48,6%)</h2>
             <p class="text-[11px] text-[#635B52] mb-3">Porcentaje de superficie por término municipal según sistema de poda</p>
             <div id="svg-s03-poda" class="w-full min-h-[290px]"></div>
           </div>
 
-          <!-- Pirámide de Edad del Viñedo -->
           <div class="lg:col-span-6 editorial-card p-5">
             <h2 class="font-display text-sm font-bold text-[#1F1B18] tracking-wide mb-0.5">Distribución por Edad del Viñedo y Grado de Mecanización</h2>
             <p class="text-[11px] text-[#635B52] mb-3">El 41,8% del viñedo supera los 30 años de edad (2.870 ha de viña vieja)</p>
@@ -487,9 +448,7 @@
         </div>
       </section>
 
-      <!-- =================================================================== -->
-      <!-- SECCIÓN 04: NDVI, CLIMA Y ESTRÉS HÍDRICO                            -->
-      <!-- =================================================================== -->
+      <!-- SECCIÓN 04: NDVI, CLIMA Y ESTRÉS HÍDRICO -->
       <section id="section-s04" class="hidden space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-[#DCD3BF] pb-3">
           <div>
@@ -500,14 +459,12 @@
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-          <!-- Evolución Mensual NDVI Interior vs Costa -->
           <div class="lg:col-span-6 editorial-card p-5">
             <h2 class="font-display text-sm font-bold text-[#1F1B18] tracking-wide mb-0.5">Evolución Mensual NDVI (Campaña 2024/25): Interior vs. Costa</h2>
             <p class="text-[11px] text-[#635B52] mb-3">Efecto regulador de la brisa atlántica (Poniente) frente al estrés térmico de interior</p>
             <div id="svg-s04-ndvi" class="w-full min-h-[280px]"></div>
           </div>
 
-          <!-- Pluviometría Anual Agrícola (2018/19 - 2024/25) -->
           <div class="lg:col-span-6 editorial-card p-5">
             <h2 class="font-display text-sm font-bold text-[#1F1B18] tracking-wide mb-0.5">Pluviometría Acumulada por Año Agrícola (mm · 2018–2025)</h2>
             <p class="text-[11px] text-[#635B52] mb-3">Media histórica del Marco: 560 mm · Campaña 2024/25: 442 mm (-21,1%)</p>
@@ -516,9 +473,7 @@
         </div>
       </section>
 
-      <!-- =================================================================== -->
-      <!-- SECCIÓN 05: CARA A CARA Y RUTA DE PAGOS                             -->
-      <!-- =================================================================== -->
+      <!-- SECCIÓN 05: CARA A CARA Y RUTA DE PAGOS -->
       <section id="section-s05" class="hidden space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-[#DCD3BF] pb-3">
           <div>
@@ -533,14 +488,12 @@
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-          <!-- Gráfico Comparativo Cara a Cara -->
           <div class="lg:col-span-7 editorial-card p-5">
             <h2 id="s05-comp-title" class="font-display text-sm font-bold text-[#1F1B18] tracking-wide mb-0.5">Comparativa Multivariable: Macharnudo vs. Miraflores</h2>
             <p class="text-[11px] text-[#635B52] mb-3">Superficie (ha), % Albariza, % Vara y Pulgar, % Viña Vieja (&gt;30a) y Cota Máxima (m)</p>
             <div id="svg-s05-compare" class="w-full min-h-[290px]"></div>
           </div>
 
-          <!-- Visitas Enoturísticas Ruta del Vino y Brandy del Marco de Jerez -->
           <div class="lg:col-span-5 editorial-card p-5">
             <h2 class="font-display text-sm font-bold text-[#1F1B18] tracking-wide mb-0.5">Enoturismo: Visitantes a Bodegas y Museos (2019–2025)</h2>
             <p class="text-[11px] text-[#635B52] mb-3">Récord histórico de visitas en la Ruta del Vino y el Brandy del Marco de Jerez</p>
@@ -549,9 +502,7 @@
         </div>
       </section>
 
-      <!-- =================================================================== -->
-      <!-- SECCIÓN 06: VENDIMIA, LAGARES Y BAUMÉ                               -->
-      <!-- =================================================================== -->
+      <!-- SECCIÓN 06: VENDIMIA, LAGARES Y BAUMÉ -->
       <section id="section-s06" class="hidden space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-[#DCD3BF] pb-3">
           <div>
@@ -562,14 +513,12 @@
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-          <!-- Vendimia por Municipio 2025 vs 2024 -->
           <div class="lg:col-span-7 editorial-card p-5">
             <h2 class="font-display text-sm font-bold text-[#1F1B18] tracking-wide mb-0.5">Producción de Uva por Municipio (2025 vs. 2024 · Millones kg)</h2>
             <p class="text-[11px] text-[#635B52] mb-3">Total Marco: 34.510.130 kg en 2025 frente a 62.571.050 kg en 2024 (-44,85%)</p>
             <div id="svg-s06-vendimia" class="w-full min-h-[290px]"></div>
           </div>
 
-          <!-- Mostos Calificados y Graduación Baumé por Localidad de Lagar -->
           <div class="lg:col-span-5 editorial-card p-5">
             <h2 class="font-display text-sm font-bold text-[#1F1B18] tracking-wide mb-0.5">Mostos Elaborados en Botas (52.201 botas) y Grado Baumé</h2>
             <p class="text-[11px] text-[#635B52] mb-3">Cooperativas (28.149 botas) vs. Otros Lagares (24.052 botas) · Grado medio: 12,41 °Bé</p>
@@ -578,9 +527,7 @@
         </div>
       </section>
 
-      <!-- =================================================================== -->
-      <!-- SECCIÓN 07: BODEGAS, CRIANZA Y STOCKS                               -->
-      <!-- =================================================================== -->
+      <!-- SECCIÓN 07: BODEGAS, CRIANZA Y STOCKS -->
       <section id="section-s07" class="hidden space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-[#DCD3BF] pb-3">
           <div>
@@ -591,14 +538,12 @@
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-          <!-- Crianza Biológica vs Oxidativa por Municipio -->
           <div class="lg:col-span-7 editorial-card p-5">
             <h2 class="font-display text-sm font-bold text-[#1F1B18] tracking-wide mb-0.5">Existencias por Municipio: Crianza Biológica vs. Otros Vinos</h2>
             <p class="text-[11px] text-[#635B52] mb-3">Biológica: 113.239 botas (31,2%) · Oxidativa y Dulces: 249.994 botas (68,8%)</p>
             <div id="svg-s07-bodegas" class="w-full min-h-[290px]"></div>
           </div>
 
-          <!-- Ratio Stock / Ventas -->
           <div class="lg:col-span-5 editorial-card p-5">
             <h2 class="font-display text-sm font-bold text-[#1F1B18] tracking-wide mb-0.5">Evolución del Ratio de Envejecimiento (Stock / Ventas)</h2>
             <p class="text-[11px] text-[#635B52] mb-3">Incremento sostenido de 5,36 años (2021/22) a 7,61 años (2025/26)</p>
@@ -607,9 +552,7 @@
         </div>
       </section>
 
-      <!-- =================================================================== -->
-      <!-- SECCIÓN 08: COMERCIALIZACIÓN Y VOS/VORS                             -->
-      <!-- =================================================================== -->
+      <!-- SECCIÓN 08: COMERCIALIZACIÓN Y VOS/VORS -->
       <section id="section-s08" class="hidden space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-[#DCD3BF] pb-3">
           <div>
@@ -620,14 +563,12 @@
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-          <!-- Ventas por Tipo de Vino (Top 10) -->
           <div class="lg:col-span-7 editorial-card p-5">
             <h2 class="font-display text-sm font-bold text-[#1F1B18] tracking-wide mb-0.5">Comercialización por Tipo de Vino: España vs. Exportación (Litros)</h2>
             <p class="text-[11px] text-[#635B52] mb-3">Manzanilla (5,62 M l), Cream (5,51 M l), Fino (4,96 M l) y Medium (3,50 M l) concentran el 82,1%</p>
             <div id="svg-s08-tipos" class="w-full min-h-[310px]"></div>
           </div>
 
-          <!-- Vinos con Vejez Calificada VOS / VORS / IE 12 y 15 años -->
           <div class="lg:col-span-5 editorial-card p-5">
             <h2 class="font-display text-sm font-bold text-[#1F1B18] tracking-wide mb-0.5">Categorías Especiales: VOS (20a), VORS (30a) e I.E. 12/15a</h2>
             <p class="text-[11px] text-[#635B52] mb-3">163.993 litros certificados con vejez calificada en 2025</p>
@@ -636,9 +577,7 @@
         </div>
       </section>
 
-      <!-- =================================================================== -->
-      <!-- SECCIÓN 09: PRECIOS, VINAGRE Y SHERRY CASK                          -->
-      <!-- =================================================================== -->
+      <!-- SECCIÓN 09: PRECIOS, VINAGRE Y SHERRY CASK -->
       <section id="section-s09" class="hidden space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-[#DCD3BF] pb-3">
           <div>
@@ -649,21 +588,18 @@
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
-          <!-- Precios Exportación -->
           <div class="editorial-card p-5">
             <h2 class="font-display text-sm font-bold text-[#1F1B18] tracking-wide mb-0.5">Precio Medio Exportación (2017–2025)</h2>
             <p class="text-[11px] text-[#635B52] mb-3">4,55 €/L en 2025 (+44,0% desde 2017)</p>
             <div id="svg-s09-precios" class="w-full min-h-[250px]"></div>
           </div>
 
-          <!-- DOP Vinagre de Jerez -->
           <div class="editorial-card p-5">
             <h2 class="font-display text-sm font-bold text-[#1F1B18] tracking-wide mb-0.5">DOP Vinagre de Jerez (4,87 M l)</h2>
             <p class="text-[11px] text-[#635B52] mb-3">Granel (66,1%) vs. Embotellado (33,9%)</p>
             <div id="svg-s09-vinagre" class="w-full min-h-[250px]"></div>
           </div>
 
-          <!-- Sherry Cask -->
           <div class="editorial-card p-5">
             <h2 class="font-display text-sm font-bold text-[#1F1B18] tracking-wide mb-0.5">Sherry Cask: Botas Controladas</h2>
             <p class="text-[11px] text-[#635B52] mb-3">231.003 vasijas certificadas (+10,8%)</p>
@@ -683,13 +619,8 @@
     </footer>
   </div>
 
-  <!-- ======================================================================= -->
-  <!-- MOTOR JAVASCRIPT: DATASET OFICIAL + RENDERIZADO SVG NATIVO CON VIEWBOX  -->
-  <!-- ======================================================================= -->
+  <!-- MOTOR JAVASCRIPT: DATASET OFICIAL + RENDERIZADO SVG NATIVO CON VIEWBOX -->
   <script>
-    // =========================================================================
-    // 1. DATASET MAESTRO OFICIAL (MEMORIA ANUAL 2025 + OBSERVATORIO 116 PAGOS)
-    // =========================================================================
     const DATA = {
       municipios: [
         { municipio: 'Jerez de la Frontera', corto: 'Jerez', superior: 4726.01, zona: 3.99, total: 4730.00, vinas: 422, podaVara: 54.2, vinaViejaPct: 44.5, kg25: 23094000, kg24: 43166705, baume: 12.52, stockBotas: 282621 },
@@ -836,9 +767,6 @@
       ]
     };
 
-    // =========================================================================
-    // 2. ESTADO GLOBAL Y TOOLTIP FLOTANTE SVG
-    // =========================================================================
     let state = {
       section: 's01',
       municipio: 'ALL',
@@ -875,9 +803,6 @@
 
     document.addEventListener('mousemove', moveTooltip);
 
-    // =========================================================================
-    // 3. NAVEGACIÓN Y FILTROS TRANSVERSALES
-    // =========================================================================
     window.addEventListener('DOMContentLoaded', () => {
       populatePagoSelects();
       applyGlobalFilters();
@@ -1029,13 +954,8 @@
       if (state.section === 's09') renderS09Charts();
     }
 
-    // =========================================================================
-    // 4. GENERADORES DE GRÁFICAS SVG NATIVAS RESPONSIVAS CON VIEWBOX
-    // =========================================================================
-
-    // --- SECCIÓN 01: LAS 4 GRÁFICAS PRINCIPALES ---
+    // SECCIÓN 01
     function renderS01Charts() {
-      // 1) Superficie inscrita por municipio: Jerez Superior vs. Zona
       const munList = DATA.municipios.filter(m => !(state.vistaPublica && m.vinas < 3));
       const factor = state.tradicional ? 0.3085 : 1;
       const maxVal = Math.max(...munList.map(m => m.total * factor), 100);
@@ -1076,7 +996,6 @@
       svg1 += `</svg>`;
       document.getElementById('svg-s01-municipios').innerHTML = svg1;
 
-      // 2) Estructura de propiedad del viñedo (Donut SVG nativo)
       const W2 = 420, H2 = 285, cx = 135, cy = 140, R = 95, rIn = 58;
       let startAngle = -Math.PI / 2;
       const totTit = DATA.titularidad.reduce((s, d) => s + d.ha, 0);
@@ -1119,7 +1038,6 @@
       </svg>`;
       document.getElementById('svg-s01-titularidad').innerHTML = svg2;
 
-      // 3) Evolución histórica de la superficie inscrita (2016-2025)
       const W3 = 540, H3 = 260, pL3 = 52, pR3 = 20, pT3 = 22, pB3 = 32;
       const plotW3 = W3 - pL3 - pR3, plotH3 = H3 - pT3 - pB3;
       const minHa = 6750, maxHa = 7260;
@@ -1163,7 +1081,6 @@
       svg3 += `</svg>`;
       document.getElementById('svg-s01-evolucion').innerHTML = svg3;
 
-      // 4) Equilibrio del Marco: Crianza, Cosecha y Ventas (Botas 500 l, 2021/22-2025/26)
       const W4 = 540, H4 = 260, pL4 = 50, pR4 = 18, pT4 = 30, pB4 = 32;
       const plotW4 = W4 - pL4 - pR4, plotH4 = H4 - pT4 - pB4;
       const maxBotas = 380000;
@@ -1206,7 +1123,7 @@
       document.getElementById('svg-s01-equilibrio').innerHTML = svg4;
     }
 
-    // --- SECCIÓN 02: TERROIR Y 116 PAGOS ---
+    // SECCIÓN 02
     function renderS02Charts() {
       const W = 600, H = 300, pL = 105, pR = 65, pT = 16, pB = 20;
       const plotW = W - pL - pR, rowH = (H - pT - pB) / DATA.pagosHistoricos.length;
@@ -1248,9 +1165,9 @@
       document.getElementById('svg-s02-suelos').innerHTML = svgS;
     }
 
-    // --- SECCIÓN 03: PODA, EDAD Y MECANIZACIÓN ---
+    // SECCIÓN 03
     function renderS03Charts() {
-      const muns = DATA.municipios.slice(0, 8);
+      const muns = DATA.municipios.filter(m => !(state.vistaPublica && m.vinas < 3)).slice(0, 8);
       const W = 540, H = 290, pL = 95, pR = 25, pT = 26, pB = 20;
       const plotW = W - pL - pR, rowH = (H - pT - pB) / muns.length;
       let svg1 = `<svg viewBox="0 0 ${W} ${H}" class="w-full h-auto block select-none">
@@ -1292,7 +1209,7 @@
       document.getElementById('svg-s03-edad').innerHTML = svg2;
     }
 
-    // --- SECCIÓN 04: NDVI Y CLIMA ---
+    // SECCIÓN 04
     function renderS04Charts() {
       const W = 540, H = 280, pL = 44, pR = 20, pT = 28, pB = 30;
       const plotW = W - pL - pR, plotH = H - pT - pB;
@@ -1332,7 +1249,7 @@
       document.getElementById('svg-s04-lluvia').innerHTML = svgL;
     }
 
-    // --- SECCIÓN 05: CARA A CARA Y ENOTURISMO ---
+    // SECCIÓN 05
     function populatePagoSelects() {
       const sA = document.getElementById('sel-pago-a');
       const sB = document.getElementById('sel-pago-b');
@@ -1399,9 +1316,9 @@
       document.getElementById('svg-s05-compare').innerHTML = svg;
     }
 
-    // --- SECCIÓN 06: VENDIMIA Y MOSTOS ---
+    // SECCIÓN 06
     function renderS06Charts() {
-      const muns = DATA.municipios.slice(0, 8);
+      const muns = DATA.municipios.filter(m => !(state.vistaPublica && m.vinas < 3)).slice(0, 8);
       const W = 580, H = 290, pL = 92, pR = 55, pT = 26, pB = 18;
       const plotW = W - pL - pR, rowH = (H - pT - pB) / muns.length;
       let svg1 = `<svg viewBox="0 0 ${W} ${H}" class="w-full h-auto block select-none">
@@ -1424,7 +1341,7 @@
       document.getElementById('svg-s06-vendimia').innerHTML = svg1;
 
       const W2 = 420, H2 = 290, pL2 = 52, pR2 = 20, pT2 = 26, pB2 = 34;
-      const plotW2 = W2 - pL2 - pR2, plotH2 = H2 - pT2 - pB2;
+      const plotH2 = H2 - pT2 - pB2;
       const cats = [
         { label: 'Cooperativas', cal: 25984, nocal: 2165 },
         { label: 'Otros Lagares', cal: 21710, nocal: 2342 }
@@ -1449,7 +1366,7 @@
       document.getElementById('svg-s06-mostos').innerHTML = svg2;
     }
 
-    // --- SECCIÓN 07: BODEGAS Y CRIANZA ---
+    // SECCIÓN 07
     function renderS07Charts() {
       const W = 580, H = 290, pL = 85, pR = 60, pT = 26, pB = 20;
       const plotW = W - pL - pR, rowH = (H - pT - pB) / DATA.bodegasCrianza.length;
@@ -1486,7 +1403,7 @@
       document.getElementById('svg-s07-ratio').innerHTML = svg2;
     }
 
-    // --- SECCIÓN 08: COMERCIALIZACIÓN Y VOS/VORS ---
+    // SECCIÓN 08
     function renderS08Charts() {
       const W = 580, H = 310, pL = 105, pR = 60, pT = 26, pB = 20;
       const plotW = W - pL - pR, rowH = (H - pT - pB) / DATA.tiposVino.length;
@@ -1534,59 +1451,57 @@
       document.getElementById('svg-s08-vos').innerHTML = svg2;
     }
 
-    // --- SECCIÓN 09: PRECIOS, VINAGRE Y SHERRY CASK ---
+    // SECCIÓN 09 (CONSTANTES RENOMBRADAS Y AISLADAS EN IIFE)
     function renderS09Charts() {
-      {
-        const W = 360, H = 250, pL = 38, pR = 14, pT = 18, pB = 28;
-        const plotW = W - pL - pR, plotH = H - pT - pB;
-        const pts = DATA.preciosExport.map((d, i) => ({ x: pL + (i / 8) * plotW, y: pT + plotH - ((d.p - 2.9) / 1.9) * plotH, ...d }));
-        let svg1 = `<svg viewBox="0 0 ${W} ${H}" class="w-full h-auto block select-none">
-          <path d="${pts.map((p,i)=>(i===0?'M':'L')+p.x+' '+p.y).join(' ')}" fill="none" stroke="#8E1B28" stroke-width="2.5"/>`;
-        pts.forEach(p => {
-          svg1 += `<text x="${p.x}" y="${H - 8}" text-anchor="middle" font-size="9.5" fill="#635B52">'${p.anio}</text>
+      (() => {
+        const W1 = 360, H1 = 250, pL1 = 38, pR1 = 14, pT1 = 18, pB1 = 28;
+        const plotW1 = W1 - pL1 - pR1, plotH1 = H1 - pT1 - pB1;
+        const pts1 = DATA.preciosExport.map((d, i) => ({ x: pL1 + (i / 8) * plotW1, y: pT1 + plotH1 - ((d.p - 2.9) / 1.9) * plotH1, ...d }));
+        let svg1 = `<svg viewBox="0 0 ${W1} ${H1}" class="w-full h-auto block select-none">
+          <path d="${pts1.map((p,i)=>(i===0?'M':'L')+p.x+' '+p.y).join(' ')}" fill="none" stroke="#8E1B28" stroke-width="2.5"/>`;
+        pts1.forEach(p => {
+          svg1 += `<text x="${p.x}" y="${H1 - 8}" text-anchor="middle" font-size="9.5" fill="#635B52">'${p.anio}</text>
                    <circle cx="${p.x}" cy="${p.y}" r="4" fill="#FCFBF7" stroke="#8E1B28" stroke-width="2" class="svg-dot" onmouseenter="showTooltip(event, 'Año 20${p.anio}', ['Precio medio: <b>${p.p.toFixed(2).replace('.', ',')} €/L</b>'])" onmouseleave="hideTooltip()"/>`;
         });
         svg1 += `</svg>`;
         document.getElementById('svg-s09-precios').innerHTML = svg1;
-      }
+      })();
 
-      {
-        const W = 360, H = 250, pL = 38, pR = 14, pT = 18, pB = 28;
-        const plotW = W - pL - pR, plotH = H - pT - pB;
-        const gw = plotW / DATA.vinagreEvol.length;
-        let svg2 = `<svg viewBox="0 0 ${W} ${H}" class="w-full h-auto block select-none">`;
+      (() => {
+        const W2 = 360, H2 = 250, pL2 = 38, pR2 = 14, pT2 = 18, pB2 = 28;
+        const plotW2 = W2 - pL2 - pR2, plotH2 = H2 - pT2 - pB2;
+        const gw2 = plotW2 / DATA.vinagreEvol.length;
+        let svg2 = `<svg viewBox="0 0 ${W2} ${H2}" class="w-full h-auto block select-none">`;
         DATA.vinagreEvol.forEach((v, i) => {
-          const bx = pL + i * gw + gw * 0.2;
-          const hG = (v.granel / 5.5) * plotH;
-          const hE = (v.emb / 5.5) * plotH;
+          const bx2 = pL2 + i * gw2 + gw2 * 0.2;
+          const hG2 = (v.granel / 5.5) * plotH2;
+          const hE2 = (v.emb / 5.5) * plotH2;
           svg2 += `<g class="svg-bar" onmouseenter="showTooltip(event, 'Vinagre ${v.anio}', ['Granel: <b>${v.granel} M l</b>', 'Embotellado: <b>${v.emb} M l</b>'])" onmouseleave="hideTooltip()">
-            <rect x="${bx}" y="${pT + plotH - hG}" width="${gw * 0.6}" height="${hG}" fill="#8E1B28"/>
-            <rect x="${bx}" y="${pT + plotH - hG - hE}" width="${gw * 0.6}" height="${hE}" rx="2" fill="#C8963E"/>
-            <text x="${bx + gw * 0.3}" y="${H - 8}" text-anchor="middle" font-size="9.5" fill="#635B52">${v.anio}</text>
+            <rect x="${bx2}" y="${pT2 + plotH2 - hG2}" width="${gw2 * 0.6}" height="${hG2}" fill="#8E1B28"/>
+            <rect x="${bx2}" y="${pT2 + plotH2 - hG2 - hE2}" width="${gw2 * 0.6}" height="${hE2}" rx="2" fill="#C8963E"/>
+            <text x="${bx2 + gw2 * 0.3}" y="${H2 - 8}" text-anchor="middle" font-size="9.5" fill="#635B52">${v.anio}</text>
           </g>`;
         });
         svg2 += `</svg>`;
         document.getElementById('svg-s09-vinagre').innerHTML = svg2;
-      }
+      })();
 
-      {
-        const W = 360, H = 250, pL = 38, pR = 14, pT = 18, pB = 28;
-        const plotW = W - pL - pR, plotH = H - pT - pB;
-        const pts3 = DATA.sherryCask.map((d, i) => ({ x: pL + (i / 5) * plotW, y: pT + plotH - (d.botas / 250) * plotH, ...d }));
-        let svg3 = `<svg viewBox="0 0 ${W} ${H}" class="w-full h-auto block select-none">
+      (() => {
+        const W3 = 360, H3 = 250, pL3 = 38, pR3 = 14, pT3 = 18, pB3 = 28;
+        const plotW3 = W3 - pL3 - pR3, plotH3 = H3 - pT3 - pB3;
+        const pts3 = DATA.sherryCask.map((d, i) => ({ x: pL3 + (i / 5) * plotW3, y: pT3 + plotH3 - (d.botas / 250) * plotH3, ...d }));
+        let svg3 = `<svg viewBox="0 0 ${W3} ${H3}" class="w-full h-auto block select-none">
           <path d="${pts3.map((p,i)=>(i===0?'M':'L')+p.x+' '+p.y).join(' ')}" fill="none" stroke="#B6862C" stroke-width="2.6"/>`;
         pts3.forEach(p => {
-          svg3 += `<text x="${p.x}" y="${H - 8}" text-anchor="middle" font-size="9.5" fill="#635B52">20${p.anio}</text>
+          svg3 += `<text x="${p.x}" y="${H3 - 8}" text-anchor="middle" font-size="9.5" fill="#635B52">20${p.anio}</text>
                    <circle cx="${p.x}" cy="${p.y}" r="4.5" fill="#FCFBF7" stroke="#B6862C" stroke-width="2.2" class="svg-dot" onmouseenter="showTooltip(event, 'Sherry Cask 20${p.anio}', ['Botas certificadas: <b>${p.botas}k</b>'])" onmouseleave="hideTooltip()"/>`;
         });
         svg3 += `</svg>`;
         document.getElementById('svg-s09-sherrycask').innerHTML = svg3;
-      }
+      })();
     }
 
-    // =========================================================================
-    // 5. DESCARGAS CSV Y NOTIFICACIONES TOAST
-    // =========================================================================
+    // DESCARGAS CSV CON BLOB
     function exportCSV(key) {
       let headers = [], rows = [];
       if (key === '01_vinedo_municipios') {
@@ -1624,13 +1539,16 @@
         rows = DATA.sherryCask.map(s => ['20' + s.anio, s.botas]);
       }
 
-      const csv = 'data:text/csv;charset=utf-8,' + [headers.join(','), ...rows.map(r => r.map(v => `"${v}"`).join(','))].join('\n');
+      const csvContent = '\uFEFF' + [headers.join(','), ...rows.map(r => r.map(v => `"${v}"`).join(','))].join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
       const link = document.createElement('a');
-      link.setAttribute('href', encodeURI(csv));
+      link.setAttribute('href', url);
       link.setAttribute('download', `marco_jerez_tierra_albariza_${key}.csv`);
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
+      URL.revokeObjectURL(url);
       showToast(`CSV descargado: marco_jerez_tierra_albariza_${key}.csv`);
     }
 
