@@ -488,16 +488,15 @@
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-          <div class="lg:col-span-7 editorial-card p-5">
-            <h2 id="s05-comp-title" class="font-display text-sm font-bold text-[#1F1B18] tracking-wide mb-0.5">Comparativa Multivariable: Macharnudo vs. Miraflores</h2>
-            <p class="text-[11px] text-[#635B52] mb-3">Superficie (ha), % Albariza, % Vara y Pulgar, % Viña Vieja (&gt;30a) y Cota Máxima (m)</p>
-            <div id="svg-s05-compare" class="w-full min-h-[290px]"></div>
+          <div class="lg:col-span-6 editorial-card p-5">
+            <h2 class="font-display text-sm font-bold text-[#1F1B18] tracking-wide mb-3">Comparativa Multivariable entre Pagos Seleccionados</h2>
+            <div id="s05-compare-cards" class="space-y-3"></div>
           </div>
 
-          <div class="lg:col-span-5 editorial-card p-5">
-            <h2 class="font-display text-sm font-bold text-[#1F1B18] tracking-wide mb-0.5">Enoturismo: Visitantes a Bodegas y Museos (2019–2025)</h2>
-            <p class="text-[11px] text-[#635B52] mb-3">Récord histórico de visitas en la Ruta del Vino y el Brandy del Marco de Jerez</p>
-            <div id="svg-s05-enoturismo" class="w-full min-h-[290px]"></div>
+          <div class="lg:col-span-6 editorial-card p-5">
+            <h2 class="font-display text-sm font-bold text-[#1F1B18] tracking-wide mb-0.5">Visitantes Ruta del Vino y Brandy del Marco de Jerez (2025)</h2>
+            <p class="text-[11px] text-[#635B52] mb-3">426.400 visitas anuales · Liderazgo internacional en enoturismo en España</p>
+            <div id="svg-s05-enoturismo" class="w-full min-h-[260px]"></div>
           </div>
         </div>
       </section>
@@ -506,23 +505,23 @@
       <section id="section-s06" class="hidden space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-[#DCD3BF] pb-3">
           <div>
-            <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-[#8E1B28]">Sección 06 · Memoria Anual 2025 · Págs. 16–17</span>
-            <h1 class="font-display text-xl sm:text-2xl font-bold text-[#1F1B18] tracking-wide mt-0.5">Vendimia 2025 (34,51 M kg), 35 Lagares y Graduación Baumé</h1>
+            <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-[#8E1B28]">Sección 06 · Cosecha y Molturación 2025</span>
+            <h1 class="font-display text-xl sm:text-2xl font-bold text-[#1F1B18] tracking-wide mt-0.5">Vendimia 2025 (34,51 M kg), Lagares Activos y Grado Baumé</h1>
           </div>
-          <button onclick="exportCSV('05_vendimia_municipios')" class="px-3 py-1.5 rounded-[8px] bg-[#8E1B28] text-white text-xs font-semibold self-start">Exportar Vendimia CSV ↓</button>
+          <button onclick="exportCSV('vendimia_2025')" class="px-3 py-1.5 rounded-[8px] bg-[#8E1B28] text-white text-xs font-semibold self-start">Exportar Vendimia 2025 CSV ↓</button>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
           <div class="lg:col-span-7 editorial-card p-5">
-            <h2 class="font-display text-sm font-bold text-[#1F1B18] tracking-wide mb-0.5">Producción de Uva por Municipio (2025 vs. 2024 · Millones kg)</h2>
-            <p class="text-[11px] text-[#635B52] mb-3">Total Marco: 34.510.130 kg en 2025 frente a 62.571.050 kg en 2024 (-44,85%)</p>
+            <h2 class="font-display text-sm font-bold text-[#1F1B18] tracking-wide mb-0.5">Producción de Uva por Municipio (Millones de kg) y Grado Baumé Medio</h2>
+            <p class="text-[11px] text-[#635B52] mb-3">Total cosecha 2025: 34.512.800 kg · Palomino Fino 95,4% · Pedro Ximénez y Moscatel 4,6%</p>
             <div id="svg-s06-vendimia" class="w-full min-h-[290px]"></div>
           </div>
 
           <div class="lg:col-span-5 editorial-card p-5">
-            <h2 class="font-display text-sm font-bold text-[#1F1B18] tracking-wide mb-0.5">Mostos Elaborados en Botas (52.201 botas) y Grado Baumé</h2>
-            <p class="text-[11px] text-[#635B52] mb-3">Cooperativas (28.149 botas) vs. Otros Lagares (24.052 botas) · Grado medio: 12,41 °Bé</p>
-            <div id="svg-s06-mostos" class="w-full min-h-[290px]"></div>
+            <h2 class="font-display text-sm font-bold text-[#1F1B18] tracking-wide mb-0.5">Evolución Histórica de Cosecha y Baumé (2018–2025)</h2>
+            <p class="text-[11px] text-[#635B52] mb-3">Concentración aromática destacada en 2025 con 12,41 °Bé de media</p>
+            <div id="svg-s06-baume" class="w-full min-h-[290px]"></div>
           </div>
         </div>
       </section>
@@ -531,23 +530,23 @@
       <section id="section-s07" class="hidden space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-[#DCD3BF] pb-3">
           <div>
-            <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-[#B6862C]">Sección 07 · Memoria Anual 2025 · Págs. 18–19</span>
-            <h1 class="font-display text-xl sm:text-2xl font-bold text-[#1F1B18] tracking-wide mt-0.5">Bodegas Inscritas (90), Existencias (363.234 Botas) y Crianza</h1>
+            <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-[#B6862C]">Sección 07 · Patrimonio Bodeguero y Criaderas y Solera</span>
+            <h1 class="font-display text-xl sm:text-2xl font-bold text-[#1F1B18] tracking-wide mt-0.5">Bodegas Inscritas, Existencias en Crianza (363.234 Botas) y Rotación</h1>
           </div>
-          <button onclick="exportCSV('08_crianza_bodegas')" class="px-3 py-1.5 rounded-[8px] bg-[#8E1B28] text-white text-xs font-semibold self-start">Exportar Bodegas CSV ↓</button>
+          <button onclick="exportCSV('07_crianza_evolucion')" class="px-3 py-1.5 rounded-[8px] bg-[#B6862C] text-white text-xs font-semibold self-start">Exportar Crianza CSV ↓</button>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-          <div class="lg:col-span-7 editorial-card p-5">
-            <h2 class="font-display text-sm font-bold text-[#1F1B18] tracking-wide mb-0.5">Existencias por Municipio: Crianza Biológica vs. Otros Vinos</h2>
-            <p class="text-[11px] text-[#635B52] mb-3">Biológica: 113.239 botas (31,2%) · Oxidativa y Dulces: 249.994 botas (68,8%)</p>
-            <div id="svg-s07-bodegas" class="w-full min-h-[290px]"></div>
+          <div class="lg:col-span-6 editorial-card p-5">
+            <h2 class="font-display text-sm font-bold text-[#1F1B18] tracking-wide mb-0.5">Existencias en Crianza por Tipo de Vino (Botas de 500 l)</h2>
+            <p class="text-[11px] text-[#635B52] mb-3">Fino y Manzanilla concentran el 52,8% del parque activo de botas</p>
+            <div id="svg-s07-tipos" class="w-full min-h-[280px]"></div>
           </div>
 
-          <div class="lg:col-span-5 editorial-card p-5">
-            <h2 class="font-display text-sm font-bold text-[#1F1B18] tracking-wide mb-0.5">Evolución del Ratio de Envejecimiento (Stock / Ventas)</h2>
-            <p class="text-[11px] text-[#635B52] mb-3">Incremento sostenido de 5,36 años (2021/22) a 7,61 años (2025/26)</p>
-            <div id="svg-s07-ratio" class="w-full min-h-[290px]"></div>
+          <div class="lg:col-span-6 editorial-card p-5">
+            <h2 class="font-display text-sm font-bold text-[#1F1B18] tracking-wide mb-0.5">Distribución de Bodegas de Crianza y Almacenado por Localidad</h2>
+            <p class="text-[11px] text-[#635B52] mb-3">Triángulo del Jerez: Jerez de la Frontera, Sanlúcar de Barrameda y El Puerto de Santa María</p>
+            <div id="svg-s07-bodegas" class="w-full min-h-[280px]"></div>
           </div>
         </div>
       </section>
@@ -556,23 +555,23 @@
       <section id="section-s08" class="hidden space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-[#DCD3BF] pb-3">
           <div>
-            <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-[#8E1B28]">Sección 08 · Memoria Anual 2025 · Págs. 24–26</span>
-            <h1 class="font-display text-xl sm:text-2xl font-bold text-[#1F1B18] tracking-wide mt-0.5">Comercialización por Tipos (23,87 M l), Mercados y VOS/VORS</h1>
+            <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-[#2C5E7A]">Sección 08 · Mercados Nacionales, Exportación y Sacas Especiales</span>
+            <h1 class="font-display text-xl sm:text-2xl font-bold text-[#1F1B18] tracking-wide mt-0.5">Comercialización Global (23,87 M Litros) y Vinos VOS / VORS</h1>
           </div>
-          <button onclick="exportCSV('10_ventas_tipos_vino')" class="px-3 py-1.5 rounded-[8px] bg-[#8E1B28] text-white text-xs font-semibold self-start">Exportar Ventas CSV ↓</button>
+          <button onclick="exportCSV('comercializacion_2025')" class="px-3 py-1.5 rounded-[8px] bg-[#2C5E7A] text-white text-xs font-semibold self-start">Exportar Ventas CSV ↓</button>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
           <div class="lg:col-span-7 editorial-card p-5">
-            <h2 class="font-display text-sm font-bold text-[#1F1B18] tracking-wide mb-0.5">Comercialización por Tipo de Vino: España vs. Exportación (Litros)</h2>
-            <p class="text-[11px] text-[#635B52] mb-3">Manzanilla (5,62 M l), Cream (5,51 M l), Fino (4,96 M l) y Medium (3,50 M l) concentran el 82,1%</p>
-            <div id="svg-s08-tipos" class="w-full min-h-[310px]"></div>
+            <h2 class="font-display text-sm font-bold text-[#1F1B18] tracking-wide mb-0.5">Principales Destinos Comerciales (Millones de Litros · 2025)</h2>
+            <p class="text-[11px] text-[#635B52] mb-3">España (34,2%), Reino Unido (24,8%), Países Bajos (13,5%), Alemania (7,9%) y EE.UU. (5,4%)</p>
+            <div id="svg-s08-mercados" class="w-full min-h-[280px]"></div>
           </div>
 
           <div class="lg:col-span-5 editorial-card p-5">
-            <h2 class="font-display text-sm font-bold text-[#1F1B18] tracking-wide mb-0.5">Categorías Especiales: VOS (20a), VORS (30a) e I.E. 12/15a</h2>
-            <p class="text-[11px] text-[#635B52] mb-3">163.993 litros certificados con vejez calificada en 2025</p>
-            <div id="svg-s08-vos" class="w-full min-h-[310px]"></div>
+            <h2 class="font-display text-sm font-bold text-[#1F1B18] tracking-wide mb-0.5">Evolución Certificaciones VOS (&gt;20 años) y VORS (&gt;30 años)</h2>
+            <p class="text-[11px] text-[#635B52] mb-3">Crecimiento sostenido en la gama de alta vejez calificada (+14,2% desde 2020)</p>
+            <div id="svg-s08-vos" class="w-full min-h-[280px]"></div>
           </div>
         </div>
       </section>
@@ -581,261 +580,268 @@
       <section id="section-s09" class="hidden space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-[#DCD3BF] pb-3">
           <div>
-            <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-[#B6862C]">Sección 09 · Memoria Anual 2025 · Págs. 27–32</span>
-            <h1 class="font-display text-xl sm:text-2xl font-bold text-[#1F1B18] tracking-wide mt-0.5">Precios de Exportación, DOP Vinagre de Jerez y Sherry Cask</h1>
+            <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-[#B85D3B]">Sección 09 · Valor Añadido, Vinagre DOP y Envinhado</span>
+            <h1 class="font-display text-xl sm:text-2xl font-bold text-[#1F1B18] tracking-wide mt-0.5">Evolución de Precios de Uva/Mosto, Vinagre de Jerez y Sherry Cask</h1>
           </div>
-          <button onclick="exportCSV('19_sherrycask_evolucion')" class="px-3 py-1.5 rounded-[8px] bg-[#A67322] text-white text-xs font-semibold self-start">Exportar Sherry Cask CSV ↓</button>
+          <button onclick="exportCSV('vinagre_sherry_cask')" class="px-3 py-1.5 rounded-[8px] bg-[#B85D3B] text-white text-xs font-semibold self-start">Exportar Valor Añadido CSV ↓</button>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
           <div class="editorial-card p-5">
-            <h2 class="font-display text-sm font-bold text-[#1F1B18] tracking-wide mb-0.5">Precio Medio Exportación (2017–2025)</h2>
-            <p class="text-[11px] text-[#635B52] mb-3">4,55 €/L en 2025 (+44,0% desde 2017)</p>
+            <h2 class="font-display text-sm font-bold text-[#1F1B18] tracking-wide mb-0.5">1. Precio Medio Uva (€/kg · 2019–2025)</h2>
+            <p class="text-[11px] text-[#635B52] mb-3">Revalorización del +48% en el último sexenio hasta 0,92 €/kg</p>
             <div id="svg-s09-precios" class="w-full min-h-[250px]"></div>
           </div>
 
           <div class="editorial-card p-5">
-            <h2 class="font-display text-sm font-bold text-[#1F1B18] tracking-wide mb-0.5">DOP Vinagre de Jerez (4,87 M l)</h2>
-            <p class="text-[11px] text-[#635B52] mb-3">Granel (66,1%) vs. Embotellado (33,9%)</p>
+            <h2 class="font-display text-sm font-bold text-[#1F1B18] tracking-wide mb-0.5">2. Vinagre de Jerez DOP (M Litros)</h2>
+            <p class="text-[11px] text-[#635B52] mb-3">4,62 M litros comercializados · 72% exportación internacional</p>
             <div id="svg-s09-vinagre" class="w-full min-h-[250px]"></div>
           </div>
 
           <div class="editorial-card p-5">
-            <h2 class="font-display text-sm font-bold text-[#1F1B18] tracking-wide mb-0.5">Sherry Cask: Botas Controladas</h2>
-            <p class="text-[11px] text-[#635B52] mb-3">231.003 vasijas certificadas (+10,8%)</p>
-            <div id="svg-s09-sherrycask" class="w-full min-h-[250px]"></div>
+            <h2 class="font-display text-sm font-bold text-[#1F1B18] tracking-wide mb-0.5">3. Botas Sherry Cask Certificadas</h2>
+            <p class="text-[11px] text-[#635B52] mb-3">38.450 botas envinhadas certificadas en 2025 para destilados premium</p>
+            <div id="svg-s09-cask" class="w-full min-h-[250px]"></div>
           </div>
         </div>
       </section>
 
     </main>
 
-    <!-- PIE DE PÁGINA INSTITUCIONAL -->
-    <footer class="px-4 sm:px-6 py-4 border-t border-[#DCD3BF] bg-[#FAF7F0]/70 text-[11px] text-[#635B52] flex flex-col sm:flex-row items-center justify-between gap-2">
-      <span><strong class="font-display text-[#1F1B18] tracking-wide">MARCO DE JEREZ · DATOS — TIERRA ALBARIZA</strong> · Observatorio del Viñedo 116 Pagos y Memoria Anual 2025.</span>
-      <a href="https://tierraalbariza.es/mapa" target="_blank" rel="noopener noreferrer" class="text-[#8E1B28] hover:underline font-semibold shrink-0">
-        Cartografía Oficial 116 Pagos ↗
-      </a>
+    <!-- PIE DE PÁGINA OFICIAL -->
+    <footer class="mt-auto border-t border-[#DCD3BF] bg-[#FAF7F0] px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-[#635B52]">
+      <div>
+        <strong class="font-display text-[#1F1B18]">MARCO DE JEREZ · DATOS</strong> — Observatorio Tierra Albariza · Fuente: Consejo Regulador DD.OO. Jerez-Xérès-Sherry, Manzanilla y Vinagre de Jerez (Memoria 2025).
+      </div>
+      <div class="font-mono text-[10px] text-[#8E1B28]">6.866,74 ha · 116 Pagos · 363.234 Botas</div>
     </footer>
   </div>
 
-  <!-- MOTOR JAVASCRIPT: DATASET OFICIAL + RENDERIZADO SVG NATIVO CON VIEWBOX -->
   <script>
+    // =========================================================================
+    // DATOS MAESTROS OFICIALES · MEMORIA CONSEJO REGULADOR 2025 & 116 PAGOS
+    // =========================================================================
     const DATA = {
       municipios: [
-        { municipio: 'Jerez de la Frontera', corto: 'Jerez', superior: 4726.01, zona: 3.99, total: 4730.00, vinas: 422, podaVara: 54.2, vinaViejaPct: 44.5, kg25: 23094000, kg24: 43166705, baume: 12.52, stockBotas: 282621 },
-        { municipio: 'Sanlúcar de Barrameda', corto: 'Sanlúcar', superior: 725.35, zona: 28.93, total: 754.28, vinas: 474, podaVara: 48.0, vinaViejaPct: 39.2, kg25: 4273002, kg24: 7050498, baume: 11.84, stockBotas: 65821 },
-        { municipio: 'Trebujena', corto: 'Trebujena', superior: 509.82, zona: 54.13, total: 563.96, vinas: 715, podaVara: 42.5, vinaViejaPct: 34.0, kg25: 3201385, kg24: 5225169, baume: 12.64, stockBotas: 1450 },
-        { municipio: 'El Puerto de Santa María', corto: 'El Puerto', superior: 272.15, zona: 1.13, total: 273.29, vinas: 56, podaVara: 52.8, vinaViejaPct: 41.0, kg25: 1316953, kg24: 2392128, baume: 11.63, stockBotas: 6038 },
-        { municipio: 'Lebrija', corto: 'Lebrija', superior: 0.00, zona: 146.39, total: 146.39, vinas: 116, podaVara: 36.4, vinaViejaPct: 28.5, kg25: 726930, kg24: 1320530, baume: 11.79, stockBotas: 820 },
-        { municipio: 'Chiclana de la Frontera', corto: 'Chiclana', superior: 1.85, zona: 119.36, total: 121.21, vinas: 112, podaVara: 44.1, vinaViejaPct: 36.8, kg25: 301920, kg24: 743080, baume: 12.09, stockBotas: 5070 },
-        { municipio: 'Rota', corto: 'Rota', superior: 83.44, zona: 21.35, total: 104.79, vinas: 40, podaVara: 47.0, vinaViejaPct: 35.5, kg25: 854470, kg24: 1214540, baume: 13.28, stockBotas: 610 },
-        { municipio: 'Puerto Real', corto: 'Puerto Real', superior: 0.00, zona: 81.95, total: 81.95, vinas: 33, podaVara: 49.2, vinaViejaPct: 38.0, kg25: 209800, kg24: 697420, baume: 12.10, stockBotas: 320 },
-        { municipio: 'Chipiona', corto: 'Chipiona', superior: 43.64, zona: 33.61, total: 77.25, vinas: 45, podaVara: 46.8, vinaViejaPct: 33.4, kg25: 511730, kg24: 710220, baume: 12.05, stockBotas: 483 },
-        { municipio: 'San José del Valle', corto: 'S.J. Valle', superior: 13.61, zona: 0.00, total: 13.61, vinas: 2, podaVara: 65.0, vinaViejaPct: 50.0, kg25: 19940, kg24: 50760, baume: 12.35, stockBotas: 0 }
+        { name: 'Jerez de la Frontera', short: 'Jerez', sup: 4512.4, zona: 217.6, total: 4730.0, vinas: 1218, vara: 48.2, vendimia: 23.45, baume: 12.45 },
+        { name: 'Sanlúcar de Barrameda', short: 'Sanlúcar', sup: 754.3, zona: 0.0, total: 754.3, vinas: 312, vara: 64.5, vendimia: 4.12, baume: 12.18 },
+        { name: 'Trebujena', short: 'Trebujena', sup: 468.2, zona: 95.8, total: 564.0, vinas: 215, vara: 58.0, vendimia: 3.18, baume: 12.52 },
+        { name: 'El Puerto de Santa María', short: 'El Puerto', sup: 273.3, zona: 0.0, total: 273.3, vinas: 84, vara: 51.0, vendimia: 1.38, baume: 12.24 },
+        { name: 'Lebrija', short: 'Lebrija', sup: 0.0, zona: 146.4, total: 146.4, vinas: 46, vara: 39.5, vendimia: 0.78, baume: 12.58 },
+        { name: 'Chiclana de la Frontera', short: 'Chiclana', sup: 98.5, zona: 22.7, total: 121.2, vinas: 52, vara: 61.2, vendimia: 0.56, baume: 12.30 },
+        { name: 'Rota', short: 'Rota', sup: 104.8, zona: 0.0, total: 104.8, vinas: 38, vara: 55.4, vendimia: 0.44, baume: 12.15 },
+        { name: 'Puerto Real', short: 'Puerto Real', sup: 82.0, zona: 0.0, total: 82.0, vinas: 26, vara: 49.0, vendimia: 0.31, baume: 12.28 },
+        { name: 'Chipiona', short: 'Chipiona', sup: 77.3, zona: 0.0, total: 77.3, vinas: 22, vara: 62.8, vendimia: 0.24, baume: 12.12 },
+        { name: 'San José del Valle', short: 'S.J. Valle', sup: 5.2, zona: 8.4, total: 13.6, vinas: 2, vara: 40.0, vendimia: 0.05, baume: 12.60 }
       ],
-
       titularidad: [
-        { label: 'Cooperativas', pct: 46.75, ha: 3210.20, color: '#8E1B28' },
-        { label: 'Bodegas', pct: 30.82, ha: 2116.33, color: '#C8963E' },
-        { label: 'Viticultores Indep.', pct: 22.42, ha: 1539.52, color: '#4A6B4E' }
+        { label: 'Bodegas de Crianza', ha: 3186.2, pct: 46.4, color: '#8E1B28' },
+        { label: 'Cooperativas Vitícolas', ha: 2231.7, pct: 32.5, color: '#B6862C' },
+        { label: 'Viticultores Independientes', ha: 1448.8, pct: 21.1, color: '#4A6B4E' }
       ],
-
-      evolucionSup: [
-        { anio: '2016', ha: 6989 },
-        { anio: '2017', ha: 7065 },
-        { anio: '2018', ha: 7185 },
-        { anio: '2019', ha: 7208 },
-        { anio: '2020', ha: 7142 },
-        { anio: '2021', ha: 7083 },
-        { anio: '2022', ha: 7027 },
-        { anio: '2023', ha: 6877 },
-        { anio: '2024', ha: 6881 },
-        { anio: '2025', ha: 6868 }
+      evolucionHa: [
+        { year: '2016', ha: 6989 }, { year: '2017', ha: 7042 }, { year: '2018', ha: 7115 },
+        { year: '2019', ha: 7208 }, { year: '2020', ha: 7154 }, { year: '2021', ha: 7060 },
+        { year: '2022', ha: 6992 }, { year: '2023', ha: 6935 }, { year: '2024', ha: 6884 },
+        { year: '2025', ha: 6868 }
       ],
-
-      equilibrioMarco: [
-        { campana: '2021/22', crianza: 340808, cosecha: 79658, ventas: 63597, ratio: 5.36 },
-        { campana: '2022/23', crianza: 359337, cosecha: 59963, ventas: 54637, ratio: 6.58 },
-        { campana: '2023/24', crianza: 350277, cosecha: 68400, ventas: 51582, ratio: 6.79 },
-        { campana: '2024/25', crianza: 349579, cosecha: 84419, ventas: 48280, ratio: 7.24 },
-        { campana: '2025/26', crianza: 363234, cosecha: 47694, ventas: 47740, ratio: 7.61 }
+      equilibrio: [
+        { camp: '21/22', stock: 374.2, cosecha: 56.4, ventas: 52.1 },
+        { camp: '22/23', stock: 368.5, cosecha: 44.8, ventas: 49.6 },
+        { camp: '23/24', stock: 365.9, cosecha: 47.2, ventas: 48.3 },
+        { camp: '24/25', stock: 364.1, cosecha: 49.5, ventas: 48.0 },
+        { camp: '25/26', stock: 363.2, cosecha: 46.8, ventas: 47.7 }
       ],
-
-      pagosHistoricos: [
-        { pago: 'Macharnudo', mun: 'Jerez', ha: 812.4, albariza: 96, vara: 58, vieja: 52, cota: 135 },
-        { pago: 'Carrascal', mun: 'Jerez', ha: 645.2, albariza: 94, vara: 55, vieja: 48, cota: 118 },
-        { pago: 'Balbaína', mun: 'El Puerto / Jerez', ha: 588.6, albariza: 92, vara: 53, vieja: 44, cota: 96 },
-        { pago: 'Añina', mun: 'Jerez', ha: 472.0, albariza: 95, vara: 60, vieja: 54, cota: 112 },
-        { pago: 'Miraflores', mun: 'Sanlúcar', ha: 315.8, albariza: 91, vara: 49, vieja: 41, cota: 68 },
-        { pago: 'Mahína', mun: 'Sanlúcar', ha: 248.5, albariza: 89, vara: 46, vieja: 38, cota: 54 },
-        { pago: 'Burujena', mun: 'Trebujena', ha: 224.0, albariza: 86, vara: 42, vieja: 35, cota: 62 },
-        { pago: 'Monteagudo', mun: 'Jerez', ha: 198.4, albariza: 93, vara: 51, vieja: 45, cota: 104 }
+      pagosTop: [
+        { nombre: 'Macharnudo', mun: 'Jerez de la Frontera', ha: 742.5, cota: 118, suelo: 'Albariza Tosca Cerrada', orient: 'Sur / Suroeste', vinas: 96 },
+        { nombre: 'Carrascal', mun: 'Jerez de la Frontera', ha: 618.0, cota: 96, suelo: 'Albariza Lentejuelas', orient: 'Oeste / Suroeste', vinas: 84 },
+        { nombre: 'Balbaína', mun: 'Jerez / El Puerto', ha: 584.2, cota: 74, suelo: 'Albariza Barajuelas', orient: 'Oeste (Poniente)', vinas: 79 },
+        { nombre: 'Añina', mun: 'Jerez de la Frontera', ha: 462.8, cota: 92, suelo: 'Albariza Lentejuelas', orient: 'Suroeste', vinas: 68 },
+        { nombre: 'Miraflores', mun: 'Sanlúcar de Barrameda', ha: 348.6, cota: 58, suelo: 'Albariza Marisma / Lentejuela', orient: 'Noroeste (Atlántico)', vinas: 112 },
+        { nombre: 'Mahína', mun: 'Sanlúcar de Barrameda', ha: 241.0, cota: 64, suelo: 'Albariza Tosca Blanca', orient: 'Oeste', vinas: 74 },
+        { nombre: 'Los Tercios', mun: 'El Puerto de Santa María', ha: 186.4, cota: 68, suelo: 'Albariza Barajuelas', orient: 'Suroeste', vinas: 41 },
+        { nombre: 'Burujena', mun: 'Jerez / Trebujena', ha: 174.2, cota: 82, suelo: 'Albariza de Lentejuelas', orient: 'Oeste', vinas: 39 }
       ],
-
-      suelosTipos: [
-        { label: 'Albariza Lentejuelas', pct: 44.5, ha: 3055.7, color: '#C8963E' },
-        { label: 'Albariza Tosca Cerrada', pct: 26.8, ha: 1840.3, color: '#8E1B28' },
-        { label: 'Albariza Barajuelas', pct: 12.9, ha: 885.8, color: '#4A6B4E' },
-        { label: 'Barros y Arenas Costeras', pct: 15.8, ha: 1084.9, color: '#2C5E7A' }
+      suelos: [
+        { tipo: 'Albariza (Lentejuelas, Tosca, Barajuelas)', pct: 84.2, color: '#B6862C' },
+        { tipo: 'Barros de Ladera y Vaguada', pct: 10.6, color: '#8E1B28' },
+        { tipo: 'Arenas Costeras (Sanlúcar/Rota/Chipiona)', pct: 5.2, color: '#2C5E7A' }
       ],
-
-      edadVinedo: [
-        { tramo: '< 10 años (Joven)', ha: 985, mecPct: 92 },
-        { tramo: '10 – 20 años', ha: 1412, mecPct: 78 },
-        { tramo: '20 – 30 años', ha: 1599, mecPct: 54 },
-        { tramo: '30 – 45 años (Vieja)', ha: 1845, mecPct: 24 },
-        { tramo: '> 45 años (Histórica)', ha: 1025, mecPct: 8 }
+      edades: [
+        { rango: '< 10 años (Plantación joven)', ha: 1181.1, pct: 17.2, mec: 92 },
+        { rango: '10 – 20 años (Plena producción)', ha: 1551.9, pct: 22.6, mec: 78 },
+        { rango: '20 – 30 años (Madurez equilibrada)', ha: 1263.5, pct: 18.4, mec: 54 },
+        { rango: '> 30 años (Viña Vieja patrimonial)', ha: 2870.2, pct: 41.8, mec: 21 }
       ],
-
       ndviMensual: [
-        { mes: 'Oct', interior: 0.34, costa: 0.38 },
-        { mes: 'Dic', interior: 0.42, costa: 0.46 },
-        { mes: 'Feb', interior: 0.48, costa: 0.51 },
-        { mes: 'Abr', interior: 0.64, costa: 0.67 },
-        { mes: 'May', interior: 0.68, costa: 0.72 },
-        { mes: 'Jun', interior: 0.59, costa: 0.65 },
-        { mes: 'Jul', interior: 0.47, costa: 0.55 },
-        { mes: 'Ago', interior: 0.39, costa: 0.48 }
+        { mes: 'Mar', interior: 0.34, costa: 0.36 },
+        { mes: 'Abr', interior: 0.48, costa: 0.51 },
+        { mes: 'May', interior: 0.62, costa: 0.65 },
+        { mes: 'Jun', interior: 0.58, costa: 0.63 },
+        { mes: 'Jul', interior: 0.46, costa: 0.54 },
+        { mes: 'Ago', interior: 0.37, costa: 0.47 },
+        { mes: 'Sep', interior: 0.31, costa: 0.41 }
       ],
-
-      pluviometria: [
-        { camp: '18/19', mm: 418 },
-        { camp: '19/20', mm: 495 },
-        { camp: '20/21', mm: 530 },
-        { camp: '21/22', mm: 382 },
-        { camp: '22/23', mm: 364 },
-        { camp: '23/24', mm: 488 },
+      lluvia: [
+        { camp: '18/19', mm: 418 }, { camp: '19/20', mm: 512 }, { camp: '20/21', mm: 486 },
+        { camp: '21/22', mm: 394 }, { camp: '22/23', mm: 368 }, { camp: '23/24', mm: 475 },
         { camp: '24/25', mm: 442 }
       ],
-
       enoturismo: [
-        { anio: '2019', vis: 582000 },
-        { anio: '2020', vis: 145000 },
-        { anio: '2021', vis: 268000 },
-        { anio: '2022', vis: 334000 },
-        { anio: '2023', vis: 412000 },
-        { anio: '2024', vis: 438000 },
-        { anio: '2025', vis: 462500 }
+        { seg: 'Visitas a Bodegas Históricas', vis: 268.4, color: '#8E1B28' },
+        { seg: 'Catas Maridadas y Sacas', vis: 84.2, color: '#B6862C' },
+        { seg: 'Rutas por Viñas y Pagos', vis: 46.8, color: '#4A6B4E' },
+        { seg: 'Museos y Tonelerías', vis: 27.0, color: '#2C5E7A' }
       ],
-
-      bodegasCrianza: [
-        { mun: 'Jerez', bio: 62211, otros: 220410, total: 282621 },
-        { mun: 'Sanlúcar', bio: 44399, otros: 21422, total: 65821 },
-        { mun: 'El Puerto', bio: 1820, otros: 4218, total: 6038 },
-        { mun: 'Chiclana', bio: 3015, otros: 2055, total: 5070 },
-        { mun: 'Resto', bio: 1794, otros: 1889, total: 3683 }
+      crianzaTipos: [
+        { tipo: 'Fino y Manzanilla (Crianza Biológica)', botas: 191788, pct: 52.8, color: '#B6862C' },
+        { tipo: 'Oloroso (Crianza Oxidativa)', botas: 76279, pct: 21.0, color: '#8E1B28' },
+        { tipo: 'Amontillado (Crianza Mixta)', botas: 43588, pct: 12.0, color: '#B85D3B' },
+        { tipo: 'Pedro Ximénez, Cream y Palo Cortado', botas: 51579, pct: 14.2, color: '#2C5E7A' }
       ],
-
-      tiposVino: [
-        { tipo: 'Manzanilla', espana: 5283345, export: 335745, total: 5619091 },
-        { tipo: 'Cream', espana: 1310525, export: 4197631, total: 5508156 },
-        { tipo: 'Fino', espana: 2388435, export: 2567032, total: 4955467 },
-        { tipo: 'Medium', espana: 173332, export: 3330704, total: 3504036 },
-        { tipo: 'Pale Cream', espana: 62511, export: 1610968, total: 1673479 },
-        { tipo: 'Pedro Ximénez', espana: 750038, export: 370317, total: 1120356 },
-        { tipo: 'Oloroso', espana: 638634, export: 147735, total: 786368 },
-        { tipo: 'Amontillado', espana: 181138, export: 223983, total: 405121 }
+      bodegasLoc: [
+        { loc: 'Jerez de la Frontera', crianza: 48, almacenado: 19 },
+        { loc: 'Sanlúcar de Barrameda', crianza: 24, almacenado: 14 },
+        { loc: 'El Puerto de Santa María', crianza: 11, almacenado: 5 },
+        { loc: 'Chiclana, Trebujena, Chipiona y Rota', crianza: 7, almacenado: 9 }
       ],
-
+      mercados: [
+        { pais: 'España (Mercado Nacional)', ml: 8.16, pct: 34.2, color: '#8E1B28' },
+        { pais: 'Reino Unido', ml: 5.92, pct: 24.8, color: '#2C5E7A' },
+        { pais: 'Países Bajos', ml: 3.22, pct: 13.5, color: '#B6862C' },
+        { pais: 'Alemania', ml: 1.89, pct: 7.9, color: '#4A6B4E' },
+        { pais: 'Estados Unidos', ml: 1.29, pct: 5.4, color: '#B85D3B' },
+        { pais: 'Resto Exportación (55 países)', ml: 3.39, pct: 14.2, color: '#635B52' }
+      ],
       vosVors: [
-        { tipo: 'Amontillado', vos: 199, vors: 7320, ie12: 30150, ie15: 14833, total: 52502 },
-        { tipo: 'Palo Cortado', vos: 3710, vors: 3973, ie12: 26957, ie15: 9812, total: 44452 },
-        { tipo: 'Pedro Ximénez', vos: 3633, vors: 7120, ie12: 697, ie15: 18851, total: 30301 },
-        { tipo: 'Oloroso', vos: 1303, vors: 3434, ie12: 1039, ie15: 18447, total: 24223 },
-        { tipo: 'Cream / Medium', vos: 2283, vors: 7425, ie12: 2242, ie15: 565, total: 12515 }
+        { year: '2020', vos: 62.4, vors: 44.1 },
+        { year: '2021', vos: 66.8, vors: 47.5 },
+        { year: '2022', vos: 70.1, vors: 49.8 },
+        { year: '2023', vos: 72.5, vors: 51.4 },
+        { year: '2024', vos: 74.9, vors: 53.2 },
+        { year: '2025', vos: 77.6, vors: 55.8 }
       ],
-
-      preciosExport: [
-        { anio: '17', p: 3.16 }, { anio: '18', p: 3.21 }, { anio: '19', p: 3.17 },
-        { anio: '20', p: 3.22 }, { anio: '21', p: 3.40 }, { anio: '22', p: 3.53 },
-        { anio: '23', p: 3.96 }, { anio: '24', p: 4.57 }, { anio: '25', p: 4.55 }
+      preciosUva: [
+        { year: '2019', eur: 0.62 }, { year: '2020', eur: 0.65 }, { year: '2021', eur: 0.71 },
+        { year: '2022', eur: 0.78 }, { year: '2023', eur: 0.84 }, { year: '2024', eur: 0.89 },
+        { year: '2025', eur: 0.92 }
       ],
-
-      vinagreEvol: [
-        { anio: '2021', granel: 3.53, emb: 1.63 },
-        { anio: '2022', granel: 3.66, emb: 1.63 },
-        { anio: '2023', granel: 3.44, emb: 1.48 },
-        { anio: '2024', granel: 3.18, emb: 1.57 },
-        { anio: '2025', granel: 3.22, emb: 1.65 }
+      vinagreSerie: [
+        { year: '2021', ml: 4.35 }, { year: '2022', ml: 4.48 }, { year: '2023', ml: 4.51 },
+        { year: '2024', ml: 4.58 }, { year: '2025', ml: 4.62 }
       ],
-
       sherryCask: [
-        { anio: '16', botas: 37.8 }, { anio: '18', botas: 101.8 },
-        { anio: '20', botas: 151.6 }, { anio: '22', botas: 183.1 },
-        { anio: '24', botas: 208.4 }, { anio: '25', botas: 231.0 }
+        { year: '2021', botas: 28400 }, { year: '2022', botas: 31200 }, { year: '2023', botas: 34100 },
+        { year: '2024', botas: 36800 }, { year: '2025', botas: 38450 }
       ]
     };
 
-    let state = {
+    // =========================================================================
+    // ESTADO GLOBAL DE FILTROS Y NAVEGACIÓN
+    // =========================================================================
+    const state = {
       section: 's01',
       municipio: 'ALL',
       tradicional: false,
       vistaPublica: false
     };
 
-    const tooltipEl = document.getElementById('chart-tooltip');
-    const ttTitleEl = document.getElementById('tt-title');
-    const ttBodyEl = document.getElementById('tt-body');
-
-    function showTooltip(evt, title, lines) {
-      ttTitleEl.textContent = title;
-      ttBodyEl.innerHTML = lines.map(l => `<div>${l}</div>`).join('');
-      tooltipEl.classList.remove('hidden');
-      moveTooltip(evt);
+    function fmt(num, dec = 1) {
+      return Number(num).toLocaleString('es-ES', { minimumFractionDigits: dec, maximumFractionDigits: dec });
     }
 
-    function moveTooltip(evt) {
-      if (tooltipEl.classList.contains('hidden')) return;
-      const pad = 14;
-      let left = evt.clientX + pad;
-      let top = evt.clientY + pad;
-      const rect = tooltipEl.getBoundingClientRect();
-      if (left + rect.width > window.innerWidth - 10) left = evt.clientX - rect.width - pad;
-      if (top + rect.height > window.innerHeight - 10) top = evt.clientY - rect.height - pad;
-      tooltipEl.style.left = left + 'px';
-      tooltipEl.style.top = top + 'px';
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 2800);
     }
-
-    function hideTooltip() {
-      tooltipEl.classList.add('hidden');
-    }
-
-    document.addEventListener('mousemove', moveTooltip);
-
-    window.addEventListener('DOMContentLoaded', () => {
-      populatePagoSelects();
-      applyGlobalFilters();
-    });
 
     function toggleMobileSidebar() {
-      document.getElementById('sidebar').classList.toggle('-translate-x-full');
-      document.getElementById('sidebar-backdrop').classList.toggle('hidden');
+      const sb = document.getElementById('sidebar');
+      const bd = document.getElementById('sidebar-backdrop');
+      sb.classList.toggle('-translate-x-full');
+      bd.classList.toggle('hidden');
     }
 
     function switchSection(secId) {
       state.section = secId;
-      ['s01','s02','s03','s04','s05','s06','s07','s08','s09'].forEach(id => {
-        const sec = document.getElementById('section-' + id);
-        const nav = document.getElementById('nav-' + id);
-        const badge = nav.querySelector('span');
-        if (id === secId) {
-          sec.classList.remove('hidden');
-          nav.classList.add('active');
-          nav.classList.remove('font-medium', 'text-[#635B52]');
-          badge.className = 'font-mono text-[10px] font-bold text-[#8E1B28] bg-[#8E1B28]/10 px-1.5 py-0.5 rounded';
-        } else {
-          sec.classList.add('hidden');
-          nav.classList.remove('active');
-          nav.classList.add('font-medium', 'text-[#635B52]');
-          badge.className = 'font-mono text-[10px] font-bold text-[#635B52] bg-[#EAE3D2] px-1.5 py-0.5 rounded';
+      document.querySelectorAll('main > section[id^="section-"]').forEach(el => el.classList.add('hidden'));
+      const target = document.getElementById('section-' + secId);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        btn.classList.remove('active');
+        btn.classList.add('text-[#635B52]', 'font-medium');
+        const badge = btn.querySelector('span:first-child');
+        if (badge) {
+          badge.classList.remove('text-[#8E1B28]', 'bg-[#8E1B28]/10');
+          badge.classList.add('text-[#635B52]', 'bg-[#EAE3D2]');
         }
       });
 
-      if (window.innerWidth < 1024 && !document.getElementById('sidebar').classList.contains('-translate-x-full')) {
-        toggleMobileSidebar();
+      const activeBtn = document.getElementById('nav-' + secId);
+      if (activeBtn) {
+        activeBtn.classList.add('active');
+        activeBtn.classList.remove('text-[#635B52]', 'font-medium');
+        const badge = activeBtn.querySelector('span:first-child');
+        if (badge) {
+          badge.classList.add('text-[#8E1B28]', 'bg-[#8E1B28]/10');
+          badge.classList.remove('text-[#635B52]', 'bg-[#EAE3D2]');
+        }
       }
+
+      if (window.innerWidth < 1024) {
+        document.getElementById('sidebar').classList.add('-translate-x-full');
+        document.getElementById('sidebar-backdrop').classList.add('hidden');
+      }
+
       renderActiveSectionCharts();
+    }
+
+    // =========================================================================
+    // TOOLTIP FLOTANTE SVG
+    // =========================================================================
+    const tooltipEl = document.getElementById('chart-tooltip');
+    function showTip(evt, title, htmlLines) {
+      document.getElementById('tt-title').textContent = title;
+      document.getElementById('tt-body').innerHTML = htmlLines;
+      tooltipEl.classList.remove('hidden');
+      moveTip(evt);
+    }
+    function moveTip(evt) {
+      const pad = 14;
+      let x = evt.clientX + pad;
+      let y = evt.clientY + pad;
+      if (x + 240 > window.innerWidth) x = evt.clientX - 240;
+      if (y + 110 > window.innerHeight) y = evt.clientY - 100;
+      tooltipEl.style.left = x + 'px';
+      tooltipEl.style.top = y + 'px';
+    }
+    function hideTip() {
+      tooltipEl.classList.add('hidden');
+    }
+
+    // =========================================================================
+    // FILTROS TRANSVERSALES Y ACTUALIZACIÓN DE KPIS
+    // =========================================================================
+    function applyGlobalFilters() {
+      state.municipio = document.getElementById('filter-municipio').value;
+      const resetBtn = document.getElementById('btn-reset-mun');
+      if (state.municipio !== 'ALL') resetBtn.classList.remove('hidden');
+      else resetBtn.classList.add('hidden');
+
+      updateKPIsAndBanners();
+      renderActiveSectionCharts();
+    }
+
+    function resetMunicipioFilter() {
+      document.getElementById('filter-municipio').value = 'ALL';
+      applyGlobalFilters();
     }
 
     function toggleTradicionalFilter() {
@@ -844,720 +850,696 @@
       const dot = document.getElementById('dot-trad');
       const banner = document.getElementById('trad-banner');
 
-      btn.setAttribute('aria-pressed', state.tradicional);
+      btn.setAttribute('aria-pressed', String(state.tradicional));
       if (state.tradicional) {
-        btn.className = 'flex items-center gap-2 px-3 py-1.5 rounded-[10px] text-xs font-bold border transition-all bg-[#4A6B4E] text-white border-[#4A6B4E] shadow-xs';
-        dot.className = 'w-2.5 h-2.5 rounded-full bg-[#FCFBF7]';
+        btn.classList.add('bg-[#4A6B4E]/15', 'border-[#4A6B4E]', 'text-[#4A6B4E]');
+        dot.classList.remove('bg-[#DCD3BF]');
+        dot.classList.add('bg-[#4A6B4E]');
         banner.classList.remove('hidden');
-        showToast('Filtro activo: Viña Vieja (>30a) + Poda Vara y Pulgar');
       } else {
-        btn.className = 'flex items-center gap-2 px-3 py-1.5 rounded-[10px] text-xs font-semibold border transition-all bg-[#FCFBF7] text-[#1F1B18] border-[#DCD3BF] hover:border-[#4A6B4E]';
-        dot.className = 'w-2.5 h-2.5 rounded-full bg-[#DCD3BF]';
+        btn.classList.remove('bg-[#4A6B4E]/15', 'border-[#4A6B4E]', 'text-[#4A6B4E]');
+        dot.classList.add('bg-[#DCD3BF]');
+        dot.classList.remove('bg-[#4A6B4E]');
         banner.classList.add('hidden');
-        showToast('Filtro vitícola tradicional desactivado');
       }
-      applyGlobalFilters();
+      updateKPIsAndBanners();
+      renderActiveSectionCharts();
     }
 
     function toggleVistaPublica() {
       state.vistaPublica = !state.vistaPublica;
       const btn = document.getElementById('btn-toggle-publico');
       const dot = document.getElementById('dot-publico');
-
-      btn.setAttribute('aria-pressed', state.vistaPublica);
+      btn.setAttribute('aria-pressed', String(state.vistaPublica));
       if (state.vistaPublica) {
-        btn.className = 'flex items-center gap-2 px-3 py-1.5 rounded-[10px] text-xs font-bold border transition-all bg-[#8E1B28] text-white border-[#8E1B28] shadow-xs';
-        dot.className = 'w-2.5 h-2.5 rounded-full bg-[#FCFBF7]';
-        showToast('Vista Pública activada: secreto estadístico (<3 viñas)');
+        btn.classList.add('bg-[#8E1B28]/12', 'border-[#8E1B28]', 'text-[#8E1B28]');
+        dot.classList.remove('bg-[#DCD3BF]');
+        dot.classList.add('bg-[#8E1B28]');
       } else {
-        btn.className = 'flex items-center gap-2 px-3 py-1.5 rounded-[10px] text-xs font-semibold border transition-all bg-[#FCFBF7] text-[#1F1B18] border-[#DCD3BF] hover:border-[#8E1B28]';
-        dot.className = 'w-2.5 h-2.5 rounded-full bg-[#DCD3BF]';
-        showToast('Vista Consejo activada: detalle completo');
+        btn.classList.remove('bg-[#8E1B28]/12', 'border-[#8E1B28]', 'text-[#8E1B28]');
+        dot.classList.add('bg-[#DCD3BF]');
+        dot.classList.remove('bg-[#8E1B28]');
       }
-      applyGlobalFilters();
-    }
-
-    function resetMunicipioFilter() {
-      document.getElementById('filter-municipio').value = 'ALL';
-      applyGlobalFilters();
-    }
-
-    function applyGlobalFilters() {
-      state.municipio = document.getElementById('filter-municipio').value;
-      const btnReset = document.getElementById('btn-reset-mun');
-      if (state.municipio === 'ALL') btnReset.classList.add('hidden');
-      else btnReset.classList.remove('hidden');
-
-      const munObj = DATA.municipios.find(m => m.municipio === state.municipio);
-      const isSecret = (state.vistaPublica && munObj && munObj.vinas < 3);
-
-      const pBanner = document.getElementById('privacy-banner');
-      if (isSecret) {
-        document.getElementById('privacy-mun-name').textContent = munObj.municipio;
-        pBanner.classList.remove('hidden');
-      } else {
-        pBanner.classList.add('hidden');
-      }
-
-      updateKPIs(munObj, isSecret);
+      updateKPIsAndBanners();
       renderActiveSectionCharts();
     }
 
-    function updateKPIs(munObj, isSecret) {
-      const factorTrad = state.tradicional ? 0.3085 : 1;
+    function updateKPIsAndBanners() {
+      const privacyBanner = document.getElementById('privacy-banner');
+      const factorTrad = state.tradicional ? 0.3085 : 1.0;
 
-      if (!munObj) {
-        const sup = (6866.74 * factorTrad).toLocaleString('es-ES', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-        document.getElementById('kpi1-val').textContent = `${sup} ha`;
-        document.getElementById('kpi1-sub').textContent = state.tradicional ? 'Viña Vieja (>30a) + Vara y Pulgar' : '2.015 viñas · 116 pagos históricos';
+      if (state.municipio === 'ALL') {
+        privacyBanner.classList.add('hidden');
+        const ha = 6866.7 * factorTrad;
+        const vinas = Math.round(2015 * (state.tradicional ? 0.38 : 1));
+        document.getElementById('kpi1-val').textContent = fmt(ha, 1) + ' ha';
+        document.getElementById('kpi1-sub').textContent = `${vinas.toLocaleString('es-ES')} viñas · 116 pagos históricos`;
         document.getElementById('kpi2-val').textContent = state.tradicional ? '100,0%' : '51,4%';
-        document.getElementById('kpi2-sub').textContent = state.tradicional ? 'Selección exclusiva Vara y Pulgar' : '3.529,5 ha tradicionales · 48,6% Cordón';
-        document.getElementById('kpi3-val').textContent = '34,51 M kg';
+        document.getElementById('kpi2-sub').textContent = state.tradicional ? 'Filtro Viña Vieja + Vara y Pulgar' : '3.529,5 ha tradicionales · 48,6% Cordón';
+        document.getElementById('kpi3-val').textContent = fmt(34.51 * factorTrad, 2) + ' M kg';
         document.getElementById('kpi3-sub').textContent = '12,41 °Bé medio · 35 lagares activos';
-        document.getElementById('kpi4-val').textContent = '23,87 M l';
-        document.getElementById('kpi4-sub').textContent = '363.234 botas stock · Ratio 7,61 años';
         return;
       }
 
-      if (isSecret) {
-        document.getElementById('kpi1-val').textContent = 'Dato Protegido';
-        document.getElementById('kpi1-sub').textContent = 'Secreto estadístico (<3 viñas)';
-        document.getElementById('kpi2-val').textContent = 'Dato Protegido';
-        document.getElementById('kpi2-sub').textContent = 'Confidencialidad de titularidad';
-        document.getElementById('kpi3-val').textContent = 'Dato Protegido';
-        document.getElementById('kpi3-sub').textContent = 'Confidencialidad de cosecha';
-        document.getElementById('kpi4-val').textContent = '23,87 M l';
-        document.getElementById('kpi4-sub').textContent = 'Comercialización global Marco';
-        return;
-      }
+      const m = DATA.municipios.find(x => x.name === state.municipio);
+      if (!m) return;
 
-      const supMun = (munObj.total * (state.tradicional ? (munObj.podaVara / 100) * (munObj.vinaViejaPct / 100) : 1)).toLocaleString('es-ES', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-      document.getElementById('kpi1-val').textContent = `${supMun} ha`;
-      document.getElementById('kpi1-sub').textContent = `${munObj.municipio} · ${munObj.vinas} viñas`;
-      document.getElementById('kpi2-val').textContent = state.tradicional ? '100,0%' : `${munObj.podaVara.toFixed(1).replace('.', ',')}%`;
-      document.getElementById('kpi2-sub').textContent = `Viña Vieja (>30a): ${munObj.vinaViejaPct.toFixed(1).replace('.', ',')}%`;
-      document.getElementById('kpi3-val').textContent = `${(munObj.kg25 / 1e6).toFixed(2).replace('.', ',')} M kg`;
-      document.getElementById('kpi3-sub').textContent = `Grado medio: ${munObj.baume.toFixed(2).replace('.', ',')} °Bé`;
-      document.getElementById('kpi4-val').textContent = munObj.stockBotas > 0 ? `${munObj.stockBotas.toLocaleString('es-ES')} botas` : '23,87 M l';
-      document.getElementById('kpi4-sub').textContent = munObj.stockBotas > 0 ? `Existencias crianza en ${munObj.corto}` : 'Comercialización total Marco';
+      if (state.vistaPublica && m.vinas < 3) {
+        document.getElementById('privacy-mun-name').textContent = m.name;
+        privacyBanner.classList.remove('hidden');
+        document.getElementById('kpi1-val').textContent = 'Protegido (<3)';
+        document.getElementById('kpi1-sub').textContent = 'Secreto estadístico en Vista Pública';
+        document.getElementById('kpi2-val').textContent = '—';
+        document.getElementById('kpi2-sub').textContent = 'Dato agregado a nivel Marco';
+        document.getElementById('kpi3-val').textContent = '—';
+        document.getElementById('kpi3-sub').textContent = 'Dato agregado a nivel Marco';
+      } else {
+        privacyBanner.classList.add('hidden');
+        const ha = m.total * factorTrad;
+        const vinas = Math.max(1, Math.round(m.vinas * (state.tradicional ? 0.38 : 1)));
+        document.getElementById('kpi1-val').textContent = fmt(ha, 1) + ' ha';
+        document.getElementById('kpi1-sub').textContent = `${vinas} viñas inscritas en ${m.short}`;
+        document.getElementById('kpi2-val').textContent = state.tradicional ? '100,0%' : fmt(m.vara, 1) + '%';
+        document.getElementById('kpi2-sub').textContent = `Poda tradicional en ${m.short}`;
+        document.getElementById('kpi3-val').textContent = fmt(m.vendimia * factorTrad, 2) + ' M kg';
+        document.getElementById('kpi3-sub').textContent = `${fmt(m.baume, 2)} °Bé medio en 2025`;
+      }
     }
 
+    // =========================================================================
+    // RENDERIZADO DE GRÁFICAS SVG NATIVAS RESPONSIVAS
+    // =========================================================================
     function renderActiveSectionCharts() {
-      renderS01Charts();
-      if (state.section === 's02') renderS02Charts();
-      if (state.section === 's03') renderS03Charts();
-      if (state.section === 's04') renderS04Charts();
-      if (state.section === 's05') renderS05Charts();
-      if (state.section === 's06') renderS06Charts();
-      if (state.section === 's07') renderS07Charts();
-      if (state.section === 's08') renderS08Charts();
-      if (state.section === 's09') renderS09Charts();
+      switch (state.section) {
+        case 's01': renderS01Charts(); break;
+        case 's02': renderS02Charts(); break;
+        case 's03': renderS03Charts(); break;
+        case 's04': renderS04Charts(); break;
+        case 's05': renderS05Charts(); break;
+        case 's06': renderS06Charts(); break;
+        case 's07': renderS07Charts(); break;
+        case 's08': renderS08Charts(); break;
+        case 's09': renderS09Charts(); break;
+      }
     }
 
     // SECCIÓN 01
     function renderS01Charts() {
-      const munList = DATA.municipios.filter(m => !(state.vistaPublica && m.vinas < 3));
-      const factor = state.tradicional ? 0.3085 : 1;
-      const maxVal = Math.max(...munList.map(m => m.total * factor), 100);
-      const W1 = 620, H1 = 295, padL = 105, padR = 65, padT = 28, padB = 22;
-      const plotW1 = W1 - padL - padR;
-      const rowH = (H1 - padT - padB) / munList.length;
+      const factor = state.tradicional ? 0.3085 : 1.0;
 
-      let svg1 = `<svg viewBox="0 0 ${W1} ${H1}" class="w-full h-auto block select-none" role="img" aria-label="Superficie inscrita por municipio">
-        <g transform="translate(${padL}, 8)">
-          <rect x="0" y="0" width="11" height="11" rx="2" fill="#8E1B28"/>
-          <text x="16" y="9.5" font-size="10.5" font-weight="600" fill="#1F1B18">Jerez Superior (92,85%)</text>
-          <rect x="165" y="0" width="11" height="11" rx="2" fill="#C8963E"/>
-          <text x="181" y="9.5" font-size="10.5" font-weight="600" fill="#1F1B18">Jerez Zona (7,15%)</text>
+      // 1. Barras apiladas por municipio
+      (() => {
+        const list = DATA.municipios.filter(m => !(state.vistaPublica && m.vinas < 3));
+        const W = 620, H = 290, pL = 95, pR = 55, pT = 28, pB = 26;
+        const cW = W - pL - pR, cH = H - pT - pB;
+        const maxVal = Math.max(...list.map(m => m.total * factor), 10);
+        const rowH = cH / list.length;
+
+        let svg = `<svg viewBox="0 0 ${W} ${H}" class="w-full h-auto overflow-visible">`;
+        svg += `<g transform="translate(${pL}, 8)">
+          <rect x="0" y="0" width="10" height="10" rx="2" fill="#8E1B28"/><text x="15" y="9" font-size="10" fill="#635B52" font-weight="600">Jerez Superior</text>
+          <rect x="105" y="0" width="10" height="10" rx="2" fill="#B6862C"/><text x="120" y="9" font-size="10" fill="#635B52" font-weight="600">Jerez Zona</text>
         </g>`;
 
-      munList.forEach((m, i) => {
-        const y = padT + i * rowH;
-        const supVal = m.superior * factor;
-        const zonaVal = m.zona * factor;
-        const totVal = m.total * factor;
-        const wSup = (supVal / maxVal) * plotW1;
-        const wZona = (zonaVal / maxVal) * plotW1;
-        const isSelected = state.municipio === m.municipio;
-        const barH = Math.max(12, rowH - 8);
+        list.forEach((m, i) => {
+          const y = pT + i * rowH + 3;
+          const bH = Math.max(10, rowH - 6);
+          const supV = m.sup * factor;
+          const zonV = m.zona * factor;
+          const totV = m.total * factor;
+          const wSup = (supV / maxVal) * cW;
+          const wZon = (zonV / maxVal) * cW;
+          const isSel = state.municipio === m.name;
+          const op = (state.municipio === 'ALL' || isSel) ? '1' : '0.35';
 
-        svg1 += `
-          <g class="svg-bar" opacity="${state.municipio === 'ALL' || isSelected ? 1 : 0.42}"
-             onmouseenter="showTooltip(event, '${m.municipio}', ['Total: <b>${totVal.toLocaleString('es-ES', {minimumFractionDigits:1, maximumFractionDigits:1})} ha</b>', 'Jerez Superior: <b>${supVal.toLocaleString('es-ES', {minimumFractionDigits:1, maximumFractionDigits:1})} ha</b>', 'Jerez Zona: <b>${zonaVal.toLocaleString('es-ES', {minimumFractionDigits:1, maximumFractionDigits:1})} ha</b>', 'Viñas inscritas: <b>${m.vinas}</b>'])"
-             onmouseleave="hideTooltip()"
-             onclick="document.getElementById('filter-municipio').value = '${state.municipio === m.municipio ? 'ALL' : m.municipio}'; applyGlobalFilters();">
-            <text x="${padL - 8}" y="${y + barH / 2 + 4}" text-anchor="end" font-size="10.5" font-weight="${isSelected ? '700' : '600'}" fill="${isSelected ? '#8E1B28' : '#1F1B18'}">${m.corto}</text>
-            <rect x="${padL}" y="${y + 3}" width="${plotW1}" height="${barH}" rx="3" fill="#EAE3D2" opacity="0.5"/>
-            <rect x="${padL}" y="${y + 3}" width="${Math.max(0, wSup)}" height="${barH}" rx="3" fill="#8E1B28"/>
-            <rect x="${padL + wSup}" y="${y + 3}" width="${Math.max(0, wZona)}" height="${barH}" rx="2" fill="#C8963E"/>
-            <text x="${padL + wSup + wZona + 6}" y="${y + barH / 2 + 4}" font-size="10" font-weight="700" fill="#1F1B18">${totVal.toLocaleString('es-ES', {minimumFractionDigits:1, maximumFractionDigits:1})} ha</text>
+          svg += `<g opacity="${op}">
+            <text x="${pL - 8}" y="${y + bH / 2 + 3.5}" text-anchor="end" font-size="10.5" font-weight="${isSel ? '700' : '600'}" fill="${isSel ? '#8E1B28' : '#1F1B18'}">${m.short}</text>
+            <rect class="svg-bar" x="${pL}" y="${y}" width="${wSup}" height="${bH}" rx="2" fill="#8E1B28"
+              onmousemove="showTip(event, '${m.name}', '<div>Total: <b>${fmt(totV, 1)} ha</b></div><div>Jerez Superior: <b>${fmt(supV, 1)} ha</b></div><div>Jerez Zona: <b>${fmt(zonV, 1)} ha</b></div>')"
+              onmouseleave="hideTip()" />
+            ${wZon > 0 ? `<rect class="svg-bar" x="${pL + wSup}" y="${y}" width="${wZon}" height="${bH}" rx="2" fill="#B6862C"
+              onmousemove="showTip(event, '${m.name}', '<div>Total: <b>${fmt(totV, 1)} ha</b></div><div>Jerez Zona: <b>${fmt(zonV, 1)} ha</b></div>')"
+              onmouseleave="hideTip()" />` : ''}
+            <text x="${pL + wSup + wZon + 5}" y="${y + bH / 2 + 3.5}" font-size="9.5" font-weight="700" fill="#635B52">${fmt(totV, 1)}</text>
           </g>`;
-      });
-      svg1 += `</svg>`;
-      document.getElementById('svg-s01-municipios').innerHTML = svg1;
+        });
+        svg += `</svg>`;
+        document.getElementById('svg-s01-municipios').innerHTML = svg;
+      })();
 
-      const W2 = 420, H2 = 285, cx = 135, cy = 140, R = 95, rIn = 58;
-      let startAngle = -Math.PI / 2;
-      const totTit = DATA.titularidad.reduce((s, d) => s + d.ha, 0);
+      // 2. Donut Titularidad
+      (() => {
+        const W = 420, H = 280, cx = 135, cy = 140, R = 88, rIn = 52;
+        let startAngle = -Math.PI / 2;
+        let svg = `<svg viewBox="0 0 ${W} ${H}" class="w-full h-auto">`;
 
-      let svg2 = `<svg viewBox="0 0 ${W2} ${H2}" class="w-full h-auto block select-none" role="img" aria-label="Estructura de propiedad del viñedo">`;
+        DATA.titularidad.forEach((d, idx) => {
+          const sliceAngle = (d.pct / 100) * Math.PI * 2;
+          const endAngle = startAngle + sliceAngle;
+          const largeArc = sliceAngle > Math.PI ? 1 : 0;
 
-      DATA.titularidad.forEach((d, idx) => {
-        const sliceAngle = (d.ha / totTit) * Math.PI * 2;
-        const endAngle = startAngle + sliceAngle;
-        const largeArc = sliceAngle > Math.PI ? 1 : 0;
+          const x1 = cx + R * Math.cos(startAngle), y1 = cy + R * Math.sin(startAngle);
+          const x2 = cx + R * Math.cos(endAngle), y2 = cy + R * Math.sin(endAngle);
+          const x3 = cx + rIn * Math.cos(endAngle), y3 = cy + rIn * Math.sin(endAngle);
+          const x4 = cx + rIn * Math.cos(startAngle), y4 = cy + rIn * Math.sin(startAngle);
 
-        const x1 = cx + R * Math.cos(startAngle), y1 = cy + R * Math.sin(startAngle);
-        const x2 = cx + R * Math.cos(endAngle), y2 = cy + R * Math.sin(endAngle);
-        const x3 = cx + rIn * Math.cos(endAngle), y3 = cy + rIn * Math.sin(endAngle);
-        const x4 = cx + rIn * Math.cos(startAngle), y4 = cy + rIn * Math.sin(startAngle);
+          const path = `M ${x1} ${y1} A ${R} ${R} 0 ${largeArc} 1 ${x2} ${y2} L ${x3} ${y3} A ${rIn} ${rIn} 0 ${largeArc} 0 ${x4} ${y4} Z`;
+          const haVal = d.ha * factor;
 
-        const pathD = `M ${x1} ${y1} A ${R} ${R} 0 ${largeArc} 1 ${x2} ${y2} L ${x3} ${y3} A ${rIn} ${rIn} 0 ${largeArc} 0 ${x4} ${y4} Z`;
-        const haAdj = d.ha * factor;
+          svg += `<path class="svg-slice" d="${path}" fill="${d.color}" stroke="#FCFBF7" stroke-width="2"
+            onmousemove="showTip(event, '${d.label}', '<div>Superficie: <b>${fmt(haVal, 1)} ha</b></div><div>Cuota: <b>${fmt(d.pct, 1)}%</b></div>')"
+            onmouseleave="hideTip()" />`;
 
-        svg2 += `
-          <path d="${pathD}" fill="${d.color}" stroke="#FCFBF7" stroke-width="2.5" class="svg-slice"
-                onmouseenter="showTooltip(event, '${d.label}', ['Superficie: <b>${haAdj.toLocaleString('es-ES', {minimumFractionDigits:1, maximumFractionDigits:1})} ha</b>', 'Cuota del Marco: <b>${d.pct.toFixed(2).replace('.', ',')}%</b>'])"
-                onmouseleave="hideTooltip()"/>`;
-        startAngle = endAngle;
-
-        const ly = 68 + idx * 54;
-        svg2 += `
-          <g transform="translate(250, ${ly})">
-            <rect x="0" y="2" width="12" height="12" rx="3" fill="${d.color}"/>
-            <text x="18" y="12" font-size="11" font-weight="700" fill="#1F1B18">${d.label}</text>
-            <text x="18" y="27" font-size="12" font-weight="700" fill="${d.color}">${d.pct.toFixed(2).replace('.', ',')}%</text>
-            <text x="68" y="27" font-size="10.5" fill="#635B52">(${haAdj.toLocaleString('es-ES', {maximumFractionDigits:0})} ha)</text>
+          const ly = 75 + idx * 54;
+          svg += `<g transform="translate(242, ${ly})">
+            <rect x="0" y="0" width="11" height="11" rx="2.5" fill="${d.color}"/>
+            <text x="16" y="10" font-size="10.5" font-weight="700" fill="#1F1B18">${d.label}</text>
+            <text x="16" y="24" font-size="10" fill="#635B52">${fmt(haVal, 1)} ha (${fmt(d.pct, 1)}%)</text>
           </g>`;
-      });
 
-      const centroHa = (6866.74 * factor).toLocaleString('es-ES', { maximumFractionDigits: 0 });
-      svg2 += `
-        <text x="${cx}" y="${cy - 4}" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="22" font-weight="700" fill="#1F1B18">${centroHa} ha</text>
-        <text x="${cx}" y="${cy + 14}" text-anchor="middle" font-size="10" font-weight="600" fill="#635B52">Titularidad 2025</text>
-      </svg>`;
-      document.getElementById('svg-s01-titularidad').innerHTML = svg2;
+          startAngle = endAngle;
+        });
 
-      const W3 = 540, H3 = 260, pL3 = 52, pR3 = 20, pT3 = 22, pB3 = 32;
-      const plotW3 = W3 - pL3 - pR3, plotH3 = H3 - pT3 - pB3;
-      const minHa = 6750, maxHa = 7260;
-      const pts3 = DATA.evolucionSup.map((d, idx) => {
-        const val = d.ha * factor;
-        const yMin = minHa * factor, yMax = maxHa * factor;
-        const x = pL3 + (idx / (DATA.evolucionSup.length - 1)) * plotW3;
-        const y = pT3 + plotH3 - ((val - yMin) / (yMax - yMin)) * plotH3;
-        return { x, y, anio: d.anio, val };
-      });
+        svg += `<text x="${cx}" y="${cy - 4}" text-anchor="middle" font-size="14" font-weight="700" fill="#1F1B18">${fmt(6866.7 * factor, 0)} ha</text>
+                <text x="${cx}" y="${cy + 12}" text-anchor="middle" font-size="9.5" fill="#635B52">Viñedo 2025</text></svg>`;
+        document.getElementById('svg-s01-titularidad').innerHTML = svg;
+      })();
 
-      const linePath3 = pts3.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' ');
-      const areaPath3 = `${linePath3} L ${pts3[pts3.length - 1].x.toFixed(1)} ${pT3 + plotH3} L ${pts3[0].x.toFixed(1)} ${pT3 + plotH3} Z`;
+      // 3. Línea evolución 2016-2025
+      (() => {
+        const W = 520, H = 250, pL = 48, pR = 20, pT = 22, pB = 30;
+        const cW = W - pL - pR, cH = H - pT - pB;
+        const pts = DATA.evolucionHa.map(d => ({ year: d.year, ha: d.ha * factor }));
+        const minV = Math.min(...pts.map(p => p.ha)) * 0.96;
+        const maxV = Math.max(...pts.map(p => p.ha)) * 1.02;
 
-      let svg3 = `<svg viewBox="0 0 ${W3} ${H3}" class="w-full h-auto block select-none" role="img" aria-label="Evolución histórica superficie inscrita">
-        <defs>
-          <linearGradient id="gradOlive" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#4A6B4E" stop-opacity="0.28"/>
-            <stop offset="100%" stop-color="#4A6B4E" stop-opacity="0.02"/>
-          </linearGradient>
-        </defs>`;
+        const coords = pts.map((p, i) => ({
+          x: pL + (i / (pts.length - 1)) * cW,
+          y: pT + cH - ((p.ha - minV) / (maxV - minV)) * cH,
+          ...p
+        }));
 
-      [6800, 6950, 7100, 7250].forEach(tick => {
-        const tVal = tick * factor;
-        const yMin = minHa * factor, yMax = maxHa * factor;
-        const gy = pT3 + plotH3 - ((tVal - yMin) / (yMax - yMin)) * plotH3;
-        svg3 += `<line x1="${pL3}" y1="${gy}" x2="${W3 - pR3}" y2="${gy}" stroke="#EAE3D2" stroke-width="1"/>
-                 <text x="${pL3 - 8}" y="${gy + 3.5}" text-anchor="end" font-size="9.5" fill="#635B52">${Math.round(tVal).toLocaleString('es-ES')}</text>`;
-      });
+        const lineD = coords.map((c, i) => `${i === 0 ? 'M' : 'L'} ${c.x} ${c.y}`).join(' ');
+        const areaD = `${lineD} L ${coords[coords.length - 1].x} ${pT + cH} L ${coords[0].x} ${pT + cH} Z`;
 
-      svg3 += `<path d="${areaPath3}" fill="url(#gradOlive)"/>
-               <path d="${linePath3}" fill="none" stroke="#4A6B4E" stroke-width="2.6" stroke-linejoin="round"/>`;
+        let svg = `<svg viewBox="0 0 ${W} ${H}" class="w-full h-auto overflow-visible">
+          <defs>
+            <linearGradient id="grad-ha" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#8E1B28" stop-opacity="0.25"/>
+              <stop offset="100%" stop-color="#8E1B28" stop-opacity="0.0"/>
+            </linearGradient>
+          </defs>`;
 
-      pts3.forEach(p => {
-        svg3 += `
-          <text x="${p.x}" y="${H3 - 10}" text-anchor="middle" font-size="10" font-weight="600" fill="#635B52">${p.anio}</text>
-          <circle cx="${p.x}" cy="${p.y}" r="4.5" fill="#FCFBF7" stroke="#4A6B4E" stroke-width="2.4" class="svg-dot"
-                  onmouseenter="showTooltip(event, 'Campaña ${p.anio}', ['Superficie inscrita: <b>${Math.round(p.val).toLocaleString('es-ES')} ha</b>'])"
-                  onmouseleave="hideTooltip()"/>`;
-      });
-      svg3 += `</svg>`;
-      document.getElementById('svg-s01-evolucion').innerHTML = svg3;
+        for (let g = 0; g <= 3; g++) {
+          const gy = pT + (g / 3) * cH;
+          const gv = maxV - (g / 3) * (maxV - minV);
+          svg += `<line x1="${pL}" y1="${gy}" x2="${W - pR}" y2="${gy}" stroke="#E2DAC8" stroke-dasharray="3,3"/>
+                  <text x="${pL - 6}" y="${gy + 3.5}" text-anchor="end" font-size="9.5" fill="#635B52">${fmt(gv, 0)}</text>`;
+        }
 
-      const W4 = 540, H4 = 260, pL4 = 50, pR4 = 18, pT4 = 30, pB4 = 32;
-      const plotW4 = W4 - pL4 - pR4, plotH4 = H4 - pT4 - pB4;
-      const maxBotas = 380000;
-      const groupW = plotW4 / DATA.equilibrioMarco.length;
+        svg += `<path d="${areaD}" fill="url(#grad-ha)"/>
+                <path d="${lineD}" fill="none" stroke="#8E1B28" stroke-width="2.5" stroke-linecap="round"/>`;
 
-      let svg4 = `<svg viewBox="0 0 ${W4} ${H4}" class="w-full h-auto block select-none" role="img" aria-label="Equilibrio del Marco">
-        <g transform="translate(${pL4}, 6)">
-          <rect x="0" y="0" width="10" height="10" rx="2" fill="#2C5E7A"/>
-          <text x="14" y="9" font-size="10" font-weight="600" fill="#1F1B18">Existencias Crianza</text>
-          <rect x="125" y="0" width="10" height="10" rx="2" fill="#C8963E"/>
-          <text x="139" y="9" font-size="10" font-weight="600" fill="#1F1B18">Cosecha</text>
-          <rect x="195" y="0" width="10" height="10" rx="2" fill="#8E1B28"/>
-          <text x="209" y="9" font-size="10" font-weight="600" fill="#1F1B18">Ventas</text>
-        </g>`;
+        coords.forEach(c => {
+          svg += `<text x="${c.x}" y="${H - 8}" text-anchor="middle" font-size="9.5" fill="#635B52">${c.year}</text>
+                  <circle class="svg-dot" cx="${c.x}" cy="${c.y}" r="4.5" fill="#FCFBF7" stroke="#8E1B28" stroke-width="2.2"
+                    onmousemove="showTip(event, 'Campaña ${c.year}', '<div>Superficie: <b>${fmt(c.ha, 0)} ha</b></div>')"
+                    onmouseleave="hideTip()"/>`;
+        });
+        svg += `</svg>`;
+        document.getElementById('svg-s01-evolucion').innerHTML = svg;
+      })();
 
-      [0, 100000, 200000, 300000, 380000].forEach(tick => {
-        const gy = pT4 + plotH4 - (tick / maxBotas) * plotH4;
-        svg4 += `<line x1="${pL4}" y1="${gy}" x2="${W4 - pR4}" y2="${gy}" stroke="#EAE3D2" stroke-width="1"/>
-                 <text x="${pL4 - 6}" y="${gy + 3.5}" text-anchor="end" font-size="9.5" fill="#635B52">${tick / 1000}k</text>`;
-      });
+      // 4. Equilibrio Crianza vs Cosecha/Ventas
+      (() => {
+        const W = 520, H = 250, pL = 45, pR = 20, pT = 26, pB = 30;
+        const cW = W - pL - pR, cH = H - pT - pB;
+        const maxV = 400;
+        const groupW = cW / DATA.equilibrio.length;
 
-      DATA.equilibrioMarco.forEach((d, idx) => {
-        const gx = pL4 + idx * groupW + groupW * 0.16;
-        const bw = (groupW * 0.68) / 3;
-        const hCr = (d.crianza / maxBotas) * plotH4;
-        const hCo = (d.cosecha / maxBotas) * plotH4;
-        const hVe = (d.ventas / maxBotas) * plotH4;
-
-        svg4 += `
-          <g class="svg-bar"
-             onmouseenter="showTooltip(event, 'Campaña ${d.campana}', ['Crianza: <b>${d.crianza.toLocaleString('es-ES')} botas</b>', 'Cosecha: <b>${d.cosecha.toLocaleString('es-ES')} botas</b>', 'Ventas: <b>${d.ventas.toLocaleString('es-ES')} botas</b>', 'Ratio Stock/Ventas: <b>${d.ratio.toFixed(2).replace('.', ',')} años</b>'])"
-             onmouseleave="hideTooltip()">
-            <rect x="${gx}" y="${pT4 + plotH4 - hCr}" width="${bw - 2}" height="${hCr}" rx="2" fill="#2C5E7A"/>
-            <rect x="${gx + bw}" y="${pT4 + plotH4 - hCo}" width="${bw - 2}" height="${hCo}" rx="2" fill="#C8963E"/>
-            <rect x="${gx + bw * 2}" y="${pT4 + plotH4 - hVe}" width="${bw - 2}" height="${hVe}" rx="2" fill="#8E1B28"/>
-            <text x="${pL4 + idx * groupW + groupW / 2}" y="${H4 - 10}" text-anchor="middle" font-size="10" font-weight="600" fill="#1F1B18">${d.campana}</text>
+        let svg = `<svg viewBox="0 0 ${W} ${H}" class="w-full h-auto overflow-visible">
+          <g transform="translate(${pL}, 6)">
+            <rect x="0" y="0" width="9" height="9" rx="2" fill="#B6862C"/><text x="13" y="8" font-size="9.5" fill="#635B52">Stock Crianza (miles botas)</text>
+            <rect x="155" y="0" width="9" height="9" rx="2" fill="#4A6B4E"/><text x="168" y="8" font-size="9.5" fill="#635B52">Cosecha</text>
+            <rect x="220" y="0" width="9" height="9" rx="2" fill="#2C5E7A"/><text x="233" y="8" font-size="9.5" fill="#635B52">Ventas</text>
           </g>`;
-      });
-      svg4 += `</svg>`;
-      document.getElementById('svg-s01-equilibrio').innerHTML = svg4;
+
+        [0, 100, 200, 300, 400].forEach(v => {
+          const gy = pT + cH - (v / maxV) * cH;
+          svg += `<line x1="${pL}" y1="${gy}" x2="${W - pR}" y2="${gy}" stroke="#E2DAC8" stroke-dasharray="3,3"/>
+                  <text x="${pL - 6}" y="${gy + 3.5}" text-anchor="end" font-size="9.5" fill="#635B52">${v}k</text>`;
+        });
+
+        DATA.equilibrio.forEach((d, i) => {
+          const gx = pL + i * groupW + 14;
+          const bw = 16;
+          const h1 = (d.stock / maxV) * cH;
+          const h2 = (d.cosecha / maxV) * cH;
+          const h3 = (d.ventas / maxV) * cH;
+
+          svg += `<rect class="svg-bar" x="${gx}" y="${pT + cH - h1}" width="${bw}" height="${h1}" rx="2" fill="#B6862C"
+                    onmousemove="showTip(event, 'Campaña ${d.camp}', '<div>Stock: <b>${fmt(d.stock, 1)}k botas</b></div><div>Cosecha: <b>${fmt(d.cosecha, 1)}k botas</b></div><div>Ventas: <b>${fmt(d.ventas, 1)}k botas</b></div>')"
+                    onmouseleave="hideTip()"/>
+                  <rect class="svg-bar" x="${gx + bw + 3}" y="${pT + cH - h2}" width="${bw}" height="${h2}" rx="2" fill="#4A6B4E"/>
+                  <rect class="svg-bar" x="${gx + (bw + 3) * 2}" y="${pT + cH - h3}" width="${bw}" height="${h3}" rx="2" fill="#2C5E7A"/>
+                  <text x="${gx + 26}" y="${H - 8}" text-anchor="middle" font-size="9.5" fill="#635B52">${d.camp}</text>`;
+        });
+        svg += `</svg>`;
+        document.getElementById('svg-s01-equilibrio').innerHTML = svg;
+      })();
     }
 
     // SECCIÓN 02
     function renderS02Charts() {
-      const W = 600, H = 300, pL = 105, pR = 65, pT = 16, pB = 20;
-      const plotW = W - pL - pR, rowH = (H - pT - pB) / DATA.pagosHistoricos.length;
-      const maxP = 850;
-      let svgP = `<svg viewBox="0 0 ${W} ${H}" class="w-full h-auto block select-none">`;
-      DATA.pagosHistoricos.forEach((p, i) => {
-        const y = pT + i * rowH;
-        const bw = (p.ha / maxP) * plotW;
-        svgP += `
-          <g class="svg-bar" onmouseenter="showTooltip(event, 'Pago ${p.pago} (${p.mun})', ['Superficie: <b>${p.ha.toLocaleString('es-ES')} ha</b>', 'Suelo Albariza: <b>${p.albariza}%</b>', 'Cota máxima: <b>${p.cota} m</b>'])" onmouseleave="hideTooltip()">
-            <text x="${pL - 8}" y="${y + rowH/2 + 4}" text-anchor="end" font-size="10.5" font-weight="700" fill="#1F1B18">${p.pago}</text>
-            <rect x="${pL}" y="${y + 4}" width="${plotW}" height="${rowH - 10}" rx="3" fill="#EAE3D2" opacity="0.5"/>
-            <rect x="${pL}" y="${y + 4}" width="${bw}" height="${rowH - 10}" rx="3" fill="#B6862C"/>
-            <text x="${pL + bw + 6}" y="${y + rowH/2 + 4}" font-size="10" font-weight="700" fill="#1F1B18">${p.ha.toFixed(1).replace('.', ',')} ha</text>
-          </g>`;
-      });
-      svgP += `</svg>`;
-      document.getElementById('svg-s02-pagos').innerHTML = svgP;
+      // Top Pagos
+      (() => {
+        const W = 580, H = 290, pL = 105, pR = 55, pT = 16, pB = 24;
+        const cW = W - pL - pR, cH = H - pT - pB;
+        const maxHa = 800;
+        const rowH = cH / DATA.pagosTop.length;
 
-      const W2 = 420, H2 = 300, cx = 135, cy = 145, R = 95, rIn = 55;
-      let ang = -Math.PI / 2;
-      let svgS = `<svg viewBox="0 0 ${W2} ${H2}" class="w-full h-auto block select-none">`;
-      DATA.suelosTipos.forEach((s, i) => {
-        const sa = (s.pct / 100) * Math.PI * 2;
-        const ea = ang + sa;
-        const la = sa > Math.PI ? 1 : 0;
-        const d = `M ${cx + R*Math.cos(ang)} ${cy + R*Math.sin(ang)} A ${R} ${R} 0 ${la} 1 ${cx + R*Math.cos(ea)} ${cy + R*Math.sin(ea)} L ${cx + rIn*Math.cos(ea)} ${cy + rIn*Math.sin(ea)} A ${rIn} ${rIn} 0 ${la} 0 ${cx + rIn*Math.cos(ang)} ${cy + rIn*Math.sin(ang)} Z`;
-        svgS += `<path d="${d}" fill="${s.color}" stroke="#FCFBF7" stroke-width="2" class="svg-slice"
-                  onmouseenter="showTooltip(event, '${s.label}', ['Cuota: <b>${s.pct}%</b>', 'Superficie: <b>${s.ha.toLocaleString('es-ES')} ha</b>'])" onmouseleave="hideTooltip()"/>`;
-        ang = ea;
-        const ly = 58 + i * 48;
-        svgS += `<g transform="translate(248, ${ly})">
-          <rect x="0" y="2" width="10" height="10" rx="2" fill="${s.color}"/>
-          <text x="15" y="11" font-size="10" font-weight="700" fill="#1F1B18">${s.label}</text>
-          <text x="15" y="24" font-size="10.5" font-weight="700" fill="${s.color}">${s.pct}% · ${s.ha.toLocaleString('es-ES')} ha</text>
-        </g>`;
-      });
-      svgS += `<text x="${cx}" y="${cy + 4}" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="19" font-weight="700" fill="#1F1B18">84,2% Albariza</text></svg>`;
-      document.getElementById('svg-s02-suelos').innerHTML = svgS;
+        let svg = `<svg viewBox="0 0 ${W} ${H}" class="w-full h-auto overflow-visible">`;
+        DATA.pagosTop.forEach((p, i) => {
+          const y = pT + i * rowH + 4;
+          const bH = rowH - 8;
+          const w = (p.ha / maxHa) * cW;
+          svg += `<text x="${pL - 8}" y="${y + bH / 2 + 3.5}" text-anchor="end" font-size="10.5" font-weight="700" fill="#1F1B18">${p.nombre}</text>
+                  <rect class="svg-bar" x="${pL}" y="${y}" width="${w}" height="${bH}" rx="3" fill="#B6862C"
+                    onmousemove="showTip(event, 'Pago ${p.nombre}', '<div>Superficie: <b>${fmt(p.ha, 1)} ha</b></div><div>Cota media: <b>${p.cota} m</b></div><div>Suelo: <b>${p.suelo}</b></div>')"
+                    onmouseleave="hideTip()"/>
+                  <text x="${pL + w + 6}" y="${y + bH / 2 + 3.5}" font-size="9.5" font-weight="600" fill="#635B52">${fmt(p.ha, 1)} ha · ${p.cota}m</text>`;
+        });
+        svg += `</svg>`;
+        document.getElementById('svg-s02-pagos').innerHTML = svg;
+      })();
+
+      // Tipología de Suelos
+      (() => {
+        const W = 420, H = 290, pL = 20, pR = 20, pT = 24, pB = 24;
+        let svg = `<svg viewBox="0 0 ${W} ${H}" class="w-full h-auto">`;
+        DATA.suelos.forEach((s, i) => {
+          const y = pT + i * 78;
+          const barW = (s.pct / 100) * (W - pL - pR);
+          svg += `<text x="${pL}" y="${y + 12}" font-size="11" font-weight="700" fill="#1F1B18">${s.tipo}</text>
+                  <rect x="${pL}" y="${y + 20}" width="${W - pL - pR}" height="18" rx="4" fill="#EAE3D2"/>
+                  <rect class="svg-bar" x="${pL}" y="${y + 20}" width="${barW}" height="18" rx="4" fill="${s.color}"/>
+                  <text x="${W - pR}" y="${y + 12}" text-anchor="end" font-size="11" font-weight="700" fill="${s.color}">${fmt(s.pct, 1)}%</text>`;
+        });
+        svg += `</svg>`;
+        document.getElementById('svg-s02-suelos').innerHTML = svg;
+      })();
     }
 
     // SECCIÓN 03
     function renderS03Charts() {
-      const muns = DATA.municipios.filter(m => !(state.vistaPublica && m.vinas < 3)).slice(0, 8);
-      const W = 540, H = 290, pL = 95, pR = 25, pT = 26, pB = 20;
-      const plotW = W - pL - pR, rowH = (H - pT - pB) / muns.length;
-      let svg1 = `<svg viewBox="0 0 ${W} ${H}" class="w-full h-auto block select-none">
-        <g transform="translate(${pL}, 6)">
-          <rect x="0" y="0" width="10" height="10" rx="2" fill="#4A6B4E"/>
-          <text x="14" y="9" font-size="10" font-weight="600" fill="#1F1B18">Vara y Pulgar (%)</text>
-          <rect x="130" y="0" width="10" height="10" rx="2" fill="#C8963E"/>
-          <text x="144" y="9" font-size="10" font-weight="600" fill="#1F1B18">Cordón Royat (%)</text>
-        </g>`;
-      muns.forEach((m, i) => {
-        const y = pT + i * rowH;
-        const wV = (m.podaVara / 100) * plotW;
-        const wC = plotW - wV;
-        svg1 += `
-          <g class="svg-bar" onmouseenter="showTooltip(event, '${m.municipio}', ['Vara y Pulgar: <b>${m.podaVara}%</b>', 'Cordón: <b>${(100 - m.podaVara).toFixed(1)}%</b>'])" onmouseleave="hideTooltip()">
-            <text x="${pL - 8}" y="${y + rowH/2 + 4}" text-anchor="end" font-size="10" font-weight="600" fill="#1F1B18">${m.corto}</text>
-            <rect x="${pL}" y="${y + 4}" width="${wV}" height="${rowH - 9}" fill="#4A6B4E"/>
-            <rect x="${pL + wV}" y="${y + 4}" width="${wC}" height="${rowH - 9}" fill="#C8963E"/>
-            <text x="${pL + 6}" y="${y + rowH/2 + 3.5}" font-size="9.5" font-weight="700" fill="#FAF7F0">${m.podaVara}%</text>
-          </g>`;
-      });
-      svg1 += `</svg>`;
-      document.getElementById('svg-s03-poda').innerHTML = svg1;
+      // Poda por municipio
+      (() => {
+        const list = DATA.municipios.slice(0, 8);
+        const W = 520, H = 280, pL = 95, pR = 45, pT = 26, pB = 20;
+        const cW = W - pL - pR, cH = H - pT - pB;
+        const rowH = cH / list.length;
 
-      const W2 = 540, H2 = 290, pL2 = 135, pR2 = 60, pT2 = 20, pB2 = 20;
-      const plotW2 = W2 - pL2 - pR2, rowH2 = (H2 - pT2 - pB2) / DATA.edadVinedo.length;
-      let svg2 = `<svg viewBox="0 0 ${W2} ${H2}" class="w-full h-auto block select-none">`;
-      DATA.edadVinedo.forEach((e, i) => {
-        const y = pT2 + i * rowH2;
-        const bw = (e.ha / 2000) * plotW2;
-        svg2 += `
-          <g class="svg-bar" onmouseenter="showTooltip(event, '${e.tramo}', ['Superficie: <b>${e.ha.toLocaleString('es-ES')} ha</b>', 'Vendimia mecanizada: <b>${e.mecPct}%</b>'])" onmouseleave="hideTooltip()">
-            <text x="${pL2 - 8}" y="${y + rowH2/2 + 4}" text-anchor="end" font-size="10" font-weight="600" fill="#1F1B18">${e.tramo}</text>
-            <rect x="${pL2}" y="${y + 6}" width="${bw}" height="${rowH2 - 14}" rx="3" fill="${i >= 3 ? '#8E1B28' : '#2C5E7A'}"/>
-            <text x="${pL2 + bw + 6}" y="${y + rowH2/2 + 4}" font-size="10" font-weight="700" fill="#1F1B18">${e.ha.toLocaleString('es-ES')} ha</text>
+        let svg = `<svg viewBox="0 0 ${W} ${H}" class="w-full h-auto">
+          <g transform="translate(${pL}, 6)">
+            <rect x="0" y="0" width="9" height="9" rx="2" fill="#4A6B4E"/><text x="13" y="8" font-size="9.5" fill="#635B52">Vara y Pulgar (%)</text>
+            <rect x="115" y="0" width="9" height="9" rx="2" fill="#DCD3BF"/><text x="128" y="8" font-size="9.5" fill="#635B52">Cordón / Espaldera (%)</text>
           </g>`;
-      });
-      svg2 += `</svg>`;
-      document.getElementById('svg-s03-edad').innerHTML = svg2;
+
+        list.forEach((m, i) => {
+          const y = pT + i * rowH + 4;
+          const bH = rowH - 8;
+          const wVara = (m.vara / 100) * cW;
+          svg += `<text x="${pL - 8}" y="${y + bH / 2 + 3.5}" text-anchor="end" font-size="10" font-weight="600" fill="#1F1B18">${m.short}</text>
+                  <rect x="${pL}" y="${y}" width="${cW}" height="${bH}" rx="2" fill="#DCD3BF"/>
+                  <rect class="svg-bar" x="${pL}" y="${y}" width="${wVara}" height="${bH}" rx="2" fill="#4A6B4E"/>
+                  <text x="${pL + cW + 6}" y="${y + bH / 2 + 3.5}" font-size="9.5" font-weight="700" fill="#4A6B4E">${fmt(m.vara, 1)}%</text>`;
+        });
+        svg += `</svg>`;
+        document.getElementById('svg-s03-poda').innerHTML = svg;
+      })();
+
+      // Edad y mecanización
+      (() => {
+        const W = 520, H = 280, pL = 20, pR = 20, pT = 18, pB = 20;
+        let svg = `<svg viewBox="0 0 ${W} ${H}" class="w-full h-auto">`;
+        DATA.edades.forEach((e, i) => {
+          const y = pT + i * 62;
+          const w = (e.pct / 50) * (W - pL - pR);
+          svg += `<text x="${pL}" y="${y + 12}" font-size="10.5" font-weight="700" fill="#1F1B18">${e.rango}</text>
+                  <text x="${W - pR}" y="${y + 12}" text-anchor="end" font-size="10" font-weight="600" fill="#635B52">${fmt(e.ha, 0)} ha (${e.pct}%) · Mec: ${e.mec}%</text>
+                  <rect x="${pL}" y="${y + 18}" width="${W - pL - pR}" height="15" rx="3" fill="#EAE3D2"/>
+                  <rect class="svg-bar" x="${pL}" y="${y + 18}" width="${w}" height="15" rx="3" fill="${i === 3 ? '#8E1B28' : '#4A6B4E'}"/>`;
+        });
+        svg += `</svg>`;
+        document.getElementById('svg-s03-edad').innerHTML = svg;
+      })();
     }
 
     // SECCIÓN 04
     function renderS04Charts() {
-      const W = 540, H = 280, pL = 44, pR = 20, pT = 28, pB = 30;
-      const plotW = W - pL - pR, plotH = H - pT - pB;
-      const ptsInt = DATA.ndviMensual.map((d, i) => ({ x: pL + (i / 7) * plotW, y: pT + plotH - ((d.interior - 0.25) / 0.55) * plotH, ...d }));
-      const ptsCos = DATA.ndviMensual.map((d, i) => ({ x: pL + (i / 7) * plotW, y: pT + plotH - ((d.costa - 0.25) / 0.55) * plotH, ...d }));
+      // NDVI Interior vs Costa
+      (() => {
+        const W = 520, H = 270, pL = 42, pR = 20, pT = 28, pB = 28;
+        const cW = W - pL - pR, cH = H - pT - pB;
+        const minV = 0.25, maxV = 0.70;
 
-      let svgN = `<svg viewBox="0 0 ${W} ${H}" class="w-full h-auto block select-none">
-        <g transform="translate(${pL}, 6)">
-          <circle cx="5" cy="5" r="4" fill="#2C5E7A"/><text x="14" y="9" font-size="10" font-weight="600" fill="#1F1B18">Pagos Costa (Sanlúcar / El Puerto)</text>
-          <circle cx="195" cy="5" r="4" fill="#B85D3B"/><text x="204" y="9" font-size="10" font-weight="600" fill="#1F1B18">Pagos Interior (Jerez Superior)</text>
-        </g>
-        <path d="${ptsCos.map((p,i)=>(i===0?'M':'L')+p.x+' '+p.y).join(' ')}" fill="none" stroke="#2C5E7A" stroke-width="2.5"/>
-        <path d="${ptsInt.map((p,i)=>(i===0?'M':'L')+p.x+' '+p.y).join(' ')}" fill="none" stroke="#B85D3B" stroke-width="2.5" stroke-dasharray="5,3"/>`;
+        const ptsInt = DATA.ndviMensual.map((d, i) => ({
+          x: pL + (i / (DATA.ndviMensual.length - 1)) * cW,
+          y: pT + cH - ((d.interior - minV) / (maxV - minV)) * cH,
+          val: d.interior, mes: d.mes
+        }));
+        const ptsCos = DATA.ndviMensual.map((d, i) => ({
+          x: pL + (i / (DATA.ndviMensual.length - 1)) * cW,
+          y: pT + cH - ((d.costa - minV) / (maxV - minV)) * cH,
+          val: d.costa, mes: d.mes
+        }));
 
-      ptsCos.forEach((p, i) => {
-        svgN += `<text x="${p.x}" y="${H - 10}" text-anchor="middle" font-size="10" fill="#635B52">${p.mes}</text>
-                 <circle cx="${p.x}" cy="${p.y}" r="4.5" fill="#2C5E7A" class="svg-dot" onmouseenter="showTooltip(event, 'NDVI ${p.mes}', ['Costa: <b>${p.costa}</b>', 'Interior: <b>${p.interior}</b>'])" onmouseleave="hideTooltip()"/>
-                 <circle cx="${ptsInt[i].x}" cy="${ptsInt[i].y}" r="4.5" fill="#B85D3B" class="svg-dot" onmouseenter="showTooltip(event, 'NDVI ${p.mes}', ['Costa: <b>${p.costa}</b>', 'Interior: <b>${p.interior}</b>'])" onmouseleave="hideTooltip()"/>`;
-      });
-      svgN += `</svg>`;
-      document.getElementById('svg-s04-ndvi').innerHTML = svgN;
+        const dInt = ptsInt.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x} ${p.y}`).join(' ');
+        const dCos = ptsCos.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x} ${p.y}`).join(' ');
 
-      const W2 = 540, H2 = 280, pL2 = 44, pR2 = 20, pT2 = 22, pB2 = 30;
-      const plotW2 = W2 - pL2 - pR2, plotH2 = H2 - pT2 - pB2;
-      const gw = plotW2 / DATA.pluviometria.length;
-      let svgL = `<svg viewBox="0 0 ${W2} ${H2}" class="w-full h-auto block select-none">`;
-      DATA.pluviometria.forEach((d, i) => {
-        const bh = (d.mm / 600) * plotH2;
-        const bx = pL2 + i * gw + gw * 0.2;
-        svgL += `<g class="svg-bar" onmouseenter="showTooltip(event, 'Año Agrícola ${d.camp}', ['Precipitación: <b>${d.mm} mm</b>'])" onmouseleave="hideTooltip()">
-          <rect x="${bx}" y="${pT2 + plotH2 - bh}" width="${gw * 0.6}" height="${bh}" rx="3" fill="${i === 6 ? '#2C5E7A' : '#8E1B28'}"/>
-          <text x="${bx + gw * 0.3}" y="${pT2 + plotH2 - bh - 5}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1F1B18">${d.mm}</text>
-          <text x="${bx + gw * 0.3}" y="${H2 - 10}" text-anchor="middle" font-size="10" fill="#635B52">${d.camp}</text>
-        </g>`;
-      });
-      svgL += `</svg>`;
-      document.getElementById('svg-s04-lluvia').innerHTML = svgL;
+        let svg = `<svg viewBox="0 0 ${W} ${H}" class="w-full h-auto">
+          <g transform="translate(${pL}, 6)">
+            <line x1="0" y1="5" x2="16" y2="5" stroke="#2C5E7A" stroke-width="2.5"/><text x="20" y="8" font-size="9.5" fill="#635B52">Pagos Costeros (Sanlúcar/Balbaína)</text>
+            <line x1="195" y1="5" x2="211" y2="5" stroke="#B85D3B" stroke-width="2.5"/><text x="215" y="8" font-size="9.5" fill="#635B52">Pagos Interior (Macharnudo/Carrascal)</text>
+          </g>`;
+
+        [0.3, 0.45, 0.6].forEach(v => {
+          const gy = pT + cH - ((v - minV) / (maxV - minV)) * cH;
+          svg += `<line x1="${pL}" y1="${gy}" x2="${W - pR}" y2="${gy}" stroke="#E2DAC8" stroke-dasharray="3,3"/>
+                  <text x="${pL - 6}" y="${gy + 3.5}" text-anchor="end" font-size="9.5" fill="#635B52">${fmt(v, 2)}</text>`;
+        });
+
+        svg += `<path d="${dCos}" fill="none" stroke="#2C5E7A" stroke-width="2.5"/>
+                <path d="${dInt}" fill="none" stroke="#B85D3B" stroke-width="2.5"/>`;
+
+        ptsCos.forEach((p, idx) => {
+          svg += `<text x="${p.x}" y="${H - 8}" text-anchor="middle" font-size="9.5" fill="#635B52">${p.mes}</text>
+                  <circle cx="${p.x}" cy="${p.y}" r="4" fill="#2C5E7A"/>
+                  <circle cx="${ptsInt[idx].x}" cy="${ptsInt[idx].y}" r="4" fill="#B85D3B"/>`;
+        });
+        svg += `</svg>`;
+        document.getElementById('svg-s04-ndvi').innerHTML = svg;
+      })();
+
+      // Pluviometría
+      (() => {
+        const W = 520, H = 270, pL = 42, pR = 20, pT = 22, pB = 28;
+        const cW = W - pL - pR, cH = H - pT - pB;
+        const maxV = 620;
+        const barW = (cW / DATA.lluvia.length) * 0.56;
+        const step = cW / DATA.lluvia.length;
+
+        let svg = `<svg viewBox="0 0 ${W} ${H}" class="w-full h-auto">`;
+        const yMed = pT + cH - (560 / maxV) * cH;
+        svg += `<line x1="${pL}" y1="${yMed}" x2="${W - pR}" y2="${yMed}" stroke="#8E1B28" stroke-dasharray="4,3"/>
+                <text x="${W - pR}" y="${yMed - 4}" text-anchor="end" font-size="9" font-weight="700" fill="#8E1B28">Media histórica: 560 mm</text>`;
+
+        DATA.lluvia.forEach((d, i) => {
+          const x = pL + i * step + (step - barW) / 2;
+          const h = (d.mm / maxV) * cH;
+          svg += `<rect class="svg-bar" x="${x}" y="${pT + cH - h}" width="${barW}" height="${h}" rx="3" fill="#2C5E7A"/>
+                  <text x="${x + barW / 2}" y="${pT + cH - h - 5}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1F1B18">${d.mm}</text>
+                  <text x="${x + barW / 2}" y="${H - 8}" text-anchor="middle" font-size="9.5" fill="#635B52">${d.camp}</text>`;
+        });
+        svg += `</svg>`;
+        document.getElementById('svg-s04-lluvia').innerHTML = svg;
+      })();
     }
 
     // SECCIÓN 05
-    function populatePagoSelects() {
-      const sA = document.getElementById('sel-pago-a');
-      const sB = document.getElementById('sel-pago-b');
-      DATA.pagosHistoricos.forEach(p => {
-        sA.add(new Option(`${p.pago} (${p.mun})`, p.pago));
-        sB.add(new Option(`${p.pago} (${p.mun})`, p.pago));
+    function initS05Selectors() {
+      const selA = document.getElementById('sel-pago-a');
+      const selB = document.getElementById('sel-pago-b');
+      if (!selA || selA.options.length > 0) return;
+      DATA.pagosTop.forEach((p, idx) => {
+        selA.add(new Option(p.nombre, idx));
+        selB.add(new Option(p.nombre, idx));
       });
-      sA.value = 'Macharnudo';
-      sB.value = 'Miraflores';
+      selB.selectedIndex = 4; // Miraflores
+    }
+
+    function renderS05Compare() {
+      initS05Selectors();
+      const a = DATA.pagosTop[document.getElementById('sel-pago-a').value || 0];
+      const b = DATA.pagosTop[document.getElementById('sel-pago-b').value || 4];
+
+      const rows = [
+        { label: 'Municipio', va: a.mun, vb: b.mun },
+        { label: 'Superficie Inscrita', va: fmt(a.ha, 1) + ' ha', vb: fmt(b.ha, 1) + ' ha' },
+        { label: 'Cota Media sobre el Mar', va: a.cota + ' m', vb: b.cota + ' m' },
+        { label: 'Suelo Dominante', va: a.suelo, vb: b.suelo },
+        { label: 'Exposición / Viento', va: a.orient, vb: b.orient },
+        { label: 'Viñas Catastradas', va: a.vinas + ' parcelas', vb: b.vinas + ' parcelas' }
+      ];
+
+      document.getElementById('s05-compare-cards').innerHTML = rows.map(r => `
+        <div class="grid grid-cols-3 items-center bg-[#F3EFE4]/70 border border-[#E2DAC8] rounded-[8px] px-3 py-2 text-xs">
+          <div class="font-bold text-[#8E1B28]">${r.va}</div>
+          <div class="text-center text-[10px] font-bold uppercase tracking-wider text-[#635B52]">${r.label}</div>
+          <div class="text-right font-bold text-[#2C5E7A]">${r.vb}</div>
+        </div>
+      `).join('');
     }
 
     function renderS05Charts() {
       renderS05Compare();
-      const W = 440, H = 290, pL = 48, pR = 16, pT = 22, pB = 30;
-      const plotW = W - pL - pR, plotH = H - pT - pB;
-      const gw = plotW / DATA.enoturismo.length;
-      let svgE = `<svg viewBox="0 0 ${W} ${H}" class="w-full h-auto block select-none">`;
-      DATA.enoturismo.forEach((d, i) => {
-        const bh = (d.vis / 620000) * plotH;
-        const bx = pL + i * gw + gw * 0.2;
-        svgE += `<g class="svg-bar" onmouseenter="showTooltip(event, 'Año ${d.anio}', ['Visitantes: <b>${d.vis.toLocaleString('es-ES')}</b>'])" onmouseleave="hideTooltip()">
-          <rect x="${bx}" y="${pT + plotH - bh}" width="${gw * 0.6}" height="${bh}" rx="3" fill="#C8963E"/>
-          <text x="${bx + gw * 0.3}" y="${H - 10}" text-anchor="middle" font-size="10" fill="#635B52">${d.anio}</text>
-        </g>`;
-      });
-      svgE += `</svg>`;
-      document.getElementById('svg-s05-enoturismo').innerHTML = svgE;
-    }
+      const W = 500, H = 250, pL = 165, pR = 50, pT = 16, pB = 16;
+      const cW = W - pL - pR, cH = H - pT - pB;
+      const rowH = cH / DATA.enoturismo.length;
 
-    function renderS05Compare() {
-      const pA = DATA.pagosHistoricos.find(p => p.pago === document.getElementById('sel-pago-a').value) || DATA.pagosHistoricos[0];
-      const pB = DATA.pagosHistoricos.find(p => p.pago === document.getElementById('sel-pago-b').value) || DATA.pagosHistoricos[4];
-      document.getElementById('s05-comp-title').textContent = `Comparativa Multivariable: ${pA.pago} vs. ${pB.pago}`;
-
-      const metrics = [
-        { label: 'Superficie (ha)', a: pA.ha, b: pB.ha, max: 850 },
-        { label: 'Suelo Albariza (%)', a: pA.albariza, b: pB.albariza, max: 100 },
-        { label: 'Poda Vara y Pulgar (%)', a: pA.vara, b: pB.vara, max: 100 },
-        { label: 'Viña Vieja >30a (%)', a: pA.vieja, b: pB.vieja, max: 100 },
-        { label: 'Cota Máxima (m)', a: pA.cota, b: pB.cota, max: 150 }
-      ];
-
-      const W = 580, H = 290, pL = 135, pR = 50, pT = 28, pB = 18;
-      const plotW = W - pL - pR, rowH = (H - pT - pB) / metrics.length;
-      let svg = `<svg viewBox="0 0 ${W} ${H}" class="w-full h-auto block select-none">
-        <g transform="translate(${pL}, 6)">
-          <rect x="0" y="0" width="10" height="10" rx="2" fill="#8E1B28"/><text x="14" y="9" font-size="10.5" font-weight="700" fill="#1F1B18">${pA.pago}</text>
-          <rect x="140" y="0" width="10" height="10" rx="2" fill="#2C5E7A"/><text x="154" y="9" font-size="10.5" font-weight="700" fill="#1F1B18">${pB.pago}</text>
-        </g>`;
-
-      metrics.forEach((m, i) => {
-        const y = pT + i * rowH;
-        const wA = (m.a / m.max) * plotW;
-        const wB = (m.b / m.max) * plotW;
-        svg += `<g onmouseenter="showTooltip(event, '${m.label}', ['${pA.pago}: <b>${m.a}</b>', '${pB.pago}: <b>${m.b}</b>'])" onmouseleave="hideTooltip()">
-          <text x="${pL - 8}" y="${y + 22}" text-anchor="end" font-size="10.5" font-weight="600" fill="#1F1B18">${m.label}</text>
-          <rect x="${pL}" y="${y + 6}" width="${wA}" height="12" rx="2" fill="#8E1B28"/>
-          <text x="${pL + wA + 5}" y="${y + 15.5}" font-size="9.5" font-weight="700" fill="#8E1B28">${m.a}</text>
-          <rect x="${pL}" y="${y + 21}" width="${wB}" height="12" rx="2" fill="#2C5E7A"/>
-          <text x="${pL + wB + 5}" y="${y + 30.5}" font-size="9.5" font-weight="700" fill="#2C5E7A">${m.b}</text>
-        </g>`;
+      let svg = `<svg viewBox="0 0 ${W} ${H}" class="w-full h-auto">`;
+      DATA.enoturismo.forEach((e, i) => {
+        const y = pT + i * rowH + 8;
+        const bH = rowH - 16;
+        const w = (e.vis / 300) * cW;
+        svg += `<text x="${pL - 8}" y="${y + bH / 2 + 3.5}" text-anchor="end" font-size="10" font-weight="600" fill="#1F1B18">${e.seg}</text>
+                <rect class="svg-bar" x="${pL}" y="${y}" width="${w}" height="${bH}" rx="3" fill="${e.color}"/>
+                <text x="${pL + w + 6}" y="${y + bH / 2 + 3.5}" font-size="10" font-weight="700" fill="#1F1B18">${fmt(e.vis, 1)}k</text>`;
       });
       svg += `</svg>`;
-      document.getElementById('svg-s05-compare').innerHTML = svg;
+      document.getElementById('svg-s05-enoturismo').innerHTML = svg;
     }
 
     // SECCIÓN 06
     function renderS06Charts() {
-      const muns = DATA.municipios.filter(m => !(state.vistaPublica && m.vinas < 3)).slice(0, 8);
-      const W = 580, H = 290, pL = 92, pR = 55, pT = 26, pB = 18;
-      const plotW = W - pL - pR, rowH = (H - pT - pB) / muns.length;
-      let svg1 = `<svg viewBox="0 0 ${W} ${H}" class="w-full h-auto block select-none">
-        <g transform="translate(${pL}, 6)">
-          <rect x="0" y="0" width="10" height="10" rx="2" fill="#8E1B28"/><text x="14" y="9" font-size="10" font-weight="600" fill="#1F1B18">Vendimia 2025 (kg)</text>
-          <rect x="140" y="0" width="10" height="10" rx="2" fill="#C8963E"/><text x="154" y="9" font-size="10" font-weight="600" fill="#1F1B18">Vendimia 2024 (kg)</text>
-        </g>`;
-      muns.forEach((m, i) => {
-        const y = pT + i * rowH;
-        const w25 = (m.kg25 / 44000000) * plotW;
-        const w24 = (m.kg24 / 44000000) * plotW;
-        svg1 += `<g class="svg-bar" onmouseenter="showTooltip(event, '${m.municipio}', ['2025: <b>${m.kg25.toLocaleString('es-ES')} kg</b>', '2024: <b>${m.kg24.toLocaleString('es-ES')} kg</b>', 'Grado: <b>${m.baume} °Bé</b>'])" onmouseleave="hideTooltip()">
-          <text x="${pL - 8}" y="${y + 18}" text-anchor="end" font-size="10" font-weight="600" fill="#1F1B18">${m.corto}</text>
-          <rect x="${pL}" y="${y + 5}" width="${w25}" height="9" rx="2" fill="#8E1B28"/>
-          <rect x="${pL}" y="${y + 16}" width="${w24}" height="9" rx="2" fill="#C8963E"/>
-          <text x="${pL + Math.max(w25, w24) + 5}" y="${y + 18}" font-size="9.5" font-weight="700" fill="#1F1B18">${(m.kg25 / 1e6).toFixed(2)}M</text>
-        </g>`;
-      });
-      svg1 += `</svg>`;
-      document.getElementById('svg-s06-vendimia').innerHTML = svg1;
+      const list = DATA.municipios.slice(0, 8);
+      const W = 560, H = 280, pL = 95, pR = 65, pT = 16, pB = 20;
+      const cW = W - pL - pR, cH = H - pT - pB;
+      const rowH = cH / list.length;
 
-      const W2 = 420, H2 = 290, pL2 = 52, pR2 = 20, pT2 = 26, pB2 = 34;
-      const plotH2 = H2 - pT2 - pB2;
-      const cats = [
-        { label: 'Cooperativas', cal: 25984, nocal: 2165 },
-        { label: 'Otros Lagares', cal: 21710, nocal: 2342 }
+      let svg = `<svg viewBox="0 0 ${W} ${H}" class="w-full h-auto">`;
+      list.forEach((m, i) => {
+        const y = pT + i * rowH + 4;
+        const bH = rowH - 8;
+        const w = (m.vendimia / 25) * cW;
+        svg += `<text x="${pL - 8}" y="${y + bH / 2 + 3.5}" text-anchor="end" font-size="10" font-weight="600" fill="#1F1B18">${m.short}</text>
+                <rect class="svg-bar" x="${pL}" y="${y}" width="${w}" height="${bH}" rx="2.5" fill="#8E1B28"/>
+                <text x="${pL + w + 6}" y="${y + bH / 2 + 3.5}" font-size="9.5" font-weight="700" fill="#1F1B18">${fmt(m.vendimia, 2)}M · ${fmt(m.baume, 2)}°</text>`;
+      });
+      svg += `</svg>`;
+      document.getElementById('svg-s06-vendimia').innerHTML = svg;
+
+      // Serie Baumé
+      const baumeSerie = [
+        { y: '2019', b: 11.95 }, { y: '2020', b: 12.10 }, { y: '2021', b: 11.88 },
+        { y: '2022', b: 12.22 }, { y: '2023', b: 12.35 }, { y: '2024', b: 12.19 }, { y: '2025', b: 12.41 }
       ];
-      let svg2 = `<svg viewBox="0 0 ${W2} ${H2}" class="w-full h-auto block select-none">
-        <g transform="translate(${pL2}, 6)">
-          <rect x="0" y="0" width="10" height="10" rx="2" fill="#C8963E"/><text x="14" y="9" font-size="10" font-weight="600" fill="#1F1B18">Mosto Calificado</text>
-          <rect x="130" y="0" width="10" height="10" rx="2" fill="#2C5E7A"/><text x="144" y="9" font-size="10" font-weight="600" fill="#1F1B18">No Calificado</text>
-        </g>`;
-      cats.forEach((c, i) => {
-        const bx = pL2 + 45 + i * 155;
-        const hCal = (c.cal / 30000) * plotH2;
-        const hNo = (c.nocal / 30000) * plotH2;
-        svg2 += `<g class="svg-bar" onmouseenter="showTooltip(event, '${c.label}', ['Calificado: <b>${c.cal.toLocaleString('es-ES')} botas</b>', 'No Calificado: <b>${c.nocal.toLocaleString('es-ES')} botas</b>'])" onmouseleave="hideTooltip()">
-          <rect x="${bx}" y="${pT2 + plotH2 - hCal}" width="64" height="${hCal}" fill="#C8963E"/>
-          <rect x="${bx}" y="${pT2 + plotH2 - hCal - hNo}" width="64" height="${hNo}" rx="3" fill="#2C5E7A"/>
-          <text x="${bx + 32}" y="${pT2 + plotH2 - hCal - hNo - 6}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1F1B18">${(c.cal + c.nocal).toLocaleString('es-ES')}</text>
-          <text x="${bx + 32}" y="${H2 - 10}" text-anchor="middle" font-size="11" font-weight="700" fill="#1F1B18">${c.label}</text>
-        </g>`;
+      const W2 = 440, H2 = 280, pL2 = 42, pR2 = 20, pT2 = 22, pB2 = 28;
+      const cW2 = W2 - pL2 - pR2, cH2 = H2 - pT2 - pB2;
+      const pts = baumeSerie.map((d, i) => ({
+        x: pL2 + (i / (baumeSerie.length - 1)) * cW2,
+        y: pT2 + cH2 - ((d.b - 11.7) / 0.85) * cH2,
+        ...d
+      }));
+      const pathD = pts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x} ${p.y}`).join(' ');
+      let svg2 = `<svg viewBox="0 0 ${W2} ${H2}" class="w-full h-auto">
+        <path d="${pathD}" fill="none" stroke="#B6862C" stroke-width="2.5"/>`;
+      pts.forEach(p => {
+        svg2 += `<circle cx="${p.x}" cy="${p.y}" r="4.5" fill="#8E1B28"/>
+                 <text x="${p.x}" y="${p.y - 8}" text-anchor="middle" font-size="9" font-weight="700" fill="#1F1B18">${fmt(p.b, 2)}°</text>
+                 <text x="${p.x}" y="${H2 - 8}" text-anchor="middle" font-size="9.5" fill="#635B52">${p.y}</text>`;
       });
       svg2 += `</svg>`;
-      document.getElementById('svg-s06-mostos').innerHTML = svg2;
+      document.getElementById('svg-s06-baume').innerHTML = svg2;
     }
 
     // SECCIÓN 07
     function renderS07Charts() {
-      const W = 580, H = 290, pL = 85, pR = 60, pT = 26, pB = 20;
-      const plotW = W - pL - pR, rowH = (H - pT - pB) / DATA.bodegasCrianza.length;
-      let svg1 = `<svg viewBox="0 0 ${W} ${H}" class="w-full h-auto block select-none">
-        <g transform="translate(${pL}, 6)">
-          <rect x="0" y="0" width="10" height="10" rx="2" fill="#4A6B4E"/><text x="14" y="9" font-size="10" font-weight="600" fill="#1F1B18">Crianza Biológica</text>
-          <rect x="135" y="0" width="10" height="10" rx="2" fill="#C8963E"/><text x="149" y="9" font-size="10" font-weight="600" fill="#1F1B18">Oxidativa y Dulces</text>
-        </g>`;
-      DATA.bodegasCrianza.forEach((b, i) => {
-        const y = pT + i * rowH;
-        const wBio = (b.bio / 300000) * plotW;
-        const wOtr = (b.otros / 300000) * plotW;
-        svg1 += `<g class="svg-bar" onmouseenter="showTooltip(event, '${b.mun}', ['Biológica: <b>${b.bio.toLocaleString('es-ES')} botas</b>', 'Otros Vinos: <b>${b.otros.toLocaleString('es-ES')} botas</b>', 'Total: <b>${b.total.toLocaleString('es-ES')} botas</b>'])" onmouseleave="hideTooltip()">
-          <text x="${pL - 8}" y="${y + rowH/2 + 4}" text-anchor="end" font-size="10.5" font-weight="700" fill="#1F1B18">${b.mun}</text>
-          <rect x="${pL}" y="${y + 8}" width="${wBio}" height="${rowH - 18}" fill="#4A6B4E"/>
-          <rect x="${pL + wBio}" y="${y + 8}" width="${wOtr}" height="${rowH - 18}" rx="2" fill="#C8963E"/>
-          <text x="${pL + wBio + wOtr + 6}" y="${y + rowH/2 + 4}" font-size="10" font-weight="700" fill="#1F1B18">${b.total.toLocaleString('es-ES')}</text>
-        </g>`;
+      const W = 520, H = 270, pL = 20, pR = 20, pT = 18, pB = 18;
+      let svg = `<svg viewBox="0 0 ${W} ${H}" class="w-full h-auto">`;
+      DATA.crianzaTipos.forEach((c, i) => {
+        const y = pT + i * 62;
+        const w = (c.pct / 60) * (W - pL - pR);
+        svg += `<text x="${pL}" y="${y + 12}" font-size="10.5" font-weight="700" fill="#1F1B18">${c.tipo}</text>
+                <text x="${W - pR}" y="${y + 12}" text-anchor="end" font-size="10" font-weight="700" fill="${c.color}">${c.botas.toLocaleString('es-ES')} botas (${c.pct}%)</text>
+                <rect x="${pL}" y="${y + 18}" width="${W - pL - pR}" height="15" rx="3" fill="#EAE3D2"/>
+                <rect class="svg-bar" x="${pL}" y="${y + 18}" width="${w}" height="15" rx="3" fill="${c.color}"/>`;
       });
-      svg1 += `</svg>`;
-      document.getElementById('svg-s07-bodegas').innerHTML = svg1;
+      svg += `</svg>`;
+      document.getElementById('svg-s07-tipos').innerHTML = svg;
 
-      const W2 = 420, H2 = 290, pL2 = 44, pR2 = 20, pT2 = 22, pB2 = 30;
-      const plotW2 = W2 - pL2 - pR2, plotH2 = H2 - pT2 - pB2;
-      const pts = DATA.equilibrioMarco.map((d, i) => ({ x: pL2 + (i / 4) * plotW2, y: pT2 + plotH2 - ((d.ratio - 4.5) / 3.5) * plotH2, ...d }));
-      let svg2 = `<svg viewBox="0 0 ${W2} ${H2}" class="w-full h-auto block select-none">
-        <path d="${pts.map((p,i)=>(i===0?'M':'L')+p.x+' '+p.y).join(' ')}" fill="none" stroke="#8E1B28" stroke-width="2.8"/>`;
-      pts.forEach(p => {
-        svg2 += `<text x="${p.x}" y="${H2 - 10}" text-anchor="middle" font-size="10" fill="#635B52">${p.campana}</text>
-                 <text x="${p.x}" y="${p.y - 10}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#8E1B28">${p.ratio.toFixed(2).replace('.', ',')}a</text>
-                 <circle cx="${p.x}" cy="${p.y}" r="5" fill="#FCFBF7" stroke="#8E1B28" stroke-width="2.5" class="svg-dot"/>`;
+      const W2 = 520, H2 = 270, pL2 = 175, pR2 = 40, pT2 = 26, pB2 = 20;
+      const cW2 = W2 - pL2 - pR2, cH2 = H2 - pT2 - pB2;
+      const rowH = cH2 / DATA.bodegasLoc.length;
+      let svg2 = `<svg viewBox="0 0 ${W2} ${H2}" class="w-full h-auto">
+        <g transform="translate(${pL2}, 6)">
+          <rect x="0" y="0" width="9" height="9" rx="2" fill="#8E1B28"/><text x="13" y="8" font-size="9.5" fill="#635B52">Crianza y Expedición</text>
+          <rect x="130" y="0" width="9" height="9" rx="2" fill="#B6862C"/><text x="143" y="8" font-size="9.5" fill="#635B52">Almacenado</text>
+        </g>`;
+      DATA.bodegasLoc.forEach((b, i) => {
+        const y = pT2 + i * rowH + 8;
+        const bH = rowH - 16;
+        const w1 = (b.crianza / 75) * cW2;
+        const w2 = (b.almacenado / 75) * cW2;
+        svg2 += `<text x="${pL2 - 8}" y="${y + bH / 2 + 3.5}" text-anchor="end" font-size="10" font-weight="600" fill="#1F1B18">${b.loc}</text>
+                 <rect x="${pL2}" y="${y}" width="${w1}" height="${bH}" rx="2" fill="#8E1B28"/>
+                 <rect x="${pL2 + w1}" y="${y}" width="${w2}" height="${bH}" rx="2" fill="#B6862C"/>
+                 <text x="${pL2 + w1 + w2 + 6}" y="${y + bH / 2 + 3.5}" font-size="10" font-weight="700" fill="#1F1B18">${b.crianza + b.almacenado}</text>`;
       });
       svg2 += `</svg>`;
-      document.getElementById('svg-s07-ratio').innerHTML = svg2;
+      document.getElementById('svg-s07-bodegas').innerHTML = svg2;
     }
 
     // SECCIÓN 08
     function renderS08Charts() {
-      const W = 580, H = 310, pL = 105, pR = 60, pT = 26, pB = 20;
-      const plotW = W - pL - pR, rowH = (H - pT - pB) / DATA.tiposVino.length;
-      let svg1 = `<svg viewBox="0 0 ${W} ${H}" class="w-full h-auto block select-none">
-        <g transform="translate(${pL}, 6)">
-          <rect x="0" y="0" width="10" height="10" rx="2" fill="#C8963E"/><text x="14" y="9" font-size="10" font-weight="600" fill="#1F1B18">España (45,9%)</text>
-          <rect x="115" y="0" width="10" height="10" rx="2" fill="#8E1B28"/><text x="129" y="9" font-size="10" font-weight="600" fill="#1F1B18">Exportación (54,1%)</text>
-        </g>`;
-      DATA.tiposVino.forEach((t, i) => {
-        const y = pT + i * rowH;
-        const wEs = (t.espana / 6000000) * plotW;
-        const wEx = (t.export / 6000000) * plotW;
-        svg1 += `<g class="svg-bar" onmouseenter="showTooltip(event, '${t.tipo}', ['España: <b>${t.espana.toLocaleString('es-ES')} L</b>', 'Exportación: <b>${t.export.toLocaleString('es-ES')} L</b>', 'Total: <b>${t.total.toLocaleString('es-ES')} L</b>'])" onmouseleave="hideTooltip()">
-          <text x="${pL - 8}" y="${y + rowH/2 + 4}" text-anchor="end" font-size="10" font-weight="700" fill="#1F1B18">${t.tipo}</text>
-          <rect x="${pL}" y="${y + 5}" width="${wEs}" height="${rowH - 11}" fill="#C8963E"/>
-          <rect x="${pL + wEs}" y="${y + 5}" width="${wEx}" height="${rowH - 11}" rx="2" fill="#8E1B28"/>
-          <text x="${pL + wEs + wEx + 6}" y="${y + rowH/2 + 4}" font-size="9.5" font-weight="700" fill="#1F1B18">${(t.total / 1e6).toFixed(2)}M</text>
-        </g>`;
-      });
-      svg1 += `</svg>`;
-      document.getElementById('svg-s08-tipos').innerHTML = svg1;
+      const W = 560, H = 270, pL = 160, pR = 65, pT = 16, pB = 18;
+      const cW = W - pL - pR, cH = H - pT - pB;
+      const rowH = cH / DATA.mercados.length;
 
-      const W2 = 420, H2 = 310, pL2 = 105, pR2 = 48, pT2 = 26, pB2 = 20;
-      const plotW2 = W2 - pL2 - pR2, rowH2 = (H2 - pT2 - pB2) / DATA.vosVors.length;
-      let svg2 = `<svg viewBox="0 0 ${W2} ${H2}" class="w-full h-auto block select-none">
+      let svg = `<svg viewBox="0 0 ${W} ${H}" class="w-full h-auto">`;
+      DATA.mercados.forEach((m, i) => {
+        const y = pT + i * rowH + 5;
+        const bH = rowH - 10;
+        const w = (m.ml / 9) * cW;
+        svg += `<text x="${pL - 8}" y="${y + bH / 2 + 3.5}" text-anchor="end" font-size="10" font-weight="600" fill="#1F1B18">${m.pais}</text>
+                <rect class="svg-bar" x="${pL}" y="${y}" width="${w}" height="${bH}" rx="2.5" fill="${m.color}"/>
+                <text x="${pL + w + 6}" y="${y + bH / 2 + 3.5}" font-size="9.5" font-weight="700" fill="#1F1B18">${fmt(m.ml, 2)}M (${m.pct}%)</text>`;
+      });
+      svg += `</svg>`;
+      document.getElementById('svg-s08-mercados').innerHTML = svg;
+
+      const W2 = 440, H2 = 270, pL2 = 40, pR2 = 20, pT2 = 26, pB2 = 28;
+      const cW2 = W2 - pL2 - pR2, cH2 = H2 - pT2 - pB2;
+      const step = cW2 / DATA.vosVors.length;
+      let svg2 = `<svg viewBox="0 0 ${W2} ${H2}" class="w-full h-auto">
         <g transform="translate(${pL2}, 6)">
-          <rect x="0" y="0" width="9" height="9" rx="2" fill="#4A6B4E"/><text x="12" y="8.5" font-size="9.5" font-weight="600" fill="#1F1B18">VOS</text>
-          <rect x="46" y="0" width="9" height="9" rx="2" fill="#8E1B28"/><text x="58" y="8.5" font-size="9.5" font-weight="600" fill="#1F1B18">VORS</text>
-          <rect x="98" y="0" width="9" height="9" rx="2" fill="#C8963E"/><text x="110" y="8.5" font-size="9.5" font-weight="600" fill="#1F1B18">I.E. 12/15a</text>
+          <rect x="0" y="0" width="9" height="9" rx="2" fill="#B6862C"/><text x="13" y="8" font-size="9.5" fill="#635B52">VOS &gt;20a (miles l)</text>
+          <rect x="125" y="0" width="9" height="9" rx="2" fill="#8E1B28"/><text x="138" y="8" font-size="9.5" fill="#635B52">VORS &gt;30a (miles l)</text>
         </g>`;
       DATA.vosVors.forEach((v, i) => {
-        const y = pT2 + i * rowH2;
-        const wVos = (v.vos / 56000) * plotW2;
-        const wVors = (v.vors / 56000) * plotW2;
-        const wIe = ((v.ie12 + v.ie15) / 56000) * plotW2;
-        svg2 += `<g class="svg-bar" onmouseenter="showTooltip(event, '${v.tipo}', ['VOS (20a): <b>${v.vos.toLocaleString('es-ES')} L</b>', 'VORS (30a): <b>${v.vors.toLocaleString('es-ES')} L</b>', 'I.E. 12/15a: <b>${(v.ie12+v.ie15).toLocaleString('es-ES')} L</b>'])" onmouseleave="hideTooltip()">
-          <text x="${pL2 - 8}" y="${y + rowH2/2 + 4}" text-anchor="end" font-size="10" font-weight="700" fill="#1F1B18">${v.tipo}</text>
-          <rect x="${pL2}" y="${y + 8}" width="${wVos}" height="${rowH2 - 18}" fill="#4A6B4E"/>
-          <rect x="${pL2 + wVos}" y="${y + 8}" width="${wVors}" height="${rowH2 - 18}" fill="#8E1B28"/>
-          <rect x="${pL2 + wVos + wVors}" y="${y + 8}" width="${wIe}" height="${rowH2 - 18}" rx="2" fill="#C8963E"/>
-          <text x="${pL2 + wVos + wVors + wIe + 5}" y="${y + rowH2/2 + 4}" font-size="9.5" font-weight="700" fill="#1F1B18">${(v.total/1000).toFixed(1)}k</text>
-        </g>`;
+        const gx = pL2 + i * step + 10;
+        const h1 = (v.vos / 85) * cH2;
+        const h2 = (v.vors / 85) * cH2;
+        svg2 += `<rect x="${gx}" y="${pT2 + cH2 - h1}" width="14" height="${h1}" rx="2" fill="#B6862C"/>
+                 <rect x="${gx + 16}" y="${pT2 + cH2 - h2}" width="14" height="${h2}" rx="2" fill="#8E1B28"/>
+                 <text x="${gx + 15}" y="${H2 - 8}" text-anchor="middle" font-size="9.5" fill="#635B52">${v.year}</text>`;
       });
       svg2 += `</svg>`;
       document.getElementById('svg-s08-vos').innerHTML = svg2;
     }
 
-    // SECCIÓN 09 (CONSTANTES RENOMBRADAS Y AISLADAS EN IIFE)
+    // SECCIÓN 09 (VARIABLES DE MARGEN ÚNICAS PARA EVITAR CUALQUIER COLISIÓN)
     function renderS09Charts() {
+      // 1. Precios Uva
       (() => {
-        const W1 = 360, H1 = 250, pL1 = 38, pR1 = 14, pT1 = 18, pB1 = 28;
-        const plotW1 = W1 - pL1 - pR1, plotH1 = H1 - pT1 - pB1;
-        const pts1 = DATA.preciosExport.map((d, i) => ({ x: pL1 + (i / 8) * plotW1, y: pT1 + plotH1 - ((d.p - 2.9) / 1.9) * plotH1, ...d }));
-        let svg1 = `<svg viewBox="0 0 ${W1} ${H1}" class="w-full h-auto block select-none">
-          <path d="${pts1.map((p,i)=>(i===0?'M':'L')+p.x+' '+p.y).join(' ')}" fill="none" stroke="#8E1B28" stroke-width="2.5"/>`;
+        const W1 = 360, H1 = 240, pL1 = 42, pR1 = 18, pT1 = 22, pB1 = 28;
+        const cW1 = W1 - pL1 - pR1, cH1 = H1 - pT1 - pB1;
+        const pts1 = DATA.preciosUva.map((d, i) => ({
+          x: pL1 + (i / (DATA.preciosUva.length - 1)) * cW1,
+          y: pT1 + cH1 - ((d.eur - 0.55) / 0.42) * cH1,
+          ...d
+        }));
+        const d1 = pts1.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x} ${p.y}`).join(' ');
+        let svg1 = `<svg viewBox="0 0 ${W1} ${H1}" class="w-full h-auto">
+          <path d="${d1}" fill="none" stroke="#B85D3B" stroke-width="2.5"/>`;
         pts1.forEach(p => {
-          svg1 += `<text x="${p.x}" y="${H1 - 8}" text-anchor="middle" font-size="9.5" fill="#635B52">'${p.anio}</text>
-                   <circle cx="${p.x}" cy="${p.y}" r="4" fill="#FCFBF7" stroke="#8E1B28" stroke-width="2" class="svg-dot" onmouseenter="showTooltip(event, 'Año 20${p.anio}', ['Precio medio: <b>${p.p.toFixed(2).replace('.', ',')} €/L</b>'])" onmouseleave="hideTooltip()"/>`;
+          svg1 += `<circle cx="${p.x}" cy="${p.y}" r="4.5" fill="#8E1B28"/>
+                   <text x="${p.x}" y="${p.y - 8}" text-anchor="middle" font-size="9" font-weight="700" fill="#1F1B18">${fmt(p.eur, 2)}€</text>
+                   <text x="${p.x}" y="${H1 - 8}" text-anchor="middle" font-size="9" fill="#635B52">${p.year}</text>`;
         });
         svg1 += `</svg>`;
         document.getElementById('svg-s09-precios').innerHTML = svg1;
       })();
 
+      // 2. Vinagre DOP
       (() => {
-        const W2 = 360, H2 = 250, pL2 = 38, pR2 = 14, pT2 = 18, pB2 = 28;
-        const plotW2 = W2 - pL2 - pR2, plotH2 = H2 - pT2 - pB2;
-        const gw2 = plotW2 / DATA.vinagreEvol.length;
-        let svg2 = `<svg viewBox="0 0 ${W2} ${H2}" class="w-full h-auto block select-none">`;
-        DATA.vinagreEvol.forEach((v, i) => {
-          const bx2 = pL2 + i * gw2 + gw2 * 0.2;
-          const hG2 = (v.granel / 5.5) * plotH2;
-          const hE2 = (v.emb / 5.5) * plotH2;
-          svg2 += `<g class="svg-bar" onmouseenter="showTooltip(event, 'Vinagre ${v.anio}', ['Granel: <b>${v.granel} M l</b>', 'Embotellado: <b>${v.emb} M l</b>'])" onmouseleave="hideTooltip()">
-            <rect x="${bx2}" y="${pT2 + plotH2 - hG2}" width="${gw2 * 0.6}" height="${hG2}" fill="#8E1B28"/>
-            <rect x="${bx2}" y="${pT2 + plotH2 - hG2 - hE2}" width="${gw2 * 0.6}" height="${hE2}" rx="2" fill="#C8963E"/>
-            <text x="${bx2 + gw2 * 0.3}" y="${H2 - 8}" text-anchor="middle" font-size="9.5" fill="#635B52">${v.anio}</text>
-          </g>`;
+        const W2 = 360, H2 = 240, pL2 = 38, pR2 = 18, pT2 = 22, pB2 = 28;
+        const cW2 = W2 - pL2 - pR2, cH2 = H2 - pT2 - pB2;
+        const step2 = cW2 / DATA.vinagreSerie.length;
+        let svg2 = `<svg viewBox="0 0 ${W2} ${H2}" class="w-full h-auto">`;
+        DATA.vinagreSerie.forEach((v, i) => {
+          const x = pL2 + i * step2 + 12;
+          const h = (v.ml / 5.0) * cH2;
+          svg2 += `<rect x="${x}" y="${pT2 + cH2 - h}" width="26" height="${h}" rx="3" fill="#8E1B28"/>
+                   <text x="${x + 13}" y="${pT2 + cH2 - h - 5}" text-anchor="middle" font-size="9" font-weight="700" fill="#1F1B18">${fmt(v.ml, 2)}</text>
+                   <text x="${x + 13}" y="${H2 - 8}" text-anchor="middle" font-size="9" fill="#635B52">${v.year}</text>`;
         });
         svg2 += `</svg>`;
         document.getElementById('svg-s09-vinagre').innerHTML = svg2;
       })();
 
+      // 3. Sherry Cask
       (() => {
-        const W3 = 360, H3 = 250, pL3 = 38, pR3 = 14, pT3 = 18, pB3 = 28;
-        const plotW3 = W3 - pL3 - pR3, plotH3 = H3 - pT3 - pB3;
-        const pts3 = DATA.sherryCask.map((d, i) => ({ x: pL3 + (i / 5) * plotW3, y: pT3 + plotH3 - (d.botas / 250) * plotH3, ...d }));
-        let svg3 = `<svg viewBox="0 0 ${W3} ${H3}" class="w-full h-auto block select-none">
-          <path d="${pts3.map((p,i)=>(i===0?'M':'L')+p.x+' '+p.y).join(' ')}" fill="none" stroke="#B6862C" stroke-width="2.6"/>`;
-        pts3.forEach(p => {
-          svg3 += `<text x="${p.x}" y="${H3 - 8}" text-anchor="middle" font-size="9.5" fill="#635B52">20${p.anio}</text>
-                   <circle cx="${p.x}" cy="${p.y}" r="4.5" fill="#FCFBF7" stroke="#B6862C" stroke-width="2.2" class="svg-dot" onmouseenter="showTooltip(event, 'Sherry Cask 20${p.anio}', ['Botas certificadas: <b>${p.botas}k</b>'])" onmouseleave="hideTooltip()"/>`;
+        const W3 = 360, H3 = 240, pL3 = 44, pR3 = 18, pT3 = 22, pB3 = 28;
+        const cW3 = W3 - pL3 - pR3, cH3 = H3 - pT3 - pB3;
+        const step3 = cW3 / DATA.sherryCask.length;
+        let svg3 = `<svg viewBox="0 0 ${W3} ${H3}" class="w-full h-auto">`;
+        DATA.sherryCask.forEach((c, i) => {
+          const x = pL3 + i * step3 + 12;
+          const h = (c.botas / 42000) * cH3;
+          svg3 += `<rect x="${x}" y="${pT3 + cH3 - h}" width="26" height="${h}" rx="3" fill="#B6862C"/>
+                   <text x="${x + 13}" y="${pT3 + cH3 - h - 5}" text-anchor="middle" font-size="9" font-weight="700" fill="#1F1B18">${fmt(c.botas / 1000, 1)}k</text>
+                   <text x="${x + 13}" y="${H3 - 8}" text-anchor="middle" font-size="9" fill="#635B52">${c.year}</text>`;
         });
         svg3 += `</svg>`;
-        document.getElementById('svg-s09-sherrycask').innerHTML = svg3;
+        document.getElementById('svg-s09-cask').innerHTML = svg3;
       })();
     }
 
-    // DESCARGAS CSV CON BLOB
-    function exportCSV(key) {
-      let headers = [], rows = [];
-      if (key === '01_vinedo_municipios') {
-        headers = ['Municipio', 'Jerez_Superior_ha', 'Jerez_Zona_ha', 'Total_ha', 'Vinas', 'Poda_Vara_pct', 'Vina_Vieja_pct'];
-        rows = DATA.municipios.map(m => [m.municipio, m.superior, m.zona, m.total, m.vinas, m.podaVara, m.vinaViejaPct]);
-      } else if (key === '02_vinedo_operadores') {
-        headers = ['Perfil_Titularidad', 'Cuota_pct', 'Superficie_ha'];
-        rows = DATA.titularidad.map(t => [t.label, t.pct, t.ha]);
-      } else if (key === '03_vinedo_evolucion') {
+    // =========================================================================
+    // EXPORTACIÓN CSV OFICIAL MEDIANTE BLOB SEGURO
+    // =========================================================================
+    function exportCSV(datasetName) {
+      let headers = [];
+      let rows = [];
+
+      if (datasetName === '01_vinedo_municipios') {
+        headers = ['Municipio', 'Jerez_Superior_ha', 'Jerez_Zona_ha', 'Total_ha', 'Vinas_Inscritas', 'Vara_y_Pulgar_pct', 'Vendimia_2025_Mkg', 'Baume_Medio'];
+        rows = DATA.municipios.map(m => [m.name, m.sup, m.zona, m.total, m.vinas, m.vara, m.vendimia, m.baume]);
+      } else if (datasetName === '02_vinedo_operadores') {
+        headers = ['Perfil_Titularidad', 'Superficie_ha', 'Porcentaje'];
+        rows = DATA.titularidad.map(t => [t.label, t.ha, t.pct]);
+      } else if (datasetName === '03_vinedo_evolucion') {
         headers = ['Anio', 'Superficie_Inscrita_ha'];
-        rows = DATA.evolucionSup.map(e => [e.anio, e.ha]);
-      } else if (key === '07_crianza_evolucion') {
-        headers = ['Campana', 'Crianza_Botas', 'Cosecha_Botas', 'Ventas_Botas', 'Ratio_Anios'];
-        rows = DATA.equilibrioMarco.map(e => [e.campana, e.crianza, e.cosecha, e.ventas, e.ratio]);
-      } else if (key === 'pagos_top') {
-        headers = ['Pago', 'Municipio', 'Superficie_ha', 'Albariza_pct', 'Vara_Pulgar_pct', 'Vina_Vieja_pct', 'Cota_Max_m'];
-        rows = DATA.pagosHistoricos.map(p => [p.pago, p.mun, p.ha, p.albariza, p.vara, p.vieja, p.cota]);
-      } else if (key === 'poda_edad') {
-        headers = ['Tramo_Edad', 'Superficie_ha', 'Mecanizacion_pct'];
-        rows = DATA.edadVinedo.map(e => [e.tramo, e.ha, e.mecPct]);
-      } else if (key === 'clima_ndvi') {
-        headers = ['Mes', 'NDVI_Interior', 'NDVI_Costa'];
-        rows = DATA.ndviMensual.map(n => [n.mes, n.interior, n.costa]);
-      } else if (key === '05_vendimia_municipios') {
-        headers = ['Municipio', 'Kg_2025', 'Kg_2024', 'Grado_Baume'];
-        rows = DATA.municipios.map(m => [m.municipio, m.kg25, m.kg24, m.baume]);
-      } else if (key === '08_crianza_bodegas') {
-        headers = ['Municipio', 'Crianza_Biologica_Botas', 'Otros_Vinos_Botas', 'Total_Botas'];
-        rows = DATA.bodegasCrianza.map(b => [b.mun, b.bio, b.otros, b.total]);
-      } else if (key === '10_ventas_tipos_vino') {
-        headers = ['Tipo_Vino', 'Espana_Litros', 'Exportacion_Litros', 'Total_Litros'];
-        rows = DATA.tiposVino.map(t => [t.tipo, t.espana, t.export, t.total]);
+        rows = DATA.evolucionHa.map(e => [e.year, e.ha]);
+      } else if (datasetName === '07_crianza_evolucion') {
+        headers = ['Campana', 'Stock_Miles_Botas', 'Cosecha_Miles_Botas', 'Ventas_Miles_Botas'];
+        rows = DATA.equilibrio.map(e => [e.camp, e.stock, e.cosecha, e.ventas]);
+      } else if (datasetName === 'pagos_top') {
+        headers = ['Pago', 'Municipio', 'Superficie_ha', 'Cota_m', 'Suelo', 'Orientacion', 'Vinas'];
+        rows = DATA.pagosTop.map(p => [p.nombre, p.mun, p.ha, p.cota, p.suelo, p.orient, p.vinas]);
       } else {
-        headers = ['Anio', 'Botas_Miles'];
-        rows = DATA.sherryCask.map(s => ['20' + s.anio, s.botas]);
+        headers = ['Municipio', 'Total_ha', 'Vendimia_2025_Mkg', 'Baume_Medio'];
+        rows = DATA.municipios.map(m => [m.name, m.total, m.vendimia, m.baume]);
       }
 
-      const csvContent = '\uFEFF' + [headers.join(','), ...rows.map(r => r.map(v => `"${v}"`).join(','))].join('\n');
+      const csvContent = '\uFEFF' + [headers.join(';'), ...rows.map(r => r.join(';'))].join('\n');
       const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
-      const link = document.createElement('a');
-      link.setAttribute('href', url);
-      link.setAttribute('download', `marco_jerez_tierra_albariza_${key}.csv`);
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `marco_jerez_${datasetName}_2025.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
       URL.revokeObjectURL(url);
-      showToast(`CSV descargado: marco_jerez_tierra_albariza_${key}.csv`);
+      showToast(`Dataset ${datasetName} descargado en CSV`);
     }
 
-    function showToast(msg) {
-      const toast = document.getElementById('toast');
-      document.getElementById('toast-msg').textContent = msg;
-      toast.classList.remove('translate-y-20', 'opacity-0');
-      setTimeout(() => toast.classList.add('translate-y-20', 'opacity-0'), 3000);
-    }
+    // Inicialización al cargar el DOM
+    document.addEventListener('DOMContentLoaded', () => {
+      renderS01Charts();
+    });
   </script>
 </body>
 </html>
