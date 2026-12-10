@@ -1,0 +1,2204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tierra Albariza · Observatorio Estadístico del Marco de Jerez (Memoria 2025)</title>
+
+  <!-- Google Fonts: Cinzel, Cormorant Garamond, Plus Jakarta Sans & Montserrat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Montserrat:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'Montserrat', 'system-ui', 'sans-serif'],
+            serif: ['"Cormorant Garamond"', 'Cinzel', 'Georgia', 'serif'],
+            display: ['Cinzel', '"Cormorant Garamond"', 'Georgia', 'serif'],
+          },
+          colors: {
+            albariza: {
+              bg: '#F3EFE4',
+              sidebar: '#FAF7F0',
+              parchment: '#EAE3D2',
+              border: '#E2DAC8',
+              sand: '#DCD3BF',
+              card: '#FCFBF7'
+            },
+            bodega: {
+              ink: '#1F1B18',
+              muted: '#635B52',
+              burgundy: '#8E1B28',
+              burgundyDark: '#741520',
+              amontillado: '#B6862C',
+              olive: '#4A6B4E',
+              atlantic: '#2C5E7A',
+              terracotta: '#B85D3B'
+            }
+          },
+          boxShadow: {
+            editorial: '0 4px 18px rgba(42, 33, 24, 0.05)',
+            editorialHover: '0 8px 26px rgba(42, 33, 24, 0.08)'
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Apache ECharts 5 -->
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+
+  <style>
+    body {
+      background-color: #F3EFE4;
+      color: #1F1B18;
+      font-family: 'Plus Jakarta Sans', 'Montserrat', system-ui, sans-serif;
+    }
+
+    /* Custom Scrollbar en tonos albariza */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #EAE3D2; }
+    ::-webkit-scrollbar-thumb { background: #C7BCA6; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #8E1B28; }
+
+    /* Indicador lateral activo estilo editorial */
+    .nav-item {
+      position: relative;
+      transition: all 0.2s ease;
+    }
+    .nav-item.active {
+      color: #8E1B28;
+      background: linear-gradient(90deg, rgba(142, 27, 40, 0.09) 0%, rgba(250, 247, 240, 0) 100%);
+    }
+    .nav-item.active::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 6px;
+      bottom: 6px;
+      width: 4px;
+      background-color: #8E1B28;
+      border-radius: 0 4px 4px 0;
+    }
+    .nav-item.active svg {
+      color: #8E1B28;
+    }
+
+    /* Tarjeta Papel Marfil Editorial */
+    .editorial-card {
+      background-color: #FCFBF7;
+      border-radius: 10px;
+      border: 1px solid #E2DAC8;
+      box-shadow: 0 4px 18px rgba(42, 33, 24, 0.05);
+    }
+
+    /* Degradados Institucionales del Folleto Oficial */
+    .kpi-amontillado {
+      background: linear-gradient(135deg, #C8963E 0%, #A67322 100%);
+      box-shadow: 0 6px 20px rgba(166, 115, 34, 0.22);
+    }
+    .kpi-burgundy {
+      background: linear-gradient(135deg, #9E2432 0%, #741520 100%);
+      box-shadow: 0 6px 20px rgba(116, 21, 32, 0.22);
+    }
+    .kpi-atlantic {
+      background: linear-gradient(135deg, #2E6482 0%, #1E465E 100%);
+      box-shadow: 0 6px 20px rgba(30, 70, 94, 0.22);
+    }
+
+    /* Sutil textura de papel de grano fino */
+    .paper-grain {
+      background-image: radial-gradient(rgba(142, 27, 40, 0.025) 1px, transparent 0);
+      background-size: 24px 24px;
+    }
+  </style>
+</head>
+<body class="bg-[#F3EFE4] text-[#1F1B18] antialiased selection:bg-[#8E1B28]/15 selection:text-[#8E1B28] paper-grain">
+
+  <!-- TOAST NOTIFICATION EDITORIAL -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-[#1F1B18] text-[#FAF7F0] px-4 py-3 rounded-[10px] border border-[#B6862C]/60 flex items-center gap-3 text-xs font-medium shadow-xl">
+      <span class="w-2 h-2 rounded-full bg-[#C8963E] animate-ping"></span>
+      <span id="toast-msg">Operación completada</span>
+    </div>
+  </div>
+
+  <!-- MOBILE SIDEBAR BACKDROP -->
+  <div id="sidebar-backdrop" onclick="toggleMobileSidebar()" class="fixed inset-0 bg-[#1F1B18]/40 backdrop-blur-xs z-30 hidden lg:hidden"></div>
+
+  <!-- ======================================================================= -->
+  <!-- BARRA LATERAL IZQUIERDA (#FAF7F0 Blanco Hueso Cálido)                   -->
+  <!-- ======================================================================= -->
+  <aside id="sidebar" class="fixed top-0 left-0 bottom-0 w-64 bg-[#FAF7F0] border-r border-[#DCD3BF] z-40 flex flex-col justify-between transform -translate-x-full lg:translate-x-0 transition-transform duration-300">
+    <div>
+      <!-- Cabecera de Marca Institucional -->
+      <div class="h-18 px-5 py-4 flex items-center justify-between border-b border-[#DCD3BF]">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-[10px] bg-gradient-to-br from-[#8E1B28] to-[#B6862C] flex items-center justify-center text-[#FAF7F0] shrink-0 shadow-sm">
+            <!-- Icono Catavino Institucional -->
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+              <path d="M8 3h8l-1 7a3 3 0 01-6 0L8 3z" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M12 13v7M8 20h8" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <span class="font-display font-bold tracking-wider text-sm text-[#8E1B28] block leading-tight">TIERRA ALBARIZA</span>
+            <span class="text-[10px] font-semibold text-[#635B52] tracking-widest uppercase">Marco de Jerez · 2025</span>
+          </div>
+        </div>
+        <button onclick="toggleMobileSidebar()" class="lg:hidden text-[#635B52] hover:text-[#1F1B18]" aria-label="Cerrar menú">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Enlaces de las 6 Secciones -->
+      <div class="py-4">
+        <p class="px-5 mb-2 text-[10px] font-bold uppercase tracking-[0.16em] text-[#635B52]/80">Observatorio Estadístico</p>
+        <nav class="space-y-1" aria-label="Menú principal">
+          <button onclick="switchSection('s1')" id="nav-s1" class="nav-item active w-full flex items-center gap-3 px-5 py-3 text-xs font-bold text-[#8E1B28] text-left">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+            <span>Resumen Ejecutivo</span>
+          </button>
+
+          <button onclick="switchSection('s2')" id="nav-s2" class="nav-item w-full flex items-center gap-3 px-5 py-3 text-xs font-medium text-[#635B52] hover:text-[#1F1B18] text-left">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <span>Viñedo y Vendimia 2025</span>
+          </button>
+
+          <button onclick="switchSection('s3')" id="nav-s3" class="nav-item w-full flex items-center gap-3 px-5 py-3 text-xs font-medium text-[#635B52] hover:text-[#1F1B18] text-left">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+            <span>Bodegas y Crianza</span>
+          </button>
+
+          <button onclick="switchSection('s4')" id="nav-s4" class="nav-item w-full flex items-center gap-3 px-5 py-3 text-xs font-medium text-[#635B52] hover:text-[#1F1B18] text-left">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+            <span>Comercialización y VOS/VORS</span>
+          </button>
+
+          <button onclick="switchSection('s5')" id="nav-s5" class="nav-item w-full flex items-center gap-3 px-5 py-3 text-xs font-medium text-[#635B52] hover:text-[#1F1B18] text-left">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+            <span>Precios y Concentración</span>
+          </button>
+
+          <button onclick="switchSection('s6')" id="nav-s6" class="nav-item w-full flex items-center gap-3 px-5 py-3 text-xs font-medium text-[#635B52] hover:text-[#1F1B18] text-left">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/></svg>
+            <span>Vinagre y Sherry Cask</span>
+          </button>
+        </nav>
+
+        <!-- Cartografía Oficial -->
+        <div class="mt-5 pt-4 border-t border-[#DCD3BF]">
+          <p class="px-5 mb-2 text-[10px] font-bold uppercase tracking-[0.16em] text-[#635B52]/80">Territorio y Pagos</p>
+          <a href="https://tierraalbariza.es/mapa" target="_blank" rel="noopener noreferrer"
+             class="mx-3 px-3.5 py-2.5 rounded-[10px] bg-[#EAE3D2]/80 hover:bg-[#8E1B28] text-[#1F1B18] hover:text-white border border-[#DCD3BF] flex items-center justify-between text-xs font-semibold transition-all">
+            <span class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-[#8E1B28] group-hover:text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
+              Mapa de Pagos
+            </span>
+            <span>↗</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pie de Barra Lateral -->
+    <div class="p-4 border-t border-[#DCD3BF] bg-[#EAE3D2]/45 text-[11px] text-[#635B52] space-y-1.5">
+      <div class="flex items-center justify-between">
+        <span class="font-display font-bold text-[#1F1B18] tracking-wide">UN ORIGEN ÚNICO</span>
+        <span class="px-2 py-0.5 rounded-full bg-[#8E1B28]/10 text-[#8E1B28] text-[10px] font-bold border border-[#8E1B28]/20">22 HOJAS</span>
+      </div>
+      <p class="text-[10px] text-[#635B52] leading-relaxed">Memoria Anual 2025 · Consejo Regulador DD.OO. Jerez-Xérès-Sherry, Manzanilla y Vinagre de Jerez.</p>
+    </div>
+  </aside>
+
+  <!-- ======================================================================= -->
+  <!-- CONTENEDOR PRINCIPAL DERECHO                                            -->
+  <!-- ======================================================================= -->
+  <div class="lg:pl-64 min-h-screen flex flex-col">
+
+    <!-- CABECERA SUPERIOR INSTITUCIONAL -->
+    <header class="sticky top-0 z-20 bg-[#F3EFE4]/95 backdrop-blur-md border-b border-[#DCD3BF] px-4 sm:px-6 py-3 flex flex-col xl:flex-row xl:items-center justify-between gap-3">
+      
+      <!-- Izquierda: Botón móvil + Buscador rápido -->
+      <div class="flex items-center gap-3 flex-1 max-w-md">
+        <button onclick="toggleMobileSidebar()" class="lg:hidden p-2 rounded-[10px] bg-[#FCFBF7] border border-[#E2DAC8] text-[#1F1B18] hover:border-[#8E1B28]" aria-label="Abrir menú">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+
+        <div class="relative flex-1">
+          <svg class="w-4 h-4 text-[#635B52] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          <input id="global-search" type="text" oninput="handleQuickSearch(this.value)" placeholder="Buscar municipio, tipo de vino o mercado..."
+                 class="w-full bg-[#FCFBF7] text-xs text-[#1F1B18] placeholder-[#635B52]/70 pl-9 pr-3 py-2 rounded-[10px] border border-[#E2DAC8] focus:outline-none focus:border-[#8E1B28] transition-colors shadow-xs" />
+          <!-- Resultados búsqueda rápida -->
+          <div id="search-results" class="hidden absolute left-0 right-0 mt-1.5 bg-[#FCFBF7] border border-[#DCD3BF] rounded-[10px] shadow-editorialHover overflow-hidden z-50 max-h-64 overflow-y-auto"></div>
+        </div>
+      </div>
+
+      <!-- Derecha: Enlace Cartografía + Selector Municipio + Interruptor Secreto Estadístico -->
+      <div class="flex flex-wrap items-center gap-2.5">
+        <!-- Enlace discreto a Cartografía Interactiva de Pagos -->
+        <a href="https://tierraalbariza.es/mapa" target="_blank" rel="noopener noreferrer"
+           class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-[8px] text-[11px] font-semibold text-[#8E1B28] hover:bg-[#8E1B28]/10 transition-colors">
+          <span>Ver cartografía interactiva de pagos</span>
+          <span>↗</span>
+        </a>
+
+        <!-- Selector Global de Municipio -->
+        <div class="flex items-center gap-1.5">
+          <select id="filter-municipio" onchange="applyMunicipioFilter()" aria-label="Seleccionar Municipio"
+                  class="bg-[#FCFBF7] text-xs font-semibold text-[#1F1B18] px-3 py-2 rounded-[10px] border border-[#E2DAC8] focus:outline-none focus:border-[#8E1B28] shadow-xs">
+            <option value="ALL">Todos los municipios (10 · 6.866,74 ha)</option>
+            <option value="Jerez de la Frontera">Jerez de la Frontera (4.730,00 ha)</option>
+            <option value="Sanlúcar de Barrameda">Sanlúcar de Barrameda (754,28 ha)</option>
+            <option value="Trebujena">Trebujena (563,96 ha)</option>
+            <option value="El Puerto de Santa María">El Puerto de Santa María (273,29 ha)</option>
+            <option value="Lebrija">Lebrija (146,39 ha)</option>
+            <option value="Chiclana de la Frontera">Chiclana de la Frontera (121,21 ha)</option>
+            <option value="Rota">Rota (104,79 ha)</option>
+            <option value="Puerto Real">Puerto Real (81,95 ha)</option>
+            <option value="Chipiona">Chipiona (77,25 ha)</option>
+            <option value="San José del Valle">San José del Valle (13,61 ha · 2 viñas)</option>
+          </select>
+          <button id="btn-reset-mun" onclick="resetMunicipioFilter()" class="hidden px-2.5 py-1.5 rounded-[10px] bg-[#8E1B28] text-xs font-bold text-white hover:bg-[#741520] transition-colors" title="Restaurar todos los municipios">
+            ×
+          </button>
+        </div>
+
+        <!-- Interruptor Secreto Estadístico (< 3 viñas) -->
+        <div class="flex items-center bg-[#EAE3D2] p-1 rounded-[10px] border border-[#DCD3BF]" title="Regla de secreto estadístico (< 3 viñas)">
+          <button id="btn-role-publico" onclick="setRole('publico')" class="px-2.5 py-1 rounded-[7px] text-[11px] font-semibold transition-all text-[#635B52] hover:text-[#1F1B18]">
+            Vista Pública (Secreto &lt;3)
+          </button>
+          <button id="btn-role-consejo" onclick="setRole('consejo')" class="px-2.5 py-1 rounded-[7px] text-[11px] font-semibold transition-all bg-[#8E1B28] text-white shadow-xs">
+            Vista Consejo (Detalle)
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ÁREA DE TRABAJO PRINCIPAL -->
+    <main class="p-4 sm:p-6 space-y-6 flex-1">
+
+      <!-- AVISO DE SECRETO ESTADÍSTICO (Activo cuando Vista Pública + <3 viñas) -->
+      <div id="privacy-banner" class="hidden rounded-[10px] bg-[#B6862C]/15 border border-[#B6862C]/50 px-4 py-3.5 flex items-start gap-3">
+        <svg class="w-5 h-5 text-[#8E1B28] shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+        <div class="text-xs text-[#1F1B18]">
+          <p class="font-display font-bold text-[#8E1B28] tracking-wide">SECRETO ESTADÍSTICO APLICADO · VISTA PÚBLICA AGREGADA</p>
+          <p class="mt-0.5 text-[#635B52]">El término municipal de <strong id="privacy-mun-name" class="text-[#1F1B18]">San José del Valle</strong> cuenta con menos de 3 viñas inscritas (2 viñas · 13,61 ha). Para preservar la confidencialidad individual de los viticultores conforme a la normativa del Consejo Regulador, el detalle municipal está oculto. Cambia a <strong>Vista Consejo (Detalle)</strong> para auditar el registro.</p>
+        </div>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- SECCIÓN 1: RESUMEN EJECUTIVO (VISIÓN GENERAL)                       -->
+      <!-- =================================================================== -->
+      <section id="section-s1" class="space-y-6">
+
+        <!-- Cabecera Editorial de Sección -->
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-[#DCD3BF] pb-3">
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-[#B6862C]">Observatorio Estadístico del Marco de Jerez</span>
+            <h1 class="font-display text-xl sm:text-2xl font-bold text-[#1F1B18] tracking-wide mt-0.5">Resumen Ejecutivo · Memoria Anual 2025</h1>
+          </div>
+          <span class="text-xs text-[#635B52] font-medium">Campaña Vitivinícola 2024/2025 · Datos Oficiales Auditados</span>
+        </div>
+
+        <!-- FILA SUPERIOR: 3 TARJETAS KPI CON DEGRADADO INSTITUCIONAL Y CAJA BLANCA -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          
+          <!-- KPI 1: Dorado Amontillado Cálido (#C8963E -> #A67322) -->
+          <div class="kpi-amontillado rounded-[10px] p-4 sm:p-5 flex items-center gap-4 text-white">
+            <div class="w-13 h-13 w-12 h-12 rounded-[10px] bg-[#FCFBF7] flex items-center justify-center shrink-0 shadow-xs">
+              <svg class="w-6 h-6 text-[#A67322]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
+            </div>
+            <div class="min-w-0">
+              <div class="text-[10px] font-bold uppercase tracking-widest text-white/85">Superficie Inscrita</div>
+              <div id="kpi1-val" class="font-serif text-2xl sm:text-[28px] font-bold tracking-tight leading-tight truncate">6.866,74 ha</div>
+              <div id="kpi1-sub" class="text-xs font-medium text-white/90 truncate mt-0.5">2.015 viñas · 92,85% Jerez Superior</div>
+            </div>
+          </div>
+
+          <!-- KPI 2: Burdeos Institucional (#9E2432 -> #741520) -->
+          <div class="kpi-burgundy rounded-[10px] p-4 sm:p-5 flex items-center gap-4 text-white">
+            <div class="w-12 h-12 rounded-[10px] bg-[#FCFBF7] flex items-center justify-center shrink-0 shadow-xs">
+              <svg class="w-6 h-6 text-[#8E1B28]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3"/></svg>
+            </div>
+            <div class="min-w-0">
+              <div class="text-[10px] font-bold uppercase tracking-widest text-white/85">Vendimia 2025</div>
+              <div id="kpi2-val" class="font-serif text-2xl sm:text-[28px] font-bold tracking-tight leading-tight truncate">34,51M kg</div>
+              <div id="kpi2-sub" class="text-xs font-medium text-white/90 truncate mt-0.5">34.510.130 kg · 12,41 °Bé · 35 lagares</div>
+            </div>
+          </div>
+
+          <!-- KPI 3: Azul Atlántico Profundo (#2E6482 -> #1E465E) -->
+          <div class="kpi-atlantic rounded-[10px] p-4 sm:p-5 flex items-center gap-4 text-white">
+            <div class="w-12 h-12 rounded-[10px] bg-[#FCFBF7] flex items-center justify-center shrink-0 shadow-xs">
+              <svg class="w-6 h-6 text-[#2C5E7A]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </div>
+            <div class="min-w-0">
+              <div class="text-[10px] font-bold uppercase tracking-widest text-white/85">Comercialización Total</div>
+              <div id="kpi3-val" class="font-serif text-2xl sm:text-[28px] font-bold tracking-tight leading-tight truncate">23,87M L</div>
+              <div id="kpi3-sub" class="text-xs font-medium text-white/90 truncate mt-0.5">23.870.149 L · Precio export. 4,55 €/L</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FILA MEDIA: 2 COLUMNAS (Donut Operadores + Barras Apiladas) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          
+          <!-- Izquierda (4 cols): Gráfico Donut Operadores (Cooperativas 46,8%, Bodegas 30,8%, Viticultores 22,4%) -->
+          <div class="lg:col-span-4 editorial-card p-5 flex flex-col justify-between">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <h2 class="font-display text-sm font-bold text-[#1F1B18] tracking-wide">Estructura del Viñedo por Operador</h2>
+                <p class="text-[11px] text-[#635B52] mt-0.5">Titularidad de las 6.866,74 ha inscritas (Hoja 02)</p>
+              </div>
+              <button onclick="exportCSV('02_vinedo_operadores')" class="px-2 py-1 rounded-[6px] bg-[#F3EFE4] hover:bg-[#8E1B28] text-[10px] font-bold text-[#635B52] hover:text-white border border-[#DCD3BF] transition-colors">CSV ↓</button>
+            </div>
+
+            <!-- Donut Chart ECharts -->
+            <div class="relative my-2">
+              <div id="chart-s1-donut" class="w-full h-[215px]"></div>
+            </div>
+
+            <!-- Desglose Inferior Editorial -->
+            <div class="pt-3 border-t border-[#E2DAC8] space-y-2 text-xs">
+              <div class="flex items-center justify-between">
+                <span class="flex items-center gap-2 text-[#1F1B18] font-medium">
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#8E1B28]"></span>
+                  Cooperativas
+                </span>
+                <span class="font-bold text-[#1F1B18]">46,75% <span class="text-[#635B52] font-normal">(3.210,20 ha)</span></span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="flex items-center gap-2 text-[#1F1B18] font-medium">
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#C8963E]"></span>
+                  Bodegas
+                </span>
+                <span class="font-bold text-[#1F1B18]">30,82% <span class="text-[#635B52] font-normal">(2.116,33 ha)</span></span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="flex items-center gap-2 text-[#1F1B18] font-medium">
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#4A6B4E]"></span>
+                  Viticultores independientes
+                </span>
+                <span class="font-bold text-[#1F1B18]">22,42% <span class="text-[#635B52] font-normal">(1.539,52 ha)</span></span>
+              </div>
+              <div class="pt-2 border-t border-[#E2DAC8] flex items-center justify-between font-bold text-[#8E1B28]">
+                <span>Total Marco de Jerez</span>
+                <span>100% · 6.866,74 ha</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Derecha (8 cols): Gráfico de Barras Apiladas con Selector de Serie -->
+          <div class="lg:col-span-8 editorial-card p-5 flex flex-col justify-between">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+              <div>
+                <h2 id="stacked-title" class="font-display text-sm font-bold text-[#1F1B18] tracking-wide">Comercialización España vs. Exportación (2019–2025)</h2>
+                <p id="stacked-sub" class="text-[11px] text-[#635B52] mt-0.5">Evolución anual en litros · Total 2025: 23.870.149 L (54,1% Exportación · 45,9% España)</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <select id="select-stacked-mode" onchange="renderS1StackedChart()"
+                        class="bg-[#F3EFE4] text-xs font-semibold text-[#1F1B18] px-3 py-1.5 rounded-[8px] border border-[#DCD3BF] focus:outline-none focus:border-[#8E1B28]">
+                  <option value="ventas">Comercialización España vs. Exportación (2019–2025)</option>
+                  <option value="crianza">Stocks en Crianza vs. Cosecha y Ventas (2021–2025)</option>
+                  <option value="vendimia">Vendimia por Municipio (2025 vs. 2024)</option>
+                </select>
+                <button onclick="exportCurrentStackedCSV()" class="px-2.5 py-1.5 rounded-[8px] bg-[#F3EFE4] hover:bg-[#8E1B28] text-[11px] font-bold text-[#635B52] hover:text-white border border-[#DCD3BF] transition-colors">CSV ↓</button>
+              </div>
+            </div>
+
+            <div id="chart-s1-stacked" class="w-full h-[310px]"></div>
+          </div>
+        </div>
+
+        <!-- FILA INFERIOR 1: TABLA INTERACTIVA Y PAGINADA "COMERCIALIZACIÓN POR TIPOS DE VINO (2025)" -->
+        <div class="editorial-card overflow-hidden">
+          <div class="p-4 sm:px-5 border-b border-[#E2DAC8] flex flex-col md:flex-row md:items-center justify-between gap-3 bg-[#FAF7F0]/60">
+            <div>
+              <h2 class="font-display text-sm font-bold text-[#1F1B18] tracking-wide">Comercialización por Tipos de Vino (2025)</h2>
+              <p class="text-[11px] text-[#635B52] mt-0.5">Desglose oficial de los 12 tipos amparados (23.870.149 L) · Haz clic en las cabeceras para ordenar</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <!-- Buscador interno de tabla -->
+              <input id="search-tipos-input" type="text" oninput="handleTiposSearch()" placeholder="Filtrar tipo de vino..."
+                     class="bg-[#FCFBF7] text-xs text-[#1F1B18] placeholder-[#635B52]/70 px-3 py-1.5 rounded-[8px] border border-[#DCD3BF] focus:outline-none focus:border-[#8E1B28]" />
+              <select id="filter-tipo-grupo" onchange="handleTiposFilter()"
+                      class="bg-[#FCFBF7] text-xs font-semibold text-[#1F1B18] px-2.5 py-1.5 rounded-[8px] border border-[#DCD3BF] focus:outline-none focus:border-[#8E1B28]">
+                <option value="ALL">Todos los grupos (12)</option>
+                <option value="Secos">Generosos Secos (6)</option>
+                <option value="Generosos de Licor">Generosos de Licor (4)</option>
+                <option value="Dulces Naturales">Dulces Naturales (2)</option>
+              </select>
+              <button onclick="exportCSV('10_ventas_tipos_vino')" class="px-2.5 py-1.5 rounded-[8px] bg-[#8E1B28] hover:bg-[#741520] text-[11px] font-semibold text-white transition-colors">CSV ↓</button>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="border-b border-[#E2DAC8] text-[11px] font-bold text-[#635B52] bg-[#EAE3D2]/45 select-none">
+                  <th onclick="sortTiposBy('tipo')" class="py-3 px-4 cursor-pointer hover:text-[#8E1B28] transition-colors">
+                    Tipo de Vino <span id="sort-icon-tipo" class="text-[10px]">↕</span>
+                  </th>
+                  <th onclick="sortTiposBy('grupo')" class="py-3 px-4 cursor-pointer hover:text-[#8E1B28] transition-colors">
+                    Agrupación <span id="sort-icon-grupo" class="text-[10px]">↕</span>
+                  </th>
+                  <th onclick="sortTiposBy('espana')" class="py-3 px-4 text-right cursor-pointer hover:text-[#8E1B28] transition-colors">
+                    España (L) <span id="sort-icon-espana" class="text-[10px]">↕</span>
+                  </th>
+                  <th onclick="sortTiposBy('exportacion')" class="py-3 px-4 text-right cursor-pointer hover:text-[#8E1B28] transition-colors">
+                    Exportación (L) <span id="sort-icon-exportacion" class="text-[10px]">↕</span>
+                  </th>
+                  <th onclick="sortTiposBy('total')" class="py-3 px-4 text-right cursor-pointer hover:text-[#8E1B28] transition-colors">
+                    Total Litros <span id="sort-icon-total" class="text-[10px] text-[#8E1B28]">↓</span>
+                  </th>
+                  <th onclick="sortTiposBy('cuota')" class="py-3 px-4 text-right cursor-pointer hover:text-[#8E1B28] transition-colors">
+                    Cuota % <span id="sort-icon-cuota" class="text-[10px]">↕</span>
+                  </th>
+                  <th class="py-3 px-4 text-right">Perfil Mercados (ES · UK · NL · DE · US · FR)</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-s1-tipos" class="divide-y divide-[#E2DAC8]/70"></tbody>
+            </table>
+          </div>
+
+          <!-- Pie Paginación -->
+          <div class="px-5 py-3 bg-[#FAF7F0]/80 border-t border-[#E2DAC8] flex items-center justify-between text-[11px] text-[#635B52]">
+            <span id="tipos-page-info">Mostrando 1–6 de 12 tipos oficiales</span>
+            <div class="flex items-center gap-1.5">
+              <button onclick="changeTiposPage(-1)" id="btn-tipos-prev" class="px-3 py-1 rounded-[7px] bg-[#FCFBF7] hover:bg-[#8E1B28] text-[#1F1B18] hover:text-white border border-[#DCD3BF] font-semibold disabled:opacity-40 disabled:pointer-events-none transition-colors">Anterior</button>
+              <button onclick="changeTiposPage(1)" id="btn-tipos-next" class="px-3 py-1 rounded-[7px] bg-[#FCFBF7] hover:bg-[#8E1B28] text-[#1F1B18] hover:text-white border border-[#DCD3BF] font-semibold disabled:opacity-40 disabled:pointer-events-none transition-colors">Siguiente</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- FILA INFERIOR 2: DOS GRÁFICOS DE ÁREA SUAVE -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          
+          <!-- Izquierda: Evolución del Precio Medio de Exportación (2017–2025) en tono burdeos/terracota -->
+          <div class="editorial-card p-5">
+            <div class="flex items-start justify-between gap-2 mb-2">
+              <div>
+                <h2 class="font-display text-sm font-bold text-[#1F1B18] tracking-wide">Evolución del Precio Medio de Exportación (2017–2025)</h2>
+                <p class="text-[11px] text-[#635B52] mt-0.5">Revalorización acumulada del +44,0% desde 2017 (3,16 €/L)</p>
+              </div>
+              <div class="text-right">
+                <span class="font-serif text-2xl font-bold text-[#8E1B28] block leading-none">4,55 €/L</span>
+                <button onclick="exportCSV('14_precios_export')" class="mt-1 text-[10px] font-bold text-[#635B52] hover:text-[#8E1B28]">CSV ↓</button>
+              </div>
+            </div>
+            <div id="chart-s1-area-precios" class="w-full h-[220px]"></div>
+          </div>
+
+          <!-- Derecha: Certificación Sherry Cask — Botas Controladas (2015–2025) en tono dorado amontillado -->
+          <div class="editorial-card p-5">
+            <div class="flex items-start justify-between gap-2 mb-2">
+              <div>
+                <h2 class="font-display text-sm font-bold text-[#1F1B18] tracking-wide">Certificación Sherry Cask · Botas Controladas (2015–2025)</h2>
+                <p class="text-[11px] text-[#635B52] mt-0.5">Crecimiento interanual del +10,8% en 2025 (117.103 tarjetas expedidas)</p>
+              </div>
+              <div class="text-right">
+                <span class="font-serif text-2xl font-bold text-[#A67322] block leading-none">231.003 botas</span>
+                <button onclick="exportCSV('19_sherrycask_evolucion')" class="mt-1 text-[10px] font-bold text-[#635B52] hover:text-[#A67322]">CSV ↓</button>
+              </div>
+            </div>
+            <div id="chart-s1-area-sherrycask" class="w-full h-[220px]"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECCIÓN 2: VIÑEDO Y VENDIMIA 2025 (Págs. 15–17 · Hojas 01–06)       -->
+      <!-- =================================================================== -->
+      <section id="section-s2" class="hidden space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-[#DCD3BF] pb-3">
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-[#4A6B4E]">Memoria Anual 2025 · Págs. 15–17</span>
+            <h1 class="font-display text-xl sm:text-2xl font-bold text-[#1F1B18] tracking-wide mt-0.5">Viñedo Inscrito y Vendimia 2025</h1>
+            <p class="text-xs text-[#635B52] mt-0.5">Registro vitícola a 1 de agosto de 2025, actividad en los 35 lagares operativos y elaboración de mostos</p>
+          </div>
+          <button onclick="exportCSV('05_vendimia_municipios')" class="px-3.5 py-2 rounded-[8px] bg-[#8E1B28] hover:bg-[#741520] text-white text-xs font-semibold self-start transition-colors">Exportar Vendimia CSV ↓</button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- Serie Histórica Superficie 2016–2025 -->
+          <div class="lg:col-span-6 editorial-card p-5">
+            <div class="flex items-start justify-between mb-2">
+              <div>
+                <h2 class="font-display text-sm font-bold text-[#1F1B18] tracking-wide">Serie Histórica Superficie Inscrita (2016–2025)</h2>
+                <p class="text-[11px] text-[#635B52]">Hectáreas inscritas · Máximo 2019: 7.208 ha · Cierre 2025: 6.868 ha</p>
+              </div>
+              <button onclick="exportCSV('03_vinedo_evolucion')" class="px-2 py-1 rounded-[6px] bg-[#F3EFE4] text-[10px] font-bold text-[#635B52] hover:text-[#8E1B28] border border-[#DCD3BF]">CSV ↓</button>
+            </div>
+            <div id="chart-s2-evolucion" class="w-full h-[250px]"></div>
+          </div>
+
+          <!-- Mostos Calificados en Botas por Variedad y Lagar (Hoja 06) -->
+          <div class="lg:col-span-6 editorial-card p-5">
+            <div class="flex items-start justify-between mb-2">
+              <div>
+                <h2 class="font-display text-sm font-bold text-[#1F1B18] tracking-wide">Mostos Elaborados por Lagar y Variedad (Botas 500 L)</h2>
+                <p class="text-[11px] text-[#635B52]">Total: 52.201 botas (47.694 calificadas: Palomino, Moscatel y PX + 4.507 no calif.)</p>
+              </div>
+              <button onclick="exportCSV('06_vendimia_mostos')" class="px-2 py-1 rounded-[6px] bg-[#F3EFE4] text-[10px] font-bold text-[#635B52] hover:text-[#8E1B28] border border-[#DCD3BF]">CSV ↓</button>
+            </div>
+            <div id="chart-s2-mostos" class="w-full h-[250px]"></div>
+          </div>
+        </div>
+
+        <!-- Comparativa Rendimientos 2024 vs 2025 -->
+        <div class="editorial-card p-5">
+          <div class="flex items-start justify-between mb-2">
+            <div>
+              <h2 class="font-display text-sm font-bold text-[#1F1B18] tracking-wide">Comparativa de Rendimiento Vitícola por Municipio (kg/ha · 2024 vs. 2025)</h2>
+              <p class="text-[11px] text-[#635B52]">Media del Marco: 5.760,77 kg/ha en 2025 frente a 9.667,85 kg/ha en 2024 (-40,41%)</p>
+            </div>
+            <button onclick="exportCSV('05_vendimia_municipios')" class="px-2 py-1 rounded-[6px] bg-[#F3EFE4] text-[10px] font-bold text-[#635B52] hover:text-[#8E1B28] border border-[#DCD3BF]">CSV ↓</button>
+          </div>
+          <div id="chart-s2-rendimientos" class="w-full h-[240px]"></div>
+        </div>
+
+        <!-- Tabla Completa de los 10 Municipios -->
+        <div class="editorial-card overflow-hidden">
+          <div class="p-4 sm:px-5 border-b border-[#E2DAC8] bg-[#FAF7F0]/60 flex items-center justify-between">
+            <div>
+              <h2 class="font-display text-sm font-bold text-[#1F1B18] tracking-wide">Detalle Municipal: Viñedo Inscrito, Vendimia 2024/2025 y Lagares</h2>
+              <p class="text-[11px] text-[#635B52]">Haz clic sobre cualquier municipio para aplicar el filtro en todo el observatorio</p>
+            </div>
+            <button onclick="exportCSV('01_vinedo_municipios')" class="px-2.5 py-1.5 rounded-[8px] bg-[#8E1B28] text-[11px] font-semibold text-white">CSV Viñedo ↓</button>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="border-b border-[#E2DAC8] text-[11px] font-bold text-[#635B52] bg-[#EAE3D2]/45">
+                  <th class="py-3 px-3">Municipio</th>
+                  <th class="py-3 px-3 text-right">J. Superior (ha)</th>
+                  <th class="py-3 px-3 text-right">J. Zona (ha)</th>
+                  <th class="py-3 px-3 text-right">Total (ha)</th>
+                  <th class="py-3 px-3 text-right">Viñas</th>
+                  <th class="py-3 px-3 text-right">Sup. Media</th>
+                  <th class="py-3 px-3 text-right">Kg 2024</th>
+                  <th class="py-3 px-3 text-right">Kg 2025</th>
+                  <th class="py-3 px-3 text-right">Rend. 25 (kg/ha)</th>
+                  <th class="py-3 px-3 text-right">Grado (°Bé)</th>
+                  <th class="py-3 px-3 text-center">Lagares</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-s2-municipios" class="divide-y divide-[#E2DAC8]/70"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECCIÓN 3: BODEGAS Y CRIANZA (Págs. 18–19 · Hojas 07–08)            -->
+      <!-- =================================================================== -->
+      <section id="section-s3" class="hidden space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-[#DCD3BF] pb-3">
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-[#B6862C]">Memoria Anual 2025 · Págs. 18–19</span>
+            <h1 class="font-display text-xl sm:text-2xl font-bold text-[#1F1B18] tracking-wide mt-0.5">Bodegas y Existencias en Crianza</h1>
+            <p class="text-xs text-[#635B52] mt-0.5">363.234 botas (181,6 M litros) en 90 bodegas inscritas · Ratio Stock/Ventas: 7,61 años</p>
+          </div>
+          <button onclick="exportCSV('08_crianza_bodegas')" class="px-3.5 py-2 rounded-[8px] bg-[#8E1B28] hover:bg-[#741520] text-white text-xs font-semibold self-start transition-colors">Exportar Crianza CSV ↓</button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- Existencias por Municipio -->
+          <div class="lg:col-span-7 editorial-card p-5">
+            <h2 class="font-display text-sm font-bold text-[#1F1B18] tracking-wide mb-0.5">Existencias por Municipio: Crianza Biológica vs. Otros Vinos</h2>
+            <p class="text-[11px] text-[#635B52] mb-3">Crianza Biológica: 113.239 botas (31,2%) · Oxidativa y Dulces: 249.994 botas (68,8%)</p>
+            <div id="chart-s3-municipios" class="w-full h-[290px]"></div>
+          </div>
+
+          <!-- Evolución Stocks vs Cosecha y Ratio de Rotación -->
+          <div class="lg:col-span-5 editorial-card p-5">
+            <div class="flex items-start justify-between mb-0.5">
+              <h2 class="font-display text-sm font-bold text-[#1F1B18] tracking-wide">Stocks vs. Cosecha y Ratio Rotación</h2>
+              <button onclick="exportCSV('07_crianza_evolucion')" class="px-2 py-0.5 rounded bg-[#F3EFE4] text-[10px] font-bold text-[#635B52] border border-[#DCD3BF]">CSV ↓</button>
+            </div>
+            <p class="text-[11px] text-[#635B52] mb-3">Evolución 2021/22–2025/26 · El ratio alcanza los 7,61 años de envejecimiento</p>
+            <div id="chart-s3-ratio" class="w-full h-[290px]"></div>
+          </div>
+        </div>
+
+        <!-- Tabla Oficial de Bodegas y Existencias -->
+        <div class="editorial-card overflow-hidden">
+          <div class="p-4 sm:px-5 border-b border-[#E2DAC8] bg-[#FAF7F0]/60">
+            <h2 class="font-display text-sm font-bold text-[#1F1B18] tracking-wide">Desglose Oficial de Bodegas y Existencias por Municipio (A 1 de agosto de 2025)</h2>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="border-b border-[#E2DAC8] text-[11px] font-bold text-[#635B52] bg-[#EAE3D2]/45">
+                  <th class="py-3 px-4">Municipio</th>
+                  <th class="py-3 px-4 text-center">Bod. Expedición</th>
+                  <th class="py-3 px-4 text-right">Exist. Expedición</th>
+                  <th class="py-3 px-4 text-center">Bod. Almacenado</th>
+                  <th class="py-3 px-4 text-right">Exist. Almacenado</th>
+                  <th class="py-3 px-4 text-right">Crianza Biológica</th>
+                  <th class="py-3 px-4 text-right">Otros Vinos</th>
+                  <th class="py-3 px-4 text-right">Total Botas</th>
+                  <th class="py-3 px-4 text-right">Cuota</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-s3-bodegas" class="divide-y divide-[#E2DAC8]/70"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECCIÓN 4: COMERCIALIZACIÓN Y CATEGORÍAS (Págs. 24–26 · Hojas 09–13)-->
+      <!-- =================================================================== -->
+      <section id="section-s4" class="hidden space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-[#DCD3BF] pb-3">
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-[#8E1B28]">Memoria Anual 2025 · Págs. 24–26</span>
+            <h1 class="font-display text-xl sm:text-2xl font-bold text-[#1F1B18] tracking-wide mt-0.5">Comercialización por Mercados y Categorías Especiales</h1>
+            <p class="text-xs text-[#635B52] mt-0.5">Matriz cruzada país × tipo de vino y desglose de VOS (20 años), VORS (30 años) e I.E. 12 y 15 años (163.993 L)</p>
+          </div>
+          <button onclick="exportCSV('13_ventas_pais_tipo')" class="px-3.5 py-2 rounded-[8px] bg-[#8E1B28] hover:bg-[#741520] text-white text-xs font-semibold self-start transition-colors">Exportar Matriz Países CSV ↓</button>
+        </div>
+
+        <!-- Explorador Interactivo por País -->
+        <div class="editorial-card p-5 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#E2DAC8] pb-3">
+            <div>
+              <h2 class="font-display text-sm font-bold text-[#1F1B18] tracking-wide">Explorador de Mercado Destino: Serie 2019–2025 y Cartera de Vinos</h2>
+              <p class="text-[11px] text-[#635B52]">Selecciona cualquiera de los 12 principales mercados internacionales o España</p>
+            </div>
+            <select id="select-pais-s4" onchange="renderS4CountryCharts()"
+                    class="bg-[#F3EFE4] text-xs font-bold text-[#1F1B18] px-3 py-2 rounded-[8px] border border-[#8E1B28]/50 focus:outline-none">
+            </select>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div class="lg:col-span-5">
+              <h3 id="s4-pais-hist-title" class="text-xs font-bold text-[#8E1B28] mb-2">Evolución Reino Unido (2019–2025)</h3>
+              <div id="chart-s4-pais-hist" class="w-full h-[250px]"></div>
+            </div>
+            <div class="lg:col-span-7">
+              <h3 id="s4-pais-mix-title" class="text-xs font-bold text-[#2C5E7A] mb-2">Cartera de Vinos Adquiridos en 2025 (Litros)</h3>
+              <div id="chart-s4-pais-mix" class="w-full h-[250px]"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Categorías Especiales VOS / VORS / IE 12 y 15 años -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <div class="lg:col-span-5 editorial-card p-5">
+            <div class="flex items-start justify-between mb-2">
+              <div>
+                <h2 class="font-display text-sm font-bold text-[#1F1B18] tracking-wide">Vinos con Vejez Calificada (163.993 L)</h2>
+                <p class="text-[11px] text-[#635B52]">VOS (20 años), VORS (30 años), I.E. 12 y 15 años</p>
+              </div>
+              <button onclick="exportCSV('11_categorias_especiales')" class="px-2 py-0.5 rounded bg-[#F3EFE4] text-[10px] font-bold text-[#635B52] border border-[#DCD3BF]">CSV ↓</button>
+            </div>
+            <div id="chart-s4-especiales" class="w-full h-[260px]"></div>
+          </div>
+
+          <div class="lg:col-span-7 editorial-card overflow-hidden">
+            <div class="p-4 border-b border-[#E2DAC8] bg-[#FAF7F0]/60">
+              <h2 class="font-display text-sm font-bold text-[#1F1B18] tracking-wide">Desglose Oficial Categorías Especiales (Litros 2025)</h2>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="border-b border-[#E2DAC8] text-[11px] font-bold text-[#635B52] bg-[#EAE3D2]/45">
+                    <th class="py-2.5 px-3">Tipo de Vino</th>
+                    <th class="py-2.5 px-3 text-right">VOS (20a)</th>
+                    <th class="py-2.5 px-3 text-right">VORS (30a)</th>
+                    <th class="py-2.5 px-3 text-right">I.E. 12a</th>
+                    <th class="py-2.5 px-3 text-right">I.E. 15a</th>
+                    <th class="py-2.5 px-3 text-right">Total 2025</th>
+                    <th class="py-2.5 px-3 text-right">Var. 24/25</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-s4-especiales" class="divide-y divide-[#E2DAC8]/70"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECCIÓN 5: PRECIOS Y CONCENTRACIÓN (Pág. 27 · Hojas 14–16)          -->
+      <!-- =================================================================== -->
+      <section id="section-s5" class="hidden space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-[#DCD3BF] pb-3">
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-[#2C5E7A]">Memoria Anual 2025 · Pág. 27</span>
+            <h1 class="font-display text-xl sm:text-2xl font-bold text-[#1F1B18] tracking-wide mt-0.5">Precios Medios de Exportación y Concentración</h1>
+            <p class="text-xs text-[#635B52] mt-0.5">Precio medio 4,55 €/L en 2025 · 95 países destino directo · Desconcentración sostenida en valor</p>
+          </div>
+          <button onclick="exportCSV('15_precios_mercados')" class="px-3.5 py-2 rounded-[8px] bg-[#8E1B28] hover:bg-[#741520] text-white text-xs font-semibold self-start transition-colors">Exportar Precios CSV ↓</button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- Comparativa Precios por Mercado -->
+          <div class="lg:col-span-7 editorial-card p-5">
+            <h2 class="font-display text-sm font-bold text-[#1F1B18] tracking-wide mb-0.5">Precio Medio por Mercado Exterior (2024 vs. 2025 · €/L)</h2>
+            <p class="text-[11px] text-[#635B52] mb-3">Línea discontinua en 4,55 €/L (media Marco) · Lideran Australia (7,70 €/L) y Japón (7,25 €/L)</p>
+            <div id="chart-s5-mercados" class="w-full h-[340px]"></div>
+          </div>
+
+          <!-- Nº Países Destino + Tabla Concentración Valor -->
+          <div class="lg:col-span-5 flex flex-col gap-5">
+            <div class="editorial-card p-5">
+              <div class="flex items-center justify-between mb-1">
+                <h2 class="font-display text-sm font-bold text-[#1F1B18] tracking-wide">Países Destino Directo (2017–2025)</h2>
+                <span class="text-xs font-bold text-[#2C5E7A]">95 países (2025)</span>
+              </div>
+              <p class="text-[11px] text-[#635B52] mb-2">Pico histórico alcanzado en 2024 con 101 mercados</p>
+              <div id="chart-s5-paises" class="w-full h-[155px]"></div>
+            </div>
+
+            <div class="editorial-card overflow-hidden">
+              <div class="p-3.5 border-b border-[#E2DAC8] bg-[#FAF7F0]/60 flex items-center justify-between">
+                <h2 class="font-display text-xs font-bold text-[#1F1B18] tracking-wide">Concentración en Valor (2017 vs. 2025)</h2>
+                <button onclick="exportCSV('16_concentracion')" class="text-[10px] font-bold text-[#635B52] hover:text-[#8E1B28]">CSV ↓</button>
+              </div>
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="border-b border-[#E2DAC8] text-[11px] font-bold text-[#635B52] bg-[#EAE3D2]/45">
+                    <th class="py-2 px-3">Segmento</th>
+                    <th class="py-2 px-3 text-right">2017</th>
+                    <th class="py-2 px-3 text-right">2025</th>
+                    <th class="py-2 px-3 text-right">Variación</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-s5-concentracion" class="divide-y divide-[#E2DAC8]/70"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECCIÓN 6: VINAGRE DE JEREZ Y SHERRY CASK (Págs. 28, 31–32)         -->
+      <!-- =================================================================== -->
+      <section id="section-s6" class="hidden space-y-6">
+        
+        <!-- BLOQUE VINAGRE DE JEREZ -->
+        <div class="space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-[#DCD3BF] pb-3">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-[#B85D3B]">Memoria Anual 2025 · Pág. 28</span>
+              <h1 class="font-display text-xl sm:text-2xl font-bold text-[#1F1B18] tracking-wide mt-0.5">DOP Vinagre de Jerez · 4.868.345 Litros (+2,5%)</h1>
+              <p class="text-xs text-[#635B52] mt-0.5">Granel: 3.218.312 L (66,1%) · Embotellado: 1.650.033 L (33,9%) · Exportación: 2.684.455 L (55,1%) · España: 2.183.889 L (44,9%)</p>
+            </div>
+            <button onclick="exportCSV('18_vinagre_paises')" class="px-3.5 py-2 rounded-[8px] bg-[#8E1B28] hover:bg-[#741520] text-white text-xs font-semibold self-start transition-colors">Exportar Vinagre CSV ↓</button>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div class="lg:col-span-5 editorial-card p-5">
+              <h2 class="font-display text-sm font-bold text-[#1F1B18] tracking-wide mb-0.5">Evolución Vinagre de Jerez (2021–2025)</h2>
+              <p class="text-[11px] text-[#635B52] mb-3">Formato Granel vs. Embotellado (Litros)</p>
+              <div id="chart-s6-vinagre-evol" class="w-full h-[250px]"></div>
+            </div>
+
+            <div class="lg:col-span-7 editorial-card p-5">
+              <h2 class="font-display text-sm font-bold text-[#1F1B18] tracking-wide mb-0.5">Mercados y Categorías de Vinagre de Jerez (2025)</h2>
+              <p class="text-[11px] text-[#635B52] mb-3">Vinagre de Jerez, Reserva, Gran Reserva y Semi-dulce por país destino</p>
+              <div id="chart-s6-vinagre-paises" class="w-full h-[250px]"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- BLOQUE SHERRY CASK -->
+        <div class="space-y-4 pt-3">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-[#DCD3BF] pb-3">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-[#B6862C]">Memoria Anual 2025 · Págs. 31–32</span>
+              <h2 class="font-display text-xl font-bold text-[#1F1B18] tracking-wide mt-0.5">Certificación Sherry Cask · 231.003 Vasijas Controladas</h2>
+              <p class="text-xs text-[#635B52] mt-0.5">117.103 tarjetas expedidas · 228 empresas autorizadas en 32 países · Capacidades de 130 L a 700 L · Destilado líder: Whisky (82,6%)</p>
+            </div>
+            <button onclick="exportCSV('20_sherrycask_vasijas')" class="px-3.5 py-2 rounded-[8px] bg-[#A67322] hover:bg-[#8E611B] text-white text-xs font-semibold self-start transition-colors">Exportar Vasijas CSV ↓</button>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div class="lg:col-span-7 editorial-card p-5">
+              <h3 class="font-display text-sm font-bold text-[#1F1B18] tracking-wide mb-0.5">Matriz de 231.003 Vasijas por Vino de Envinado y Capacidad</h3>
+              <p class="text-[11px] text-[#635B52] mb-3">Oloroso DOP (91.462), Vino encabezado apto (64.193) y Calificado (54.785) · Capacidades 130 L a 700 L</p>
+              <div id="chart-s6-sc-vasijas" class="w-full h-[290px]"></div>
+            </div>
+
+            <div class="lg:col-span-5 editorial-card p-5">
+              <h3 class="font-display text-sm font-bold text-[#1F1B18] tracking-wide mb-0.5">228 Usuarios Autorizados: País y Destilado</h3>
+              <p class="text-[11px] text-[#635B52] mb-3">Whisky (82,6%), Ron (4,7%), Tequila (4,7%) · Reino Unido (39,0%)</p>
+              <div id="chart-s6-sc-usuarios" class="w-full h-[290px]"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- PIE DE PÁGINA INSTITUCIONAL -->
+    <footer class="px-4 sm:px-6 py-5 border-t border-[#DCD3BF] bg-[#FAF7F0]/70 text-[11px] text-[#635B52] flex flex-col sm:flex-row items-center justify-between gap-2">
+      <span><strong class="font-display text-[#1F1B18] tracking-wide">TIERRA ALBARIZA</strong> · Observatorio Estadístico · Consejo Regulador de las DD.OO. <em>Jerez-Xérès-Sherry</em>, <em>Manzanilla-Sanlúcar de Barrameda</em> y <em>Vinagre de Jerez</em> (Memoria 2025).</span>
+      <a href="https://tierraalbariza.es/mapa" target="_blank" rel="noopener noreferrer" class="text-[#8E1B28] hover:underline font-semibold shrink-0">
+        Ver cartografía interactiva de pagos (tierraalbariza.es/mapa) ↗
+      </a>
+    </footer>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- JAVASCRIPT: DATASET OFICIAL 22 HOJAS + ECHARTS 5 + ORDENACIÓN/FILTROS   -->
+  <!-- ======================================================================= -->
+  <script>
+    // =========================================================================
+    // 1. DATASET MAESTRO OFICIAL (MEMORIA ANUAL 2025 CONSEJO REGULADOR)
+    // =========================================================================
+    const DATA = {
+      // Hoja 01: Vinedo_Municipios (A 1 de agosto de 2025)
+      vinedoMunicipios: [
+        { municipio: 'Jerez de la Frontera', superior: 4726.01, zona: 3.99, total: 4730.00, cuota: 68.88, vinas: 422, media: 11.21 },
+        { municipio: 'Sanlúcar de Barrameda', superior: 725.35, zona: 28.93, total: 754.28, cuota: 10.98, vinas: 474, media: 1.59 },
+        { municipio: 'Trebujena', superior: 509.82, zona: 54.13, total: 563.96, cuota: 8.21, vinas: 715, media: 0.79 },
+        { municipio: 'El Puerto de Santa María', superior: 272.15, zona: 1.13, total: 273.29, cuota: 3.98, vinas: 56, media: 4.88 },
+        { municipio: 'Lebrija', superior: 0.00, zona: 146.39, total: 146.39, cuota: 2.13, vinas: 116, media: 1.26 },
+        { municipio: 'Chiclana de la Frontera', superior: 1.85, zona: 119.36, total: 121.21, cuota: 1.77, vinas: 112, media: 1.08 },
+        { municipio: 'Rota', superior: 83.44, zona: 21.35, total: 104.79, cuota: 1.53, vinas: 40, media: 2.62 },
+        { municipio: 'Puerto Real', superior: 0.00, zona: 81.95, total: 81.95, cuota: 1.19, vinas: 33, media: 2.48 },
+        { municipio: 'Chipiona', superior: 43.64, zona: 33.61, total: 77.25, cuota: 1.12, vinas: 45, media: 1.72 },
+        { municipio: 'San José del Valle', superior: 13.61, zona: 0.00, total: 13.61, cuota: 0.20, vinas: 2, media: 6.81 }
+      ],
+
+      // Hoja 02: Vinedo_Operadores
+      vinedoOperadores: [
+        { operador: 'Cooperativas', pct: 46.75, ha: 3210.20 },
+        { operador: 'Bodegas', pct: 30.82, ha: 2116.33 },
+        { operador: 'Viticultores independientes', pct: 22.42, ha: 1539.52 }
+      ],
+
+      // Hoja 03: Vinedo_Evolucion (2016-2025)
+      vinedoEvolucion: [
+        { anio: '2016', ha: 6989 },
+        { anio: '2017', ha: 7065 },
+        { anio: '2018', ha: 7185 },
+        { anio: '2019', ha: 7208 },
+        { anio: '2020', ha: 7142 },
+        { anio: '2021', ha: 7083 },
+        { anio: '2022', ha: 7027 },
+        { anio: '2023', ha: 6877 },
+        { anio: '2024', ha: 6881 },
+        { anio: '2025', ha: 6868 }
+      ],
+
+      // Hoja 04: Vendimia_Lagares
+      vendimiaLagares: [
+        { localidad: 'Jerez de la Frontera', lagares: 19, kg2025: 22443440, kg2024: 39954033, varPct: -43.83, baume: 12.52 },
+        { localidad: 'Trebujena', lagares: 2, kg2025: 4350340, kg2024: 7851520, varPct: -44.59, baume: 12.64 },
+        { localidad: 'Sanlúcar de Barrameda', lagares: 4, kg2025: 4218780, kg2024: 9056125, varPct: -53.42, baume: 11.84 },
+        { localidad: 'Chipiona', lagares: 3, kg2025: 2712610, kg2024: 4221780, varPct: -35.75, baume: 12.05 },
+        { localidad: 'Chiclana de la Frontera', lagares: 3, kg2025: 486040, kg2024: 986280, varPct: -50.72, baume: 12.09 },
+        { localidad: 'El Puerto de Santa María', lagares: 2, kg2025: 153832, kg2024: 252740, varPct: -39.13, baume: 11.63 },
+        { localidad: 'Rota', lagares: 1, kg2025: 107818, kg2024: 158739, varPct: -32.08, baume: 13.28 },
+        { localidad: 'Lebrija', lagares: 1, kg2025: 37270, kg2024: 89833, varPct: -58.51, baume: 11.79 }
+      ],
+
+      // Hoja 05: Vendimia_Municipios
+      vendimiaMunicipios: [
+        { municipio: 'Jerez de la Frontera', sup24: 4431.85, kg24: 43166705, rend24: 9740.11, sup25: 4113.45, kg25: 23094000, rend25: 5614.26, varKg: -46.50, varRend: -42.36 },
+        { municipio: 'Sanlúcar de Barrameda', sup24: 708.07, kg24: 7050498, rend24: 9957.35, sup25: 683.01, kg25: 4273002, rend25: 6256.17, varKg: -39.39, varRend: -37.17 },
+        { municipio: 'Trebujena', sup24: 563.49, kg24: 5225169, rend24: 9272.87, sup25: 520.37, kg25: 3201385, rend25: 6152.10, varKg: -38.73, varRend: -33.65 },
+        { municipio: 'El Puerto de Santa María', sup24: 245.37, kg24: 2392128, rend24: 9749.06, sup25: 230.33, kg25: 1316953, rend25: 5717.60, varKg: -44.95, varRend: -41.35 },
+        { municipio: 'Rota', sup24: 106.58, kg24: 1214540, rend24: 11395.57, sup25: 98.54, kg25: 854470, rend25: 8671.16, varKg: -29.65, varRend: -23.91 },
+        { municipio: 'Lebrija', sup24: 139.70, kg24: 1320530, rend24: 9452.61, sup25: 122.95, kg25: 726930, rend25: 5912.26, varKg: -44.95, varRend: -37.45 },
+        { municipio: 'Chipiona', sup24: 79.71, kg24: 710220, rend24: 8910.05, sup25: 69.29, kg25: 511730, rend25: 7385.16, varKg: -27.95, varRend: -17.11 },
+        { municipio: 'Chiclana de la Frontera', sup24: 111.08, kg24: 743080, rend24: 6689.59, sup25: 68.30, kg25: 301920, rend25: 4420.81, varKg: -59.37, varRend: -33.92 },
+        { municipio: 'Puerto Real', sup24: 79.70, kg24: 697420, rend24: 8750.56, sup25: 77.80, kg25: 209800, rend25: 2696.76, varKg: -69.92, varRend: -69.18 },
+        { municipio: 'San José del Valle', sup24: 6.50, kg24: 50760, rend24: 7809.23, sup25: 6.50, kg25: 19940, rend25: 3066.98, varKg: -60.72, varRend: -60.73 }
+      ],
+
+      // Hoja 06: Vendimia_Mostos_Botas
+      vendimiaMostos: [
+        { tipo: 'Lagares de Cooperativas', palomino: 25409, moscatel: 454, px: 121, calificado: 25984, noCalificado: 2165, total: 28149 },
+        { tipo: 'Otros lagares', palomino: 21265, moscatel: 236, px: 209, calificado: 21710, noCalificado: 2342, total: 24052 }
+      ],
+
+      // Hoja 07: Crianza_Evolucion
+      crianzaEvolucion: [
+        { campana: '2021/22', stocks: 340808, cosecha: 79658, ventas: 63597, ratio: 5.36 },
+        { campana: '2022/23', stocks: 359337, cosecha: 59963, ventas: 54637, ratio: 6.58 },
+        { campana: '2023/24', stocks: 350277, cosecha: 68400, ventas: 51582, ratio: 6.79 },
+        { campana: '2024/25', stocks: 349579, cosecha: 84419, ventas: 48280, ratio: 7.24 },
+        { campana: '2025/26', stocks: 363234, cosecha: 47694, ventas: 47740, ratio: 7.61 }
+      ],
+
+      // Hoja 08: Crianza_Bodegas_Mun
+      crianzaBodegas: [
+        { municipio: 'Jerez de la Frontera', bodExp: 31, totExp: 210548, bodAlm: 16, totAlm: 72073, totBod: 47, totBio: 62211, totOtros: 220410, total: 282621, cuota: 77.81 },
+        { municipio: 'Sanlúcar de Barrameda', bodExp: 23, totExp: 64352, bodAlm: 2, totAlm: 1469, totBod: 25, totBio: 44399, totOtros: 21422, total: 65821, cuota: 18.12 },
+        { municipio: 'El Puerto de Santa María', bodExp: 5, totExp: 4588, bodAlm: 2, totAlm: 1451, totBod: 7, totBio: 1820, totOtros: 4218, total: 6038, cuota: 1.66 },
+        { municipio: 'Chiclana de la Frontera', bodExp: 4, totExp: 5070, bodAlm: 0, totAlm: 0, totBod: 4, totBio: 3015, totOtros: 2055, total: 5070, cuota: 1.40 },
+        { municipio: 'Resto municipios', bodExp: 7, totExp: 3683, bodAlm: 0, totAlm: 0, totBod: 7, totBio: 1794, totOtros: 1889, total: 3683, cuota: 1.01 }
+      ],
+
+      // Hoja 09: Ventas_Evolucion
+      ventasEvolucion: [
+        { anio: '2019', total: 30609506, exportacion: 19073842, espana: 11535664 },
+        { anio: '2020', total: 28124639, exportacion: 18821920, espana: 9302719 },
+        { anio: '2021', total: 31798419, exportacion: 20875542, espana: 10922877 },
+        { anio: '2022', total: 27318748, exportacion: 15039219, espana: 12279529 },
+        { anio: '2023', total: 25791035, exportacion: 14304836, espana: 11486199 },
+        { anio: '2024', total: 24140251, exportacion: 13045547, espana: 11094704 },
+        { anio: '2025', total: 23870149, exportacion: 12903927, espana: 10966222 }
+      ],
+
+      // Hoja 10: Ventas_Tipos_Vino (2025) + perfil sparkline mercados [ES, UK, NL, DE, US, FR]
+      ventasTiposVino: [
+        { tipo: 'Manzanilla', grupo: 'Secos', espana: 5283345, exportacion: 335745, total: 5619091, cuota: 23.54, spark: [98, 22, 12, 8, 15, 11] },
+        { tipo: 'Cream', grupo: 'Generosos de Licor', espana: 1310525, exportacion: 4197631, total: 5508156, cuota: 23.08, spark: [48, 98, 25, 10, 18, 8] },
+        { tipo: 'Fino', grupo: 'Secos', espana: 2388435, exportacion: 2567032, total: 4955467, cuota: 20.76, spark: [92, 42, 48, 22, 15, 18] },
+        { tipo: 'Medium', grupo: 'Generosos de Licor', espana: 173332, exportacion: 3330704, total: 3504036, cuota: 14.68, spark: [20, 68, 96, 80, 28, 42] },
+        { tipo: 'Pale Cream', grupo: 'Generosos de Licor', espana: 62511, exportacion: 1610968, total: 1673479, cuota: 7.01, spark: [12, 98, 8, 6, 6, 6] },
+        { tipo: 'Pedro Ximénez', grupo: 'Dulces Naturales', espana: 750038, exportacion: 370317, total: 1120356, cuota: 4.69, spark: [94, 32, 18, 14, 14, 14] },
+        { tipo: 'Oloroso', grupo: 'Secos', espana: 638634, exportacion: 147735, total: 786368, cuota: 3.29, spark: [96, 24, 10, 12, 16, 15] },
+        { tipo: 'Amontillado', grupo: 'Secos', espana: 181138, exportacion: 223983, total: 405121, cuota: 1.70, spark: [85, 54, 10, 12, 26, 34] },
+        { tipo: 'Palo Cortado', grupo: 'Secos', espana: 86681, exportacion: 50549, total: 137230, cuota: 0.57, spark: [90, 44, 8, 12, 15, 22] },
+        { tipo: 'Moscatel', grupo: 'Dulces Naturales', espana: 88869, exportacion: 20936, total: 109805, cuota: 0.46, spark: [96, 14, 8, 12, 18, 10] },
+        { tipo: 'Pale Dry', grupo: 'Generosos de Licor', espana: 0, exportacion: 48120, total: 48120, cuota: 0.20, spark: [4, 92, 6, 6, 45, 6] },
+        { tipo: 'Dulce', grupo: 'Secos', espana: 2715, exportacion: 206, total: 2920, cuota: 0.01, spark: [98, 12, 6, 6, 6, 6] }
+      ],
+
+      // Hoja 11: Categorias_Especiales
+      categoriasEspeciales: [
+        { tipo: 'Amontillado', vos: 199, vors: 7320, ie12: 30150, ie15: 14833, total: 52502, varPct: -5.63 },
+        { tipo: 'Palo Cortado', vos: 3710, vors: 3973, ie12: 26957, ie15: 9812, total: 44452, varPct: 3.82 },
+        { tipo: 'Pedro Ximénez', vos: 3633, vors: 7120, ie12: 697, ie15: 18851, total: 30301, varPct: -2.97 },
+        { tipo: 'Oloroso', vos: 1303, vors: 3434, ie12: 1039, ie15: 18447, total: 24223, varPct: -17.29 },
+        { tipo: 'Cream', vos: 1438, vors: 3856, ie12: 2242, ie15: 0, total: 7536, varPct: -54.48 },
+        { tipo: 'Medium', vos: 845, vors: 3437, ie12: 0, ie15: 565, total: 4847, varPct: -51.16 },
+        { tipo: 'Moscatel', vos: 0, vors: 132, ie12: 0, ie15: 0, total: 132, varPct: -56.44 }
+      ],
+
+      // Hojas 12 y 13: Ventas_Paises_Hist & Matriz 2025 por Tipo de Vino
+      paisesDetalle: [
+        {
+          pais: 'España', hist: [11535664, 9302719, 10922877, 12279529, 11486199, 11094704, 10966222],
+          mix: { 'Manzanilla': 5283345, 'Fino': 2388435, 'Cream': 1310525, 'Pedro Ximénez': 750038, 'Oloroso': 638634, 'Amontillado': 181138, 'Medium': 173332, 'Moscatel': 88869, 'Palo Cortado': 86681, 'Pale Cream': 62511, 'Dulce': 2715 }
+        },
+        {
+          pais: 'Reino Unido', hist: [8179783, 9567427, 9856257, 5749065, 6927435, 5677631, 6095681],
+          mix: { 'Cream': 2865665, 'Pale Cream': 1476900, 'Medium': 662834, 'Fino': 662074, 'Manzanilla': 124841, 'Pedro Ximénez': 101881, 'Amontillado': 94885, 'Oloroso': 41720, 'Pale Dry': 33000, 'Palo Cortado': 29898, 'Moscatel': 1985 }
+        },
+        {
+          pais: 'Países Bajos', hist: [4669323, 3479938, 3638274, 3249666, 2517407, 2496753, 2264488],
+          mix: { 'Medium': 953267, 'Fino': 773184, 'Cream': 463177, 'Pedro Ximénez': 42736, 'Manzanilla': 26907, 'Oloroso': 2467, 'Amontillado': 2002, 'Palo Cortado': 425, 'Moscatel': 324 }
+        },
+        {
+          pais: 'Alemania', hist: [1709284, 1530413, 1997210, 1610595, 1358284, 1020872, 1065506],
+          mix: { 'Medium': 768856, 'Fino': 217062, 'Cream': 29151, 'Pedro Ximénez': 25948, 'Manzanilla': 12672, 'Oloroso': 6138, 'Amontillado': 2821, 'Moscatel': 1526, 'Palo Cortado': 1287 }
+        },
+        {
+          pais: 'Bélgica', hist: [705658, 796405, 1208850, 820001, 779765, 876166, 700304],
+          mix: { 'Fino': 275220, 'Cream': 243543, 'Pale Cream': 119813, 'Medium': 36684, 'Manzanilla': 18300, 'Pedro Ximénez': 2652, 'Amontillado': 1994, 'Oloroso': 1379, 'Palo Cortado': 522 }
+        },
+        {
+          pais: 'Estados Unidos', hist: [1064923, 1097496, 1202870, 1003547, 598981, 753848, 634712],
+          mix: { 'Cream': 234867, 'Medium': 201369, 'Fino': 83236, 'Manzanilla': 35651, 'Amontillado': 32224, 'Pedro Ximénez': 24291, 'Oloroso': 15892, 'Moscatel': 4343, 'Palo Cortado': 2840 }
+        },
+        {
+          pais: 'Francia', hist: [862625, 700319, 982945, 700566, 638745, 703402, 617617],
+          mix: { 'Medium': 358809, 'Fino': 128888, 'Amontillado': 49652, 'Pedro Ximénez': 23976, 'Manzanilla': 18827, 'Cream': 15357, 'Oloroso': 13714, 'Palo Cortado': 7325, 'Moscatel': 887 }
+        },
+        {
+          pais: 'Canadá', hist: [255426, 302799, 379367, 283709, 209332, 229447, 236631],
+          mix: { 'Cream': 131078, 'Medium': 50331, 'Fino': 22325, 'Pale Dry': 15120, 'Amontillado': 7095, 'Manzanilla': 5067, 'Pale Cream': 3375, 'Pedro Ximénez': 963, 'Oloroso': 938, 'Palo Cortado': 327 }
+        },
+        {
+          pais: 'Irlanda', hist: [62989, 70364, 105185, 55073, 66096, 125056, 131104],
+          mix: { 'Cream': 79183, 'Medium': 36777, 'Pale Cream': 5693, 'Fino': 5282, 'Pedro Ximénez': 2402, 'Manzanilla': 794, 'Amontillado': 413, 'Oloroso': 413 }
+        },
+        {
+          pais: 'Japón', hist: [158572, 130204, 71664, 143022, 107633, 122471, 130207],
+          mix: { 'Fino': 48479, 'Manzanilla': 32285, 'Pedro Ximénez': 10674, 'Oloroso': 9768, 'Medium': 9144, 'Amontillado': 8180, 'Cream': 6131, 'Moscatel': 3697, 'Pale Cream': 1004, 'Palo Cortado': 847 }
+        },
+        {
+          pais: 'Suecia', hist: [163270, 141633, 180687, 133738, 118936, 108344, 115384],
+          mix: { 'Medium': 83598, 'Manzanilla': 10713, 'Fino': 10400, 'Cream': 4257, 'Oloroso': 2858, 'Pedro Ximénez': 2249, 'Amontillado': 639, 'Moscatel': 482 }
+        },
+        {
+          pais: 'Australia', hist: [105632, 120654, 131986, 134058, 84730, 74854, 97689],
+          mix: { 'Pedro Ximénez': 56849, 'Fino': 18756, 'Medium': 5988, 'Moscatel': 5400, 'Manzanilla': 4688, 'Oloroso': 3867, 'Cream': 1004, 'Amontillado': 901, 'Palo Cortado': 238 }
+        }
+      ],
+
+      // Hoja 14: Precios_Export_Hist (2017-2025)
+      preciosExportHist: [
+        { anio: '2017', precio: 3.16 },
+        { anio: '2018', precio: 3.21 },
+        { anio: '2019', precio: 3.17 },
+        { anio: '2020', precio: 3.22 },
+        { anio: '2021', precio: 3.40 },
+        { anio: '2022', precio: 3.53 },
+        { anio: '2023', precio: 3.96 },
+        { anio: '2024', precio: 4.57 },
+        { anio: '2025', precio: 4.55 }
+      ],
+
+      // Hoja 15: Precios_Mercados (2025 vs 2024)
+      preciosMercados: [
+        { mercado: 'Australia', p2024: 7.46, p2025: 7.70, varPct: 3.2 },
+        { mercado: 'Japón', p2024: 7.35, p2025: 7.25, varPct: -1.3 },
+        { mercado: 'Estados Unidos', p2024: 6.72, p2025: 6.30, varPct: -6.2 },
+        { mercado: 'Irlanda', p2024: 5.48, p2025: 6.20, varPct: 13.1 },
+        { mercado: 'Canadá', p2024: 6.35, p2025: 6.10, varPct: -3.9 },
+        { mercado: 'Suecia', p2024: 4.91, p2025: 5.20, varPct: 6.0 },
+        { mercado: 'México', p2024: 5.57, p2025: 5.10, varPct: -8.4 },
+        { mercado: 'Suiza', p2024: 4.88, p2025: 5.05, varPct: 3.4 },
+        { mercado: 'Francia', p2024: 4.41, p2025: 4.70, varPct: 6.6 },
+        { mercado: 'Reino Unido', p2024: 4.55, p2025: 4.45, varPct: -2.3 },
+        { mercado: 'Bélgica', p2024: 3.70, p2025: 3.65, varPct: -1.4 },
+        { mercado: 'Alemania', p2024: 3.55, p2025: 3.55, varPct: -0.1 },
+        { mercado: 'Países Bajos', p2024: 3.15, p2025: 3.30, varPct: 4.9 }
+      ],
+
+      // Hoja 16: Paises_y_Concentracion
+      paisesDestinoHist: [
+        { anio: '2017', paises: 90 },
+        { anio: '2018', paises: 88 },
+        { anio: '2019', paises: 88 },
+        { anio: '2020', paises: 80 },
+        { anio: '2021', paises: 93 },
+        { anio: '2022', paises: 97 },
+        { anio: '2023', paises: 90 },
+        { anio: '2024', paises: 101 },
+        { anio: '2025', paises: 95 }
+      ],
+      concentracionValor: [
+        { segmento: 'Top 2 mercados', c2017: 62.4, c2025: 59.6 },
+        { segmento: 'Top 3 mercados', c2017: 72.2, c2025: 69.1 },
+        { segmento: 'Top 5 mercados', c2017: 84.3, c2025: 79.5 },
+        { segmento: 'Top 10 mercados', c2017: 91.9, c2025: 88.7 },
+        { segmento: 'Top 12 mercados', c2017: 93.4, c2025: 90.6 }
+      ],
+
+      // Hoja 17: Vinagre_Evolucion
+      vinagreEvolucion: [
+        { anio: '2021', total: 5157294, granel: 3530000, embotellado: 1627294, exportacion: 2635000, espana: 2522294 },
+        { anio: '2022', total: 5291399, granel: 3660000, embotellado: 1631399, exportacion: 2630000, espana: 2661399 },
+        { anio: '2023', total: 4916980, granel: 3440000, embotellado: 1476980, exportacion: 2320000, espana: 2596980 },
+        { anio: '2024', total: 4749614, granel: 3179836, embotellado: 1565036, exportacion: 2457842, espana: 2291594 },
+        { anio: '2025', total: 4868345, granel: 3218312, embotellado: 1650033, exportacion: 2684455, espana: 2183889 }
+      ],
+
+      // Hoja 18: Vinagre_Paises_Cat
+      vinagrePaises: [
+        { pais: 'España', vjerez: 1232517, reserva: 881044, granReserva: 41888, semidulce: 28440, granel: 1223480, embotellado: 960409, total: 2183889 },
+        { pais: 'Francia', vjerez: 1090902, reserva: 713004, granReserva: 0, semidulce: 6730, granel: 1777879, embotellado: 32757, total: 1810636 },
+        { pais: 'Estados Unidos', vjerez: 410528, reserva: 33358, granReserva: 448, semidulce: 19145, granel: 0, embotellado: 463478, total: 463478 },
+        { pais: 'Reino Unido', vjerez: 95819, reserva: 11493, granReserva: 0, semidulce: 4951, granel: 65555, embotellado: 46708, total: 112263 },
+        { pais: 'Italia', vjerez: 83020, reserva: 27062, granReserva: 0, semidulce: 404, granel: 109708, embotellado: 778, total: 110486 },
+        { pais: 'Alemania', vjerez: 42675, reserva: 305, granReserva: 0, semidulce: 18, granel: 18000, embotellado: 24998, total: 42998 },
+        { pais: 'Suecia', vjerez: 20508, reserva: 1488, granReserva: 0, semidulce: 11187, granel: 0, embotellado: 33183, total: 33183 },
+        { pais: 'Resto países', vjerez: 53122, reserva: 48485, granReserva: 382, semidulce: 9422, granel: 23690, embotellado: 87722, total: 111412 }
+      ],
+
+      // Hoja 19: SherryCask_Evolucion
+      sherryCaskEvol: [
+        { anio: '2015', botas: 18994, tarjetas: 0 },
+        { anio: '2016', botas: 37759, tarjetas: 22345 },
+        { anio: '2017', botas: 76058, tarjetas: 29001 },
+        { anio: '2018', botas: 101831, tarjetas: 44337 },
+        { anio: '2019', botas: 126900, tarjetas: 59522 },
+        { anio: '2020', botas: 151614, tarjetas: 58240 },
+        { anio: '2021', botas: 161753, tarjetas: 84107 },
+        { anio: '2022', botas: 183084, tarjetas: 88645 },
+        { anio: '2023', botas: 196759, tarjetas: 107701 },
+        { anio: '2024', botas: 208412, tarjetas: 113766 },
+        { anio: '2025', botas: 231003, tarjetas: 117103 }
+      ],
+
+      // Hoja 20: SherryCask_Vasijas (Total 231.003 vasijas por vino y capacidades)
+      sherryCaskVasijas: [
+        { vino: 'Oloroso (DOP)', vasijas: 91462, b500: 47051, b250: 43210, otrasCap: 1201 },
+        { vino: 'Vino Encabezado apto', vasijas: 64193, b500: 37260, b250: 24144, otrasCap: 2789 },
+        { vino: 'Vino Encabezado Calificado', vasijas: 54785, b500: 31487, b250: 19903, otrasCap: 3395 },
+        { vino: 'Amontillado (DOP)', vasijas: 4582, b500: 2032, b250: 1053, otrasCap: 1497 },
+        { vino: 'Pedro Ximénez (DOP)', vasijas: 4377, b500: 2440, b250: 1814, otrasCap: 123 },
+        { vino: 'Vino Encabezado PX Calif.', vasijas: 4331, b500: 402, b250: 555, otrasCap: 3374 },
+        { vino: 'Fino y Manzanilla (DOP)', vasijas: 3300, b500: 1432, b250: 468, otrasCap: 1400 },
+        { vino: 'Palo Cortado (DOP)', vasijas: 2095, b500: 1823, b250: 243, otrasCap: 29 },
+        { vino: 'Moscatel, Cream y Otros', vasijas: 1878, b500: 1582, b250: 187, otrasCap: 109 }
+      ],
+
+      // Hoja 21: SherryCask_Usuarios
+      sherryCaskPaises: [
+        { pais: 'Reino Unido', pct: 39.0 },
+        { pais: 'Japón', pct: 7.3 },
+        { pais: 'China', pct: 5.7 },
+        { pais: 'Francia', pct: 5.3 },
+        { pais: 'Irlanda', pct: 5.3 },
+        { pais: 'España', pct: 4.9 },
+        { pais: 'Méjico', pct: 3.7 },
+        { pais: 'Resto (25 países)', pct: 28.8 }
+      ],
+      sherryCaskProductos: [
+        { producto: 'Whisky', pct: 82.6 },
+        { producto: 'Ron', pct: 4.7 },
+        { producto: 'Tequila', pct: 4.7 },
+        { producto: 'Resto destilados', pct: 8.1 }
+      ]
+    };
+
+    // =========================================================================
+    // 2. ESTADO DE LA APLICACIÓN E INICIALIZACIÓN
+    // =========================================================================
+    let state = {
+      role: 'consejo', // 'consejo' | 'publico'
+      municipio: 'ALL',
+      activeSection: 's1',
+      tiposPage: 1,
+      tiposPerPage: 6,
+      tiposSortCol: 'total',
+      tiposSortDir: 'desc',
+      tiposSearch: '',
+      tiposGrupo: 'ALL'
+    };
+
+    let charts = {};
+
+    window.addEventListener('DOMContentLoaded', () => {
+      populateS4CountrySelect();
+      initAllCharts();
+      applyMunicipioFilter();
+      renderTiposTable();
+      renderS2Table();
+      renderS3Table();
+      renderS4Table();
+      renderS5Table();
+    });
+
+    window.addEventListener('resize', () => {
+      Object.values(charts).forEach(ch => ch && ch.resize());
+    });
+
+    function toggleMobileSidebar() {
+      const sb = document.getElementById('sidebar');
+      const bd = document.getElementById('sidebar-backdrop');
+      sb.classList.toggle('-translate-x-full');
+      bd.classList.toggle('hidden');
+    }
+
+    function switchSection(secId) {
+      state.activeSection = secId;
+      ['s1', 's2', 's3', 's4', 's5', 's6'].forEach(id => {
+        const panel = document.getElementById(`section-${id}`);
+        const nav = document.getElementById(`nav-${id}`);
+        if (id === secId) {
+          panel.classList.remove('hidden');
+          nav.classList.add('active', 'font-bold', 'text-[#8E1B28]');
+          nav.classList.remove('font-medium', 'text-[#635B52]');
+        } else {
+          panel.classList.add('hidden');
+          nav.classList.remove('active', 'font-bold', 'text-[#8E1B28]');
+          nav.classList.add('font-medium', 'text-[#635B52]');
+        }
+      });
+
+      const sb = document.getElementById('sidebar');
+      if (!sb.classList.contains('-translate-x-full') && window.innerWidth < 1024) {
+        toggleMobileSidebar();
+      }
+
+      setTimeout(() => {
+        Object.values(charts).forEach(ch => ch && ch.resize());
+      }, 30);
+    }
+
+    // =========================================================================
+    // 3. FILTRO TRANSVERSAL POR MUNICIPIO Y SECRETO ESTADÍSTICO (<3 VIÑAS)
+    // =========================================================================
+    function setRole(role) {
+      state.role = role;
+      const btnP = document.getElementById('btn-role-publico');
+      const btnC = document.getElementById('btn-role-consejo');
+
+      if (role === 'consejo') {
+        btnC.className = 'px-2.5 py-1 rounded-[7px] text-[11px] font-semibold transition-all bg-[#8E1B28] text-white shadow-xs';
+        btnP.className = 'px-2.5 py-1 rounded-[7px] text-[11px] font-semibold transition-all text-[#635B52] hover:text-[#1F1B18]';
+        showToast('Vista Consejo (Detalle): acceso completo a todos los municipios');
+      } else {
+        btnP.className = 'px-2.5 py-1 rounded-[7px] text-[11px] font-semibold transition-all bg-[#8E1B28] text-white shadow-xs';
+        btnC.className = 'px-2.5 py-1 rounded-[7px] text-[11px] font-semibold transition-all text-[#635B52] hover:text-[#1F1B18]';
+        showToast('Vista Pública: secreto estadístico aplicado (<3 viñas)');
+      }
+      applyMunicipioFilter();
+    }
+
+    function applyMunicipioFilter() {
+      state.municipio = document.getElementById('filter-municipio').value;
+      const btnReset = document.getElementById('btn-reset-mun');
+      if (state.municipio === 'ALL') {
+        btnReset.classList.add('hidden');
+      } else {
+        btnReset.classList.remove('hidden');
+      }
+
+      const munObj = DATA.vinedoMunicipios.find(m => m.municipio === state.municipio);
+      const isSecret = (state.role === 'publico' && munObj && munObj.vinas < 3);
+
+      const banner = document.getElementById('privacy-banner');
+      if (isSecret) {
+        document.getElementById('privacy-mun-name').textContent = munObj.municipio;
+        banner.classList.remove('hidden');
+      } else {
+        banner.classList.add('hidden');
+      }
+
+      updateKPIs(munObj, isSecret);
+      renderS1Donut(munObj, isSecret);
+      renderS1StackedChart();
+      renderS2Charts();
+      renderS2Table();
+    }
+
+    function resetMunicipioFilter() {
+      document.getElementById('filter-municipio').value = 'ALL';
+      applyMunicipioFilter();
+    }
+
+    function updateKPIs(munObj, isSecret) {
+      if (!munObj) {
+        document.getElementById('kpi1-val').textContent = '6.866,74 ha';
+        document.getElementById('kpi1-sub').textContent = '2.015 viñas · 92,85% Jerez Superior';
+        document.getElementById('kpi2-val').textContent = '34,51M kg';
+        document.getElementById('kpi2-sub').textContent = '34.510.130 kg · 12,41 °Bé · 35 lagares';
+        document.getElementById('kpi3-val').textContent = '23,87M L';
+        document.getElementById('kpi3-sub').textContent = '23.870.149 L · Precio export. 4,55 €/L';
+        return;
+      }
+
+      if (isSecret) {
+        document.getElementById('kpi1-val').textContent = 'Dato Protegido';
+        document.getElementById('kpi1-sub').textContent = 'Secreto estadístico (< 3 viñas inscritas)';
+        document.getElementById('kpi2-val').textContent = 'Dato Protegido';
+        document.getElementById('kpi2-sub').textContent = 'Confidencialidad de titularidad';
+        document.getElementById('kpi3-val').textContent = '23,87M L';
+        document.getElementById('kpi3-sub').textContent = 'Total Marco · Comercialización global';
+        return;
+      }
+
+      document.getElementById('kpi1-val').textContent = `${munObj.total.toLocaleString('es-ES', { minimumFractionDigits: 2 })} ha`;
+      document.getElementById('kpi1-sub').textContent = `${munObj.municipio} · ${munObj.vinas} viñas (${munObj.cuota.toFixed(2).replace('.', ',')}% Marco)`;
+
+      const vendMun = DATA.vendimiaMunicipios.find(v => v.municipio === munObj.municipio);
+      if (vendMun) {
+        document.getElementById('kpi2-val').textContent = `${vendMun.kg25.toLocaleString('es-ES')} kg`;
+        document.getElementById('kpi2-sub').textContent = `Vendimia 2025 (${vendMun.varKg.toFixed(2).replace('.', ',')}% vs 2024 · ${vendMun.rend25.toLocaleString('es-ES')} kg/ha)`;
+      }
+
+      const bodMun = DATA.crianzaBodegas.find(b => b.municipio === munObj.municipio);
+      if (bodMun) {
+        document.getElementById('kpi3-val').textContent = `${bodMun.total.toLocaleString('es-ES')} botas`;
+        document.getElementById('kpi3-sub').textContent = `Existencias en ${munObj.municipio} (${bodMun.totBod} bodegas)`;
+      } else {
+        document.getElementById('kpi3-val').textContent = '23,87M L';
+        document.getElementById('kpi3-sub').textContent = 'Comercialización Total Marco (4,55 €/L export.)';
+      }
+    }
+
+    // =========================================================================
+    // 4. BUSCADOR RÁPIDO GLOBAL
+    // =========================================================================
+    function handleQuickSearch(query) {
+      const box = document.getElementById('search-results');
+      const q = query.trim().toLowerCase();
+      if (!q) {
+        box.classList.add('hidden');
+        return;
+      }
+
+      const matches = [];
+      DATA.vinedoMunicipios.forEach(m => {
+        if (m.municipio.toLowerCase().includes(q)) {
+          matches.push({ label: m.municipio, meta: `Municipio · ${m.total.toLocaleString('es-ES')} ha (${m.vinas} viñas)`, action: () => {
+            document.getElementById('filter-municipio').value = m.municipio;
+            applyMunicipioFilter();
+          }});
+        }
+      });
+      DATA.ventasTiposVino.forEach(t => {
+        if (t.tipo.toLowerCase().includes(q)) {
+          matches.push({ label: t.tipo, meta: `Tipo de Vino · ${t.total.toLocaleString('es-ES')} L (${t.cuota}%)`, action: () => {
+            switchSection('s1');
+            document.getElementById('search-tipos-input').value = t.tipo;
+            handleTiposSearch();
+          }});
+        }
+      });
+      DATA.paisesDetalle.forEach(p => {
+        if (p.pais.toLowerCase().includes(q)) {
+          matches.push({ label: p.pais, meta: `Mercado · ${p.hist[6].toLocaleString('es-ES')} L en 2025`, action: () => {
+            switchSection('s4');
+            document.getElementById('select-pais-s4').value = p.pais;
+            renderS4CountryCharts();
+          }});
+        }
+      });
+
+      if (matches.length === 0) {
+        box.innerHTML = `<div class="px-3.5 py-2.5 text-xs text-[#635B52]">Sin resultados para "${query}"</div>`;
+      } else {
+        box.innerHTML = matches.slice(0, 7).map((item, idx) => `
+          <button onclick="executeSearchAction(${idx})" class="w-full text-left px-3.5 py-2 hover:bg-[#F3EFE4] flex items-center justify-between border-b border-[#E2DAC8] last:border-0 transition-colors">
+            <span class="text-xs font-bold text-[#1F1B18]">${item.label}</span>
+            <span class="text-[10px] text-[#635B52]">${item.meta}</span>
+          </button>
+        `).join('');
+        window._searchMatches = matches;
+      }
+      box.classList.remove('hidden');
+    }
+
+    function executeSearchAction(idx) {
+      if (window._searchMatches && window._searchMatches[idx]) {
+        window._searchMatches[idx].action();
+      }
+      document.getElementById('search-results').classList.add('hidden');
+      document.getElementById('global-search').value = '';
+    }
+
+    // =========================================================================
+    // 5. ECHARTS 5 · PALETA EDITORIAL DEL FOLLETO OFICIAL
+    // =========================================================================
+    const EDITORIAL_TOOLTIP = {
+      backgroundColor: '#FCFBF7',
+      borderColor: '#DCD3BF',
+      borderWidth: 1,
+      padding: [10, 14],
+      textStyle: { color: '#1F1B18', fontSize: 12, fontFamily: 'Plus Jakarta Sans' }
+    };
+
+    function initAllCharts() {
+      charts.s1Donut = echarts.init(document.getElementById('chart-s1-donut'));
+      charts.s1Stacked = echarts.init(document.getElementById('chart-s1-stacked'));
+      charts.s1AreaPrecios = echarts.init(document.getElementById('chart-s1-area-precios'));
+      charts.s1AreaSherryCask = echarts.init(document.getElementById('chart-s1-area-sherrycask'));
+
+      charts.s2Evolucion = echarts.init(document.getElementById('chart-s2-evolucion'));
+      charts.s2Mostos = echarts.init(document.getElementById('chart-s2-mostos'));
+      charts.s2Rendimientos = echarts.init(document.getElementById('chart-s2-rendimientos'));
+
+      charts.s3Municipios = echarts.init(document.getElementById('chart-s3-municipios'));
+      charts.s3Ratio = echarts.init(document.getElementById('chart-s3-ratio'));
+
+      charts.s4PaisHist = echarts.init(document.getElementById('chart-s4-pais-hist'));
+      charts.s4PaisMix = echarts.init(document.getElementById('chart-s4-pais-mix'));
+      charts.s4Especiales = echarts.init(document.getElementById('chart-s4-especiales'));
+
+      charts.s5Mercados = echarts.init(document.getElementById('chart-s5-mercados'));
+      charts.s5Paises = echarts.init(document.getElementById('chart-s5-paises'));
+
+      charts.s6VinagreEvol = echarts.init(document.getElementById('chart-s6-vinagre-evol'));
+      charts.s6VinagrePaises = echarts.init(document.getElementById('chart-s6-vinagre-paises'));
+      charts.s6ScVasijas = echarts.init(document.getElementById('chart-s6-sc-vasijas'));
+      charts.s6ScUsuarios = echarts.init(document.getElementById('chart-s6-sc-usuarios'));
+
+      renderS1AreaCharts();
+      renderS2Charts();
+      renderS3Charts();
+      renderS4CountryCharts();
+      renderS4EspecialesChart();
+      renderS5Charts();
+      renderS6Charts();
+    }
+
+    // --- S1 DONUT: Distribución del viñedo por operador (Cooperativas 46,8%, Bodegas 30,8%, Viticultores 22,4%) ---
+    function renderS1Donut(munObj, isSecret) {
+      const burgundyGoldGrad = new echarts.graphic.LinearGradient(0, 0, 1, 1, [
+        { offset: 0, color: '#8E1B28' },
+        { offset: 1, color: '#B85D3B' }
+      ]);
+
+      charts.s1Donut.setOption({
+        tooltip: {
+          ...EDITORIAL_TOOLTIP,
+          trigger: 'item',
+          formatter: p => `${p.name}: <b>${p.value.toLocaleString('es-ES')} ha</b> (${p.percent}%)`
+        },
+        title: {
+          text: '6.866,7 ha',
+          subtext: 'Superficie Inscrita\n2.015 viñas',
+          left: 'center',
+          top: '35%',
+          itemGap: 4,
+          textStyle: { color: '#1F1B18', fontSize: 22, fontWeight: 700, fontFamily: 'Cormorant Garamond' },
+          subtextStyle: { color: '#635B52', fontSize: 11, lineHeight: 15, fontFamily: 'Plus Jakarta Sans' }
+        },
+        series: [{
+          type: 'pie',
+          radius: ['66%', '84%'],
+          center: ['50%', '50%'],
+          avoidLabelOverlap: false,
+          label: { show: false },
+          itemStyle: { borderColor: '#FCFBF7', borderWidth: 3 },
+          data: [
+            { value: 3210.20, name: 'Cooperativas', itemStyle: { color: burgundyGoldGrad } },
+            { value: 2116.33, name: 'Bodegas', itemStyle: { color: '#C8963E' } },
+            { value: 1539.52, name: 'Viticultores independientes', itemStyle: { color: '#4A6B4E' } }
+          ]
+        }]
+      }, true);
+    }
+
+    // --- S1 BARRAS APILADAS: Comercialización España vs Exportación / Stocks en crianza ---
+    function renderS1StackedChart() {
+      const mode = document.getElementById('select-stacked-mode').value;
+      const titleEl = document.getElementById('stacked-title');
+      const subEl = document.getElementById('stacked-sub');
+
+      if (mode === 'ventas') {
+        titleEl.textContent = 'Comercialización España vs. Exportación (2019–2025)';
+        subEl.textContent = 'Evolución anual en litros · Total 2025: 23.870.149 L (54,1% Exportación · 45,9% España)';
+
+        charts.s1Stacked.setOption({
+          tooltip: { ...EDITORIAL_TOOLTIP, trigger: 'axis', axisPointer: { type: 'shadow', shadowStyle: { color: 'rgba(142,27,40,0.04)' } } },
+          legend: { top: 0, right: 0, textStyle: { color: '#635B52', fontSize: 11, fontWeight: 600 }, icon: 'circle', itemWidth: 8, itemHeight: 8 },
+          grid: { left: 48, right: 16, top: 36, bottom: 26 },
+          xAxis: {
+            type: 'category',
+            data: DATA.ventasEvolucion.map(v => v.anio),
+            axisLine: { lineStyle: { color: '#DCD3BF' } },
+            axisTick: { show: false },
+            axisLabel: { color: '#635B52', fontSize: 11, fontWeight: 600 }
+          },
+          yAxis: {
+            type: 'value',
+            axisLabel: { color: '#635B52', fontSize: 10, formatter: v => (v / 1e6).toFixed(0) + 'M' },
+            splitLine: { lineStyle: { color: '#EAE3D2' } }
+          },
+          series: [
+            {
+              name: 'Exportación (L)',
+              type: 'bar',
+              stack: 'total',
+              barWidth: 24,
+              data: DATA.ventasEvolucion.map(v => v.exportacion),
+              itemStyle: { color: '#8E1B28' }
+            },
+            {
+              name: 'España (L)',
+              type: 'bar',
+              stack: 'total',
+              barWidth: 24,
+              data: DATA.ventasEvolucion.map(v => v.espana),
+              itemStyle: { color: '#C8963E', borderRadius: [4, 4, 0, 0] }
+            }
+          ]
+        }, true);
+
+      } else if (mode === 'crianza') {
+        titleEl.textContent = 'Stocks en Crianza vs. Cosecha y Ventas (2021/22–2025/26)';
+        subEl.textContent = 'Botas de 500 litros · Stocks alcanzan 363.234 botas (Ratio Stock/Ventas: 7,61 años)';
+
+        charts.s1Stacked.setOption({
+          tooltip: { ...EDITORIAL_TOOLTIP, trigger: 'axis', axisPointer: { type: 'shadow' } },
+          legend: { top: 0, right: 0, textStyle: { color: '#635B52', fontSize: 11, fontWeight: 600 }, icon: 'circle', itemWidth: 8, itemHeight: 8 },
+          grid: { left: 48, right: 16, top: 36, bottom: 26 },
+          xAxis: {
+            type: 'category',
+            data: DATA.crianzaEvolucion.map(c => c.campana),
+            axisLine: { lineStyle: { color: '#DCD3BF' } },
+            axisTick: { show: false },
+            axisLabel: { color: '#635B52', fontSize: 11, fontWeight: 600 }
+          },
+          yAxis: {
+            type: 'value',
+            axisLabel: { color: '#635B52', fontSize: 10, formatter: v => (v / 1000) + 'k' },
+            splitLine: { lineStyle: { color: '#EAE3D2' } }
+          },
+          series: [
+            { name: 'Stocks Crianza', type: 'bar', stack: 'c', barWidth: 26, data: DATA.crianzaEvolucion.map(c => c.stocks), itemStyle: { color: '#2C5E7A' } },
+            { name: 'Cosecha', type: 'bar', stack: 'c', barWidth: 26, data: DATA.crianzaEvolucion.map(c => c.cosecha), itemStyle: { color: '#C8963E' } },
+            { name: 'Ventas', type: 'bar', stack: 'c', barWidth: 26, data: DATA.crianzaEvolucion.map(c => c.ventas), itemStyle: { color: '#8E1B28', borderRadius: [4, 4, 0, 0] } }
+          ]
+        }, true);
+
+      } else {
+        titleEl.textContent = 'Vendimia por Municipio (Campaña 2025 vs. 2024)';
+        subEl.textContent = 'Kilogramos molturados · Descenso interanual del -44,85% por efecto climático';
+
+        const filtered = DATA.vendimiaMunicipios.filter(m => !(state.role === 'publico' && m.municipio === 'San José del Valle'));
+        charts.s1Stacked.setOption({
+          tooltip: { ...EDITORIAL_TOOLTIP, trigger: 'axis', axisPointer: { type: 'shadow' } },
+          legend: { top: 0, right: 0, textStyle: { color: '#635B52', fontSize: 11, fontWeight: 600 }, icon: 'circle', itemWidth: 8, itemHeight: 8 },
+          grid: { left: 48, right: 16, top: 36, bottom: 42 },
+          xAxis: {
+            type: 'category',
+            data: filtered.map(m => m.municipio.replace(' de la Frontera', '').replace(' de Barrameda', '').replace('El Puerto de Santa María', 'El Puerto')),
+            axisLine: { lineStyle: { color: '#DCD3BF' } },
+            axisTick: { show: false },
+            axisLabel: { color: '#635B52', fontSize: 10, rotate: 20, fontWeight: 600 }
+          },
+          yAxis: {
+            type: 'value',
+            axisLabel: { color: '#635B52', fontSize: 10, formatter: v => (v / 1e6).toFixed(0) + 'M' },
+            splitLine: { lineStyle: { color: '#EAE3D2' } }
+          },
+          series: [
+            { name: 'Vendimia 2025 (kg)', type: 'bar', barWidth: 14, data: filtered.map(m => m.kg25), itemStyle: { color: '#8E1B28', borderRadius: [3, 3, 0, 0] } },
+            { name: 'Vendimia 2024 (kg)', type: 'bar', barWidth: 14, data: filtered.map(m => m.kg24), itemStyle: { color: '#C8963E', borderRadius: [3, 3, 0, 0] } }
+          ]
+        }, true);
+      }
+    }
+
+    function exportCurrentStackedCSV() {
+      const mode = document.getElementById('select-stacked-mode').value;
+      if (mode === 'ventas') exportCSV('09_ventas_evolucion');
+      else if (mode === 'crianza') exportCSV('07_crianza_evolucion');
+      else exportCSV('05_vendimia_municipios');
+    }
+
+    // --- S1 ÁREAS SUAVES INFERIORES ---
+    function renderS1AreaCharts() {
+      // Izquierda: Precios Exportación en tono burdeos/terracota
+      charts.s1AreaPrecios.setOption({
+        tooltip: {
+          ...EDITORIAL_TOOLTIP,
+          trigger: 'axis',
+          formatter: 'Año {b}: <b>{c} €/L</b>'
+        },
+        grid: { left: 42, right: 16, top: 18, bottom: 24 },
+        xAxis: {
+          type: 'category',
+          boundaryGap: false,
+          data: DATA.preciosExportHist.map(p => p.anio),
+          axisLine: { lineStyle: { color: '#DCD3BF' } },
+          axisTick: { show: false },
+          axisLabel: { color: '#635B52', fontSize: 10.5, fontWeight: 600 }
+        },
+        yAxis: {
+          type: 'value',
+          min: 2.8,
+          max: 4.8,
+          axisLabel: { color: '#635B52', fontSize: 10, formatter: '{value}€' },
+          splitLine: { lineStyle: { color: '#EAE3D2' } }
+        },
+        series: [{
+          type: 'line',
+          smooth: 0.35,
+          data: DATA.preciosExportHist.map(p => p.precio),
+          symbol: 'circle',
+          symbolSize: 8,
+          itemStyle: { color: '#FCFBF7', borderColor: '#8E1B28', borderWidth: 2.5 },
+          lineStyle: { color: '#8E1B28', width: 2.5 },
+          areaStyle: {
+            color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+              { offset: 0, color: 'rgba(142, 27, 40, 0.28)' },
+              { offset: 1, color: 'rgba(184, 93, 59, 0.02)' }
+            ])
+          }
+        }]
+      }, true);
+
+      // Derecha: Sherry Cask en tono dorado amontillado
+      charts.s1AreaSherryCask.setOption({
+        tooltip: {
+          ...EDITORIAL_TOOLTIP,
+          trigger: 'axis',
+          formatter: p => {
+            const idx = p[0].dataIndex;
+            const item = DATA.sherryCaskEvol[idx];
+            return `Año <b>${item.anio}</b><br/>Botas controladas: <b>${item.botas.toLocaleString('es-ES')}</b><br/>Tarjetas expedidas: <b>${item.tarjetas.toLocaleString('es-ES')}</b>`;
+          }
+        },
+        grid: { left: 46, right: 16, top: 18, bottom: 24 },
+        xAxis: {
+          type: 'category',
+          boundaryGap: false,
+          data: DATA.sherryCaskEvol.map(s => s.anio),
+          axisLine: { lineStyle: { color: '#DCD3BF' } },
+          axisTick: { show: false },
+          axisLabel: { color: '#635B52', fontSize: 10.5, fontWeight: 600 }
+        },
+        yAxis: {
+          type: 'value',
+          axisLabel: { color: '#635B52', fontSize: 10, formatter: v => (v / 1000) + 'k' },
+          splitLine: { lineStyle: { color: '#EAE3D2' } }
+        },
+        series: [{
+          type: 'line',
+          smooth: 0.35,
+          data: DATA.sherryCaskEvol.map(s => s.botas),
+          symbol: 'circle',
+          symbolSize: 8,
+          itemStyle: { color: '#FCFBF7', borderColor: '#B6862C', borderWidth: 2.5 },
+          lineStyle: { color: '#B6862C', width: 2.5 },
+          areaStyle: {
+            color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+              { offset: 0, color: 'rgba(182, 134, 44, 0.30)' },
+              { offset: 1, color: 'rgba(182, 134, 44, 0.02)' }
+            ])
+          }
+        }]
+      }, true);
+    }
+
+    // =========================================================================
+    // 6. TABLA PAGINADA Y ORDENABLE CON SPARKLINES VERTICALES
+    // =========================================================================
+    function handleTiposSearch() {
+      state.tiposSearch = document.getElementById('search-tipos-input').value.trim().toLowerCase();
+      state.tiposPage = 1;
+      renderTiposTable();
+    }
+
+    function handleTiposFilter() {
+      state.tiposGrupo = document.getElementById('filter-tipo-grupo').value;
+      state.tiposPage = 1;
+      renderTiposTable();
+    }
+
+    function sortTiposBy(col) {
+      if (state.tiposSortCol === col) {
+        state.tiposSortDir = state.tiposSortDir === 'asc' ? 'desc' : 'asc';
+      } else {
+        state.tiposSortCol = col;
+        state.tiposSortDir = (col === 'tipo' || col === 'grupo') ? 'asc' : 'desc';
+      }
+
+      ['tipo', 'grupo', 'espana', 'exportacion', 'total', 'cuota'].forEach(c => {
+        const icon = document.getElementById(`sort-icon-${c}`);
+        if (icon) {
+          if (c === state.tiposSortCol) {
+            icon.textContent = state.tiposSortDir === 'asc' ? '↑' : '↓';
+            icon.className = 'text-[10px] text-[#8E1B28]';
+          } else {
+            icon.textContent = '↕';
+            icon.className = 'text-[10px] text-[#635B52]/50';
+          }
+        }
+      });
+
+      state.tiposPage = 1;
+      renderTiposTable();
+    }
+
+    function renderTiposTable() {
+      let filtered = DATA.ventasTiposVino.filter(t => {
+        const matchGrupo = state.tiposGrupo === 'ALL' || t.grupo === state.tiposGrupo;
+        const matchSearch = !state.tiposSearch || t.tipo.toLowerCase().includes(state.tiposSearch) || t.grupo.toLowerCase().includes(state.tiposSearch);
+        return matchGrupo && matchSearch;
+      });
+
+      filtered.sort((a, b) => {
+        const valA = a[state.tiposSortCol];
+        const valB = b[state.tiposSortCol];
+        if (typeof valA === 'string') {
+          return state.tiposSortDir === 'asc' ? valA.localeCompare(valB, 'es') : valB.localeCompare(valA, 'es');
+        }
+        return state.tiposSortDir === 'asc' ? valA - valB : valB - valA;
+      });
+
+      const totalPages = Math.max(1, Math.ceil(filtered.length / state.tiposPerPage));
+      if (state.tiposPage > totalPages) state.tiposPage = totalPages;
+
+      const start = (state.tiposPage - 1) * state.tiposPerPage;
+      const pageItems = filtered.slice(start, start + state.tiposPerPage);
+
+      const tbody = document.getElementById('tbody-s1-tipos');
+      if (pageItems.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" class="py-6 px-4 text-center text-[#635B52]">No se encontraron tipos de vino con los criterios aplicados.</td></tr>`;
+      } else {
+        tbody.innerHTML = pageItems.map((t, i) => {
+          const rank = start + i + 1;
+          const sparkBars = t.spark.map(val =>
+            `<span class="inline-block w-1.5 rounded-t-[2px] bg-gradient-to-t from-[#8E1B28] to-[#C8963E]" style="height: ${Math.max(18, val)}%"></span>`
+          ).join('');
+
+          return `
+            <tr class="hover:bg-[#EAE3D2]/40 transition-colors">
+              <td class="py-3.5 px-4 font-bold text-[#1F1B18]">
+                <span class="text-[#8E1B28]/70 mr-1.5 font-normal">${rank}.</span>${t.tipo}
+              </td>
+              <td class="py-3.5 px-4 text-[#635B52]">${t.grupo}</td>
+              <td class="py-3.5 px-4 text-right text-[#1F1B18]">${t.espana.toLocaleString('es-ES')}</td>
+              <td class="py-3.5 px-4 text-right text-[#1F1B18]">${t.exportacion.toLocaleString('es-ES')}</td>
+              <td class="py-3.5 px-4 text-right font-bold text-[#8E1B28]">${t.total.toLocaleString('es-ES')}</td>
+              <td class="py-3.5 px-4 text-right">
+                <span class="px-2 py-0.5 rounded-full bg-[#EAE3D2]/70 text-[#1F1B18] font-semibold border border-[#DCD3BF]">${t.cuota.toFixed(2).replace('.', ',')}%</span>
+              </td>
+              <td class="py-3.5 px-4">
+                <div class="h-6 flex items-end justify-end gap-1" title="Intensidad relativa por mercados: España, Reino Unido, Países Bajos, Alemania, EE.UU., Francia">
+                  ${sparkBars}
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      const endCount = Math.min(start + state.tiposPerPage, filtered.length);
+      document.getElementById('tipos-page-info').textContent = filtered.length === 0
+        ? '0 resultados'
+        : `Mostrando ${start + 1}–${endCount} de ${filtered.length} tipos oficiales`;
+      document.getElementById('btn-tipos-prev').disabled = state.tiposPage <= 1;
+      document.getElementById('btn-tipos-next').disabled = state.tiposPage >= totalPages;
+    }
+
+    function changeTiposPage(delta) {
+      state.tiposPage += delta;
+      renderTiposTable();
+    }
+
+    // =========================================================================
+    // 7. GRÁFICAS Y TABLAS DE SECCIONES 2 A 6
+    // =========================================================================
+    function renderS2Charts() {
+      charts.s2Evolucion.setOption({
+        tooltip: { ...EDITORIAL_TOOLTIP, trigger: 'axis', formatter: 'Año {b}: <b>{c} ha</b>' },
+        grid: { left: 48, right: 16, top: 20, bottom: 26 },
+        xAxis: { type: 'category', data: DATA.vinedoEvolucion.map(e => e.anio), axisLine: { lineStyle: { color: '#DCD3BF' } }, axisLabel: { color: '#635B52', fontSize: 10.5, fontWeight: 600 } },
+        yAxis: { type: 'value', min: 6750, max: 7260, axisLabel: { color: '#635B52', fontSize: 10 }, splitLine: { lineStyle: { color: '#EAE3D2' } } },
+        series: [{
+          type: 'line',
+          smooth: 0.3,
+          data: DATA.vinedoEvolucion.map(e => e.ha),
+          symbol: 'circle',
+          symbolSize: 7,
+          itemStyle: { color: '#4A6B4E' },
+          lineStyle: { width: 2.5, color: '#4A6B4E' },
+          areaStyle: { color: 'rgba(74, 107, 78, 0.16)' }
+        }]
+      });
+
+      charts.s2Mostos.setOption({
+        tooltip: { ...EDITORIAL_TOOLTIP, trigger: 'axis', axisPointer: { type: 'shadow' } },
+        legend: { top: 0, textStyle: { color: '#635B52', fontSize: 11, fontWeight: 600 } },
+        grid: { left: 52, right: 16, top: 36, bottom: 26 },
+        xAxis: { type: 'category', data: DATA.vendimiaMostos.map(m => m.tipo), axisLine: { lineStyle: { color: '#DCD3BF' } }, axisLabel: { color: '#1F1B18', fontSize: 11, fontWeight: 700 } },
+        yAxis: { type: 'value', axisLabel: { color: '#635B52', fontSize: 10 }, splitLine: { lineStyle: { color: '#EAE3D2' } } },
+        series: [
+          { name: 'Palomino (Calif.)', type: 'bar', stack: 'm', barWidth: 38, data: DATA.vendimiaMostos.map(m => m.palomino), itemStyle: { color: '#C8963E' } },
+          { name: 'Moscatel + PX (Calif.)', type: 'bar', stack: 'm', barWidth: 38, data: DATA.vendimiaMostos.map(m => m.moscatel + m.px), itemStyle: { color: '#8E1B28' } },
+          { name: 'No Calificado', type: 'bar', stack: 'm', barWidth: 38, data: DATA.vendimiaMostos.map(m => m.noCalificado), itemStyle: { color: '#2C5E7A', borderRadius: [4, 4, 0, 0] } }
+        ]
+      });
+
+      const filteredRend = DATA.vendimiaMunicipios.filter(m => !(state.role === 'publico' && m.municipio === 'San José del Valle'));
+      charts.s2Rendimientos.setOption({
+        tooltip: { ...EDITORIAL_TOOLTIP, trigger: 'axis', axisPointer: { type: 'shadow' } },
+        legend: { top: 0, right: 0, textStyle: { color: '#635B52', fontSize: 11, fontWeight: 600 } },
+        grid: { left: 52, right: 16, top: 34, bottom: 38 },
+        xAxis: {
+          type: 'category',
+          data: filteredRend.map(m => m.municipio.replace(' de la Frontera', '').replace(' de Barrameda', '').replace('El Puerto de Santa María', 'El Puerto')),
+          axisLine: { lineStyle: { color: '#DCD3BF' } },
+          axisLabel: { color: '#1F1B18', fontSize: 10.5, fontWeight: 600, rotate: 15 }
+        },
+        yAxis: { type: 'value', axisLabel: { color: '#635B52', fontSize: 10, formatter: v => v.toLocaleString('es-ES') }, splitLine: { lineStyle: { color: '#EAE3D2' } } },
+        series: [
+          { name: 'Rendimiento 2024 (kg/ha)', type: 'bar', barWidth: 15, data: filteredRend.map(m => m.rend24), itemStyle: { color: '#C8963E', borderRadius: [3, 3, 0, 0] } },
+          { name: 'Rendimiento 2025 (kg/ha)', type: 'bar', barWidth: 15, data: filteredRend.map(m => m.rend25), itemStyle: { color: '#8E1B28', borderRadius: [3, 3, 0, 0] } }
+        ]
+      }, true);
+    }
+
+    function renderS2Table() {
+      const tbody = document.getElementById('tbody-s2-municipios');
+      tbody.innerHTML = DATA.vinedoMunicipios.map(m => {
+        const isSecret = (state.role === 'publico' && m.vinas < 3);
+        const vend = DATA.vendimiaMunicipios.find(v => v.municipio === m.municipio);
+        const lag = DATA.vendimiaLagares.find(l => l.localidad === m.municipio);
+        const isActive = state.municipio === m.municipio;
+
+        return `
+          <tr onclick="selectMunRow('${m.municipio}')" class="cursor-pointer transition-colors ${isActive ? 'bg-[#8E1B28]/12 font-semibold' : 'hover:bg-[#EAE3D2]/45'}">
+            <td class="py-2.5 px-3 font-bold text-[#1F1B18]">${m.municipio}</td>
+            <td class="py-2.5 px-3 text-right">${isSecret ? '🔒' : m.superior.toLocaleString('es-ES', { minimumFractionDigits: 2 })}</td>
+            <td class="py-2.5 px-3 text-right">${isSecret ? '🔒' : m.zona.toLocaleString('es-ES', { minimumFractionDigits: 2 })}</td>
+            <td class="py-2.5 px-3 text-right font-bold text-[#8E1B28]">${isSecret ? '🔒 Protegido' : m.total.toLocaleString('es-ES', { minimumFractionDigits: 2 })}</td>
+            <td class="py-2.5 px-3 text-right">${isSecret ? '<3' : m.vinas}</td>
+            <td class="py-2.5 px-3 text-right text-[#635B52]">${isSecret ? '—' : m.media.toFixed(2).replace('.', ',') + ' ha'}</td>
+            <td class="py-2.5 px-3 text-right text-[#635B52]">${isSecret ? '—' : vend.kg24.toLocaleString('es-ES')}</td>
+            <td class="py-2.5 px-3 text-right font-semibold text-[#1F1B18]">${isSecret ? '—' : vend.kg25.toLocaleString('es-ES')}</td>
+            <td class="py-2.5 px-3 text-right">${isSecret ? '—' : vend.rend25.toLocaleString('es-ES')}</td>
+            <td class="py-2.5 px-3 text-right text-[#4A6B4E] font-bold">${lag ? lag.baume.toFixed(2).replace('.', ',') + ' °Bé' : '—'}</td>
+            <td class="py-2.5 px-3 text-center font-semibold">${lag ? lag.lagares : 0}</td>
+          </tr>
+        `;
+      }).join('') + `
+        <tr class="bg-[#EAE3D2]/80 font-bold text-[#1F1B18] border-t-2 border-[#DCD3BF]">
+          <td class="py-3 px-3 font-display">TOTAL MARCO DE JEREZ</td>
+          <td class="py-3 px-3 text-right">6.375,88</td>
+          <td class="py-3 px-3 text-right">490,85</td>
+          <td class="py-3 px-3 text-right text-[#8E1B28]">6.866,74</td>
+          <td class="py-3 px-3 text-right">2.015</td>
+          <td class="py-3 px-3 text-right">3,41 ha</td>
+          <td class="py-3 px-3 text-right">62.571.050</td>
+          <td class="py-3 px-3 text-right">34.510.130</td>
+          <td class="py-3 px-3 text-right">5.760,77</td>
+          <td class="py-3 px-3 text-right text-[#4A6B4E]">12,41 °Bé</td>
+          <td class="py-3 px-3 text-center">35</td>
+        </tr>
+      `;
+    }
+
+    function selectMunRow(mun) {
+      const sel = document.getElementById('filter-municipio');
+      sel.value = (state.municipio === mun) ? 'ALL' : mun;
+      applyMunicipioFilter();
+    }
+
+    function renderS3Charts() {
+      charts.s3Municipios.setOption({
+        tooltip: { ...EDITORIAL_TOOLTIP, trigger: 'axis', axisPointer: { type: 'shadow' } },
+        legend: { top: 0, textStyle: { color: '#635B52', fontSize: 11, fontWeight: 600 } },
+        grid: { left: 52, right: 16, top: 34, bottom: 28 },
+        xAxis: {
+          type: 'category',
+          data: DATA.crianzaBodegas.map(b => b.municipio.replace(' de la Frontera', '').replace(' de Barrameda', '').replace('El Puerto de Santa María', 'El Puerto')),
+          axisLine: { lineStyle: { color: '#DCD3BF' } },
+          axisLabel: { color: '#1F1B18', fontSize: 10.5, fontWeight: 600 }
+        },
+        yAxis: { type: 'value', axisLabel: { color: '#635B52', fontSize: 10, formatter: v => (v / 1000) + 'k' }, splitLine: { lineStyle: { color: '#EAE3D2' } } },
+        series: [
+          { name: 'Crianza Biológica', type: 'bar', stack: 'b', barWidth: 30, data: DATA.crianzaBodegas.map(b => b.totBio), itemStyle: { color: '#4A6B4E' } },
+          { name: 'Otros Vinos (Oxidativa/Dulces)', type: 'bar', stack: 'b', barWidth: 30, data: DATA.crianzaBodegas.map(b => b.totOtros), itemStyle: { color: '#C8963E', borderRadius: [4, 4, 0, 0] } }
+        ]
+      });
+
+      charts.s3Ratio.setOption({
+        tooltip: { ...EDITORIAL_TOOLTIP, trigger: 'axis' },
+        legend: { top: 0, textStyle: { color: '#635B52', fontSize: 10.5, fontWeight: 600 } },
+        grid: { left: 46, right: 42, top: 36, bottom: 26 },
+        xAxis: { type: 'category', data: DATA.crianzaEvolucion.map(e => e.campana), axisLine: { lineStyle: { color: '#DCD3BF' } }, axisLabel: { color: '#635B52', fontSize: 10.5, fontWeight: 600 } },
+        yAxis: [
+          { type: 'value', name: 'Botas', nameTextStyle: { color: '#635B52', fontSize: 10 }, axisLabel: { color: '#635B52', fontSize: 9.5, formatter: v => (v / 1000) + 'k' }, splitLine: { lineStyle: { color: '#EAE3D2' } } },
+          { type: 'value', name: 'Años', min: 4, max: 9, nameTextStyle: { color: '#8E1B28', fontSize: 10 }, axisLabel: { color: '#8E1B28', fontSize: 9.5, formatter: '{value}a' }, splitLine: { show: false } }
+        ],
+        series: [
+          { name: 'Stocks Crianza', type: 'bar', barWidth: 18, data: DATA.crianzaEvolucion.map(e => e.stocks), itemStyle: { color: '#2C5E7A', borderRadius: [3, 3, 0, 0] } },
+          { name: 'Ratio Stock/Ventas (años)', type: 'line', yAxisIndex: 1, smooth: 0.3, data: DATA.crianzaEvolucion.map(e => e.ratio), symbolSize: 8, itemStyle: { color: '#8E1B28' }, lineStyle: { width: 2.5, color: '#8E1B28' } }
+        ]
+      });
+    }
+
+    function renderS3Table() {
+      const tbody = document.getElementById('tbody-s3-bodegas');
+      tbody.innerHTML = DATA.crianzaBodegas.map(b => `
+        <tr class="hover:bg-[#EAE3D2]/45 transition-colors">
+          <td class="py-3 px-4 font-bold text-[#1F1B18]">${b.municipio}</td>
+          <td class="py-3 px-4 text-center">${b.bodExp}</td>
+          <td class="py-3 px-4 text-right">${b.totExp.toLocaleString('es-ES')}</td>
+          <td class="py-3 px-4 text-center">${b.bodAlm}</td>
+          <td class="py-3 px-4 text-right">${b.totAlm.toLocaleString('es-ES')}</td>
+          <td class="py-3 px-4 text-right text-[#4A6B4E] font-bold">${b.totBio.toLocaleString('es-ES')}</td>
+          <td class="py-3 px-4 text-right text-[#A67322] font-semibold">${b.totOtros.toLocaleString('es-ES')}</td>
+          <td class="py-3 px-4 text-right font-bold text-[#8E1B28]">${b.total.toLocaleString('es-ES')}</td>
+          <td class="py-3 px-4 text-right text-[#635B52]">${b.cuota.toFixed(2).replace('.', ',')}%</td>
+        </tr>
+      `).join('') + `
+        <tr class="bg-[#EAE3D2]/80 font-bold text-[#1F1B18] border-t-2 border-[#DCD3BF]">
+          <td class="py-3 px-4 font-display">TOTAL MARCO (90 Bodegas)</td>
+          <td class="py-3 px-4 text-center">70</td>
+          <td class="py-3 px-4 text-right">288.241</td>
+          <td class="py-3 px-4 text-center">20</td>
+          <td class="py-3 px-4 text-right">74.993</td>
+          <td class="py-3 px-4 text-right text-[#4A6B4E]">113.239</td>
+          <td class="py-3 px-4 text-right text-[#A67322]">249.994</td>
+          <td class="py-3 px-4 text-right text-[#8E1B28]">363.234</td>
+          <td class="py-3 px-4 text-right">100,00%</td>
+        </tr>
+      `;
+    }
+
+    function populateS4CountrySelect() {
+      const sel = document.getElementById('select-pais-s4');
+      DATA.paisesDetalle.forEach(p => {
+        sel.add(new Option(`${p.pais} (${p.hist[6].toLocaleString('es-ES')} L)`, p.pais));
+      });
+      sel.value = 'Reino Unido';
+    }
+
+    function renderS4CountryCharts() {
+      const paisName = document.getElementById('select-pais-s4').value;
+      const pObj = DATA.paisesDetalle.find(p => p.pais === paisName) || DATA.paisesDetalle[1];
+
+      document.getElementById('s4-pais-hist-title').textContent = `Evolución Ventas ${pObj.pais} (2019–2025 · Litros)`;
+      document.getElementById('s4-pais-mix-title').textContent = `Cartera de Vinos Adquiridos por ${pObj.pais} en 2025 (Litros)`;
+
+      charts.s4PaisHist.setOption({
+        tooltip: { ...EDITORIAL_TOOLTIP, trigger: 'axis' },
+        grid: { left: 52, right: 16, top: 18, bottom: 24 },
+        xAxis: { type: 'category', data: ['2019', '2020', '2021', '2022', '2023', '2024', '2025'], axisLine: { lineStyle: { color: '#DCD3BF' } }, axisLabel: { color: '#635B52', fontSize: 10.5, fontWeight: 600 } },
+        yAxis: { type: 'value', axisLabel: { color: '#635B52', fontSize: 10, formatter: v => v >= 1e6 ? (v / 1e6).toFixed(1) + 'M' : (v / 1000) + 'k' }, splitLine: { lineStyle: { color: '#EAE3D2' } } },
+        series: [{ type: 'bar', barWidth: 24, data: pObj.hist, itemStyle: { color: '#8E1B28', borderRadius: [4, 4, 0, 0] } }]
+      }, true);
+
+      const mixEntries = Object.entries(pObj.mix).sort((a, b) => a[1] - b[1]);
+      charts.s4PaisMix.setOption({
+        tooltip: { ...EDITORIAL_TOOLTIP, trigger: 'axis', formatter: '{b}: <b>{c} L</b>' },
+        grid: { left: 108, right: 65, top: 10, bottom: 22 },
+        xAxis: { type: 'value', axisLabel: { color: '#635B52', fontSize: 10, formatter: v => v >= 1e6 ? (v / 1e6).toFixed(1) + 'M' : (v / 1000) + 'k' }, splitLine: { lineStyle: { color: '#EAE3D2' } } },
+        yAxis: { type: 'category', data: mixEntries.map(e => e[0]), axisLine: { lineStyle: { color: '#DCD3BF' } }, axisLabel: { color: '#1F1B18', fontSize: 10.5, fontWeight: 600 } },
+        series: [{
+          type: 'bar',
+          data: mixEntries.map(e => e[1]),
+          itemStyle: { color: '#2C5E7A', borderRadius: [0, 4, 4, 0] },
+          label: { show: true, position: 'right', color: '#635B52', fontSize: 10, fontWeight: 600, formatter: p => p.value.toLocaleString('es-ES') }
+        }]
+      }, true);
+    }
+
+    function renderS4EspecialesChart() {
+      charts.s4Especiales.setOption({
+        tooltip: { ...EDITORIAL_TOOLTIP, trigger: 'axis', axisPointer: { type: 'shadow' } },
+        legend: { top: 0, textStyle: { color: '#635B52', fontSize: 10, fontWeight: 600 } },
+        grid: { left: 46, right: 12, top: 34, bottom: 38 },
+        xAxis: { type: 'category', data: DATA.categoriasEspeciales.map(e => e.tipo), axisLine: { lineStyle: { color: '#DCD3BF' } }, axisLabel: { color: '#1F1B18', fontSize: 9.5, rotate: 20, fontWeight: 600 } },
+        yAxis: { type: 'value', axisLabel: { color: '#635B52', fontSize: 10 }, splitLine: { lineStyle: { color: '#EAE3D2' } } },
+        series: [
+          { name: 'VOS (20a)', type: 'bar', stack: 'v', data: DATA.categoriasEspeciales.map(e => e.vos), itemStyle: { color: '#4A6B4E' } },
+          { name: 'VORS (30a)', type: 'bar', stack: 'v', data: DATA.categoriasEspeciales.map(e => e.vors), itemStyle: { color: '#8E1B28' } },
+          { name: 'I.E. 12a', type: 'bar', stack: 'v', data: DATA.categoriasEspeciales.map(e => e.ie12), itemStyle: { color: '#C8963E' } },
+          { name: 'I.E. 15a', type: 'bar', stack: 'v', data: DATA.categoriasEspeciales.map(e => e.ie15), itemStyle: { color: '#2C5E7A' } }
+        ]
+      });
+    }
+
+    function renderS4Table() {
+      const tbody = document.getElementById('tbody-s4-especiales');
+      tbody.innerHTML = DATA.categoriasEspeciales.map(e => `
+        <tr class="hover:bg-[#EAE3D2]/45 transition-colors">
+          <td class="py-2.5 px-3 font-bold text-[#1F1B18]">${e.tipo}</td>
+          <td class="py-2.5 px-3 text-right">${e.vos.toLocaleString('es-ES')}</td>
+          <td class="py-2.5 px-3 text-right">${e.vors.toLocaleString('es-ES')}</td>
+          <td class="py-2.5 px-3 text-right">${e.ie12.toLocaleString('es-ES')}</td>
+          <td class="py-2.5 px-3 text-right">${e.ie15.toLocaleString('es-ES')}</td>
+          <td class="py-2.5 px-3 text-right font-bold text-[#8E1B28]">${e.total.toLocaleString('es-ES')}</td>
+          <td class="py-2.5 px-3 text-right font-bold ${e.varPct >= 0 ? 'text-[#4A6B4E]' : 'text-[#8E1B28]'}">${e.varPct > 0 ? '+' : ''}${e.varPct.toFixed(2).replace('.', ',')}%</td>
+        </tr>
+      `).join('') + `
+        <tr class="bg-[#EAE3D2]/80 font-bold text-[#1F1B18] border-t-2 border-[#DCD3BF]">
+          <td class="py-2.5 px-3 font-display">TOTAL VEJEZ CALIFICADA</td>
+          <td class="py-2.5 px-3 text-right">11.128</td>
+          <td class="py-2.5 px-3 text-right">29.272</td>
+          <td class="py-2.5 px-3 text-right">61.085</td>
+          <td class="py-2.5 px-3 text-right">62.508</td>
+          <td class="py-2.5 px-3 text-right text-[#8E1B28]">163.993</td>
+          <td class="py-2.5 px-3 text-right text-[#8E1B28]">-11,71%</td>
+        </tr>
+      `;
+    }
+
+    function renderS5Charts() {
+      const rev = [...DATA.preciosMercados].reverse();
+      charts.s5Mercados.setOption({
+        tooltip: { ...EDITORIAL_TOOLTIP, trigger: 'axis' },
+        legend: { top: 0, textStyle: { color: '#635B52', fontSize: 11, fontWeight: 600 } },
+        grid: { left: 105, right: 35, top: 32, bottom: 24 },
+        xAxis: { type: 'value', max: 8.5, axisLabel: { color: '#635B52', fontSize: 10, formatter: '{value}€' }, splitLine: { lineStyle: { color: '#EAE3D2' } } },
+        yAxis: { type: 'category', data: rev.map(m => m.mercado), axisLine: { lineStyle: { color: '#DCD3BF' } }, axisLabel: { color: '#1F1B18', fontSize: 10.5, fontWeight: 600 } },
+        series: [
+          { name: '2024 (€/L)', type: 'bar', data: rev.map(m => m.p2024), itemStyle: { color: '#C8963E' } },
+          {
+            name: '2025 (€/L)',
+            type: 'bar',
+            data: rev.map(m => m.p2025),
+            itemStyle: { color: '#2C5E7A', borderRadius: [0, 3, 3, 0] },
+            markLine: {
+              symbol: 'none',
+              lineStyle: { color: '#8E1B28', type: 'dashed', width: 1.5 },
+              label: { formatter: 'Media 4,55€', color: '#8E1B28', fontSize: 10, fontWeight: 700 },
+              data: [{ xAxis: 4.55 }]
+            }
+          }
+        ]
+      });
+
+      charts.s5Paises.setOption({
+        tooltip: { ...EDITORIAL_TOOLTIP, trigger: 'axis', formatter: 'Año {b}: <b>{c} países</b>' },
+        grid: { left: 36, right: 14, top: 14, bottom: 22 },
+        xAxis: { type: 'category', data: DATA.paisesDestinoHist.map(p => p.anio), axisLine: { lineStyle: { color: '#DCD3BF' } }, axisLabel: { color: '#635B52', fontSize: 10, fontWeight: 600 } },
+        yAxis: { type: 'value', min: 75, max: 105, axisLabel: { color: '#635B52', fontSize: 9.5 }, splitLine: { lineStyle: { color: '#EAE3D2' } } },
+        series: [{
+          type: 'line',
+          smooth: 0.3,
+          data: DATA.paisesDestinoHist.map(p => p.paises),
+          symbol: 'circle',
+          symbolSize: 7,
+          itemStyle: { color: '#FCFBF7', borderColor: '#2C5E7A', borderWidth: 2 },
+          lineStyle: { color: '#2C5E7A', width: 2.2 },
+          areaStyle: { color: 'rgba(44, 94, 122, 0.16)' }
+        }]
+      });
+    }
+
+    function renderS5Table() {
+      const tbody = document.getElementById('tbody-s5-concentracion');
+      tbody.innerHTML = DATA.concentracionValor.map(c => {
+        const diff = (c.c2025 - c.c2017).toFixed(1).replace('.', ',');
+        return `
+          <tr class="hover:bg-[#EAE3D2]/45">
+            <td class="py-2 px-3 font-bold text-[#1F1B18]">${c.segmento}</td>
+            <td class="py-2 px-3 text-right text-[#635B52]">${c.c2017.toFixed(1).replace('.', ',')}%</td>
+            <td class="py-2 px-3 text-right font-bold text-[#8E1B28]">${c.c2025.toFixed(1).replace('.', ',')}%</td>
+            <td class="py-2 px-3 text-right text-[#4A6B4E] font-bold">${diff} pp</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderS6Charts() {
+      charts.s6VinagreEvol.setOption({
+        tooltip: { ...EDITORIAL_TOOLTIP, trigger: 'axis', axisPointer: { type: 'shadow' } },
+        legend: { top: 0, textStyle: { color: '#635B52', fontSize: 11, fontWeight: 600 } },
+        grid: { left: 48, right: 14, top: 34, bottom: 24 },
+        xAxis: { type: 'category', data: DATA.vinagreEvolucion.map(v => v.anio), axisLine: { lineStyle: { color: '#DCD3BF' } }, axisLabel: { color: '#635B52', fontSize: 10.5, fontWeight: 600 } },
+        yAxis: { type: 'value', axisLabel: { color: '#635B52', fontSize: 10, formatter: v => (v / 1e6).toFixed(1) + 'M' }, splitLine: { lineStyle: { color: '#EAE3D2' } } },
+        series: [
+          { name: 'Granel (L)', type: 'bar', stack: 'vg', barWidth: 26, data: DATA.vinagreEvolucion.map(v => v.granel), itemStyle: { color: '#8E1B28' } },
+          { name: 'Embotellado (L)', type: 'bar', stack: 'vg', barWidth: 26, data: DATA.vinagreEvolucion.map(v => v.embotellado), itemStyle: { color: '#C8963E', borderRadius: [4, 4, 0, 0] } }
+        ]
+      });
+
+      const vpRev = [...DATA.vinagrePaises].reverse();
+      charts.s6VinagrePaises.setOption({
+        tooltip: { ...EDITORIAL_TOOLTIP, trigger: 'axis', axisPointer: { type: 'shadow' } },
+        legend: { top: 0, textStyle: { color: '#635B52', fontSize: 10.5, fontWeight: 600 } },
+        grid: { left: 105, right: 18, top: 34, bottom: 24 },
+        xAxis: { type: 'value', axisLabel: { color: '#635B52', fontSize: 10, formatter: v => (v / 1e6).toFixed(1) + 'M' }, splitLine: { lineStyle: { color: '#EAE3D2' } } },
+        yAxis: { type: 'category', data: vpRev.map(p => p.pais), axisLine: { lineStyle: { color: '#DCD3BF' } }, axisLabel: { color: '#1F1B18', fontSize: 10.5, fontWeight: 600 } },
+        series: [
+          { name: 'Vinagre de Jerez', type: 'bar', stack: 'vc', data: vpRev.map(p => p.vjerez), itemStyle: { color: '#8E1B28' } },
+          { name: 'Reserva', type: 'bar', stack: 'vc', data: vpRev.map(p => p.reserva), itemStyle: { color: '#C8963E' } },
+          { name: 'Gran Reserva + Semi-dulce', type: 'bar', stack: 'vc', data: vpRev.map(p => p.granReserva + p.semidulce), itemStyle: { color: '#4A6B4E' } }
+        ]
+      });
+
+      const scvRev = [...DATA.sherryCaskVasijas].reverse();
+      charts.s6ScVasijas.setOption({
+        tooltip: { ...EDITORIAL_TOOLTIP, trigger: 'axis', axisPointer: { type: 'shadow' } },
+        legend: { top: 0, textStyle: { color: '#635B52', fontSize: 10.5, fontWeight: 600 } },
+        grid: { left: 162, right: 20, top: 32, bottom: 24 },
+        xAxis: { type: 'value', axisLabel: { color: '#635B52', fontSize: 10, formatter: v => (v / 1000) + 'k' }, splitLine: { lineStyle: { color: '#EAE3D2' } } },
+        yAxis: { type: 'category', data: scvRev.map(v => v.vino), axisLine: { lineStyle: { color: '#DCD3BF' } }, axisLabel: { color: '#1F1B18', fontSize: 10, fontWeight: 600 } },
+        series: [
+          { name: 'Botas 500 L', type: 'bar', stack: 'sc', data: scvRev.map(v => v.b500), itemStyle: { color: '#B6862C' } },
+          { name: 'Botas 250 L', type: 'bar', stack: 'sc', data: scvRev.map(v => v.b250), itemStyle: { color: '#2C5E7A' } },
+          { name: 'Otras (130–700 L)', type: 'bar', stack: 'sc', data: scvRev.map(v => v.otrasCap), itemStyle: { color: '#4A6B4E' } }
+        ]
+      });
+
+      charts.s6ScUsuarios.setOption({
+        tooltip: { ...EDITORIAL_TOOLTIP, trigger: 'item', formatter: '{b}: <b>{c}%</b>' },
+        series: [
+          {
+            name: 'Destilado',
+            type: 'pie',
+            radius: [0, '38%'],
+            label: { position: 'inner', fontSize: 10, color: '#FAF7F0', fontWeight: 700, formatter: '{b}\n{c}%' },
+            data: [
+              { value: 82.6, name: 'Whisky', itemStyle: { color: '#8E1B28' } },
+              { value: 17.4, name: 'Ron/Teq.', itemStyle: { color: '#B6862C' } }
+            ]
+          },
+          {
+            name: 'País',
+            type: 'pie',
+            radius: ['50%', '75%'],
+            label: { color: '#1F1B18', fontSize: 10, fontWeight: 600, formatter: '{b} {c}%' },
+            data: DATA.sherryCaskPaises.map((p, idx) => ({
+              value: p.pct,
+              name: p.pais,
+              itemStyle: { color: idx === 0 ? '#2C5E7A' : idx % 3 === 0 ? '#4A6B4E' : idx % 2 === 0 ? '#C8963E' : '#B85D3B' }
+            }))
+          }
+        ]
+      });
+    }
+
+    // =========================================================================
+    // 8. EXPORTACIÓN CSV Y NOTIFICACIONES TOAST
+    // =========================================================================
+    function exportCSV(datasetKey) {
+      let headers = [];
+      let rows = [];
+
+      if (datasetKey === '01_vinedo_municipios') {
+        headers = ['Municipio', 'Jerez_Superior_ha', 'Jerez_Zona_ha', 'Total_ha', 'Cuota_pct', 'Num_Vinas', 'Media_ha'];
+        rows = DATA.vinedoMunicipios.map(m => [m.municipio, m.superior, m.zona, m.total, m.cuota, m.vinas, m.media]);
+      } else if (datasetKey === '02_vinedo_operadores') {
+        headers = ['Operador', 'Porcentaje', 'Superficie_ha'];
+        rows = DATA.vinedoOperadores.map(o => [o.operador, o.pct, o.ha]);
+      } else if (datasetKey === '03_vinedo_evolucion') {
+        headers = ['Anio', 'Superficie_ha'];
+        rows = DATA.vinedoEvolucion.map(e => [e.anio, e.ha]);
+      } else if (datasetKey === '05_vendimia_municipios') {
+        headers = ['Municipio', 'Sup_2024_ha', 'Prod_2024_kg', 'Rend_2024', 'Sup_2025_ha', 'Prod_2025_kg', 'Rend_2025', 'Var_Kg_pct'];
+        rows = DATA.vendimiaMunicipios.map(m => [m.municipio, m.sup24, m.kg24, m.rend24, m.sup25, m.kg25, m.rend25, m.varKg]);
+      } else if (datasetKey === '06_vendimia_mostos') {
+        headers = ['Tipo_Lagar', 'Palomino_botas', 'Moscatel_botas', 'PX_botas', 'Calificado_botas', 'No_Calificado_botas', 'Total_botas'];
+        rows = DATA.vendimiaMostos.map(m => [m.tipo, m.palomino, m.moscatel, m.px, m.calificado, m.noCalificado, m.total]);
+      } else if (datasetKey === '07_crianza_evolucion') {
+        headers = ['Campana', 'Stocks_botas', 'Cosecha_botas', 'Ventas_botas', 'Ratio_Stock_Ventas'];
+        rows = DATA.crianzaEvolucion.map(e => [e.campana, e.stocks, e.cosecha, e.ventas, e.ratio]);
+      } else if (datasetKey === '08_crianza_bodegas') {
+        headers = ['Municipio', 'Bod_Exp', 'Exist_Exp', 'Bod_Alm', 'Exist_Alm', 'Crianza_Biologica', 'Otros_Vinos', 'Total_Botas'];
+        rows = DATA.crianzaBodegas.map(b => [b.municipio, b.bodExp, b.totExp, b.bodAlm, b.totAlm, b.totBio, b.totOtros, b.total]);
+      } else if (datasetKey === '09_ventas_evolucion') {
+        headers = ['Anio', 'Total_Litros', 'Exportacion_Litros', 'Espana_Litros'];
+        rows = DATA.ventasEvolucion.map(v => [v.anio, v.total, v.exportacion, v.espana]);
+      } else if (datasetKey === '10_ventas_tipos_vino') {
+        headers = ['Tipo_Vino', 'Agrupacion', 'Espana_Litros', 'Exportacion_Litros', 'Total_Litros', 'Cuota_pct'];
+        rows = DATA.ventasTiposVino.map(t => [t.tipo, t.grupo, t.espana, t.exportacion, t.total, t.cuota]);
+      } else if (datasetKey === '11_categorias_especiales') {
+        headers = ['Tipo_Vino', 'VOS', 'VORS', 'IE_12', 'IE_15', 'Total_Litros', 'Var_pct'];
+        rows = DATA.categoriasEspeciales.map(e => [e.tipo, e.vos, e.vors, e.ie12, e.ie15, e.total, e.varPct]);
+      } else if (datasetKey === '13_ventas_pais_tipo') {
+        headers = ['Pais', 'Ventas_2019', 'Ventas_2020', 'Ventas_2021', 'Ventas_2022', 'Ventas_2023', 'Ventas_2024', 'Ventas_2025'];
+        rows = DATA.paisesDetalle.map(p => [p.pais, ...p.hist]);
+      } else if (datasetKey === '14_precios_export') {
+        headers = ['Anio', 'Precio_Medio_EUR_Litro'];
+        rows = DATA.preciosExportHist.map(p => [p.anio, p.precio]);
+      } else if (datasetKey === '15_precios_mercados') {
+        headers = ['Mercado', 'Precio_2024', 'Precio_2025', 'Variacion_pct'];
+        rows = DATA.preciosMercados.map(m => [m.mercado, m.p2024, m.p2025, m.varPct]);
+      } else if (datasetKey === '16_concentracion') {
+        headers = ['Segmento', 'Cuota_2017_pct', 'Cuota_2025_pct'];
+        rows = DATA.concentracionValor.map(c => [c.segmento, c.c2017, c.c2025]);
+      } else if (datasetKey === '18_vinagre_paises') {
+        headers = ['Pais', 'Vinagre_Jerez', 'Reserva', 'Gran_Reserva', 'Semidulce', 'Granel', 'Embotellado', 'Total_Litros'];
+        rows = DATA.vinagrePaises.map(p => [p.pais, p.vjerez, p.reserva, p.granReserva, p.semidulce, p.granel, p.embotellado, p.total]);
+      } else if (datasetKey === '19_sherrycask_evolucion') {
+        headers = ['Anio', 'Botas_Controladas', 'Tarjetas_Expedidas'];
+        rows = DATA.sherryCaskEvol.map(s => [s.anio, s.botas, s.tarjetas]);
+      } else if (datasetKey === '20_sherrycask_vasijas') {
+        headers = ['Vino_Envinado', 'Total_Vasijas', 'Botas_500L', 'Botas_250L', 'Otras_Capacidades_130_700L'];
+        rows = DATA.sherryCaskVasijas.map(v => [v.vino, v.vasijas, v.b500, v.b250, v.otrasCap]);
+      }
+
+      const csv = 'data:text/csv;charset=utf-8,' + [headers.join(','), ...rows.map(r => r.map(v => `"${v}"`).join(','))].join('\n');
+      const link = document.createElement('a');
+      link.setAttribute('href', encodeURI(csv));
+      link.setAttribute('download', `tierra_albariza_${datasetKey}.csv`);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      showToast(`CSV exportado: tierra_albariza_${datasetKey}.csv`);
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 3000);
+    }
+  </script>
+</body>
+</html>
